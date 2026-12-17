@@ -204,6 +204,12 @@ Harici alternatif: mitmproxy ile 0x31 yakala, aynı bayt dizisini aralıklarla r
   std::string 24 byte) ile çakışıyor — doğrulanmalı.
   Aday yayın kanalları: 0x29 STATE_CHANGE, 0x07 USER_INOUT, 0x2F PARTY (0x00821620
   0x760'a dokunuyor). Ayrıntı: `ko-map/NOTES-genie-visibility.md`.
+- **Başkasının genie'sini durdurma:** 3 yol — (a) sunucu kararı, (b) karşı istemci
+  kararı, (c) ortam (hedefsizlik/ölüm). En güçlü hipotez: davet paketi (`0x2F` parti /
+  `0x30` takas / `0x61` düello) karşı tarafta genie'yi kapatır; `0x00821620` (0x2F
+  handler) zaten `0x760` (genie bayrağı iddiası) ile aynı fonksiyon. Sonra KS/hedefsizlik,
+  mob lure, PK etkileri. `0x97` stop paketi yalnız gönderen bağlantıya uygulanır.
+  Ayrıntı + test planı: `ko-map/NOTES-genie-stop.md`.
 
 ## Çoklu skill / okçu kombo (özet)
 
@@ -257,6 +263,9 @@ Harici alternatif: mitmproxy ile 0x31 yakala, aynı bayt dizisini aralıklarla r
 8. Skill listesi doğrulama: 3-haneli ↔ 6-haneli eşleşmesi **suffix** olarak çözüldü
    (`NOTES-skill-table-csv.md`). Kalan: canlı 0x31'de hangi kopyanın (1075xx / 1085xx)
    geldiğini recv loguyla kesinleştir.
+9. Genie durdurma testi (2 hesap): A genie'de → B'den A'ya `0x2F` parti / `0x30` takas /
+   `0x61` düello daveti; ardından KS ve mob lure. Hangisi genie'yi kesiyor? x64dbg'de
+   `0x00821620`'de bp, `0x760`/`0x761` write izle. Ayrıntı: `ko-map/NOTES-genie-stop.md`.
 
 ## Çalışma kuralları
 

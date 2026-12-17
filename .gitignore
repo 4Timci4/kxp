@@ -1,0 +1,6 @@
+# Yerel / büyük ikili veriler (repo dışı tutulur)
+Skill_Magic_Main_us.csv
+
+# Python
+__pycache__/
+*.pyc
