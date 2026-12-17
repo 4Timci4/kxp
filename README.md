@@ -22,6 +22,7 @@ ko-map/
   index.tsv / index.json   Satır, kategori, key, value, yorum
   chunks/*_NN.txt          40 KB altı okunabilir parçalar
   NOTES-genie-visibility.md     Genie görünürlük düzeltmesi
+  NOTES-genie-stop.md           Başkasının genie'sini durdurma hipotezleri + test planı
   NOTES-skill-weapon.md         Skill tablosunda silah alanı yok
   NOTES-multi-skill.md          Çoklu skill / okçu kombo (Cast/Flying/Effect)
   NOTES-skill-list-rogue.md     Koxp skill listesi (ad → sayı) + notlar
