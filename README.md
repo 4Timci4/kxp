@@ -20,8 +20,10 @@ ko-map/
   KO_X3.txt / KO_MISC.txt / STRUCT.txt
   index.tsv / index.json   Satır, kategori, key, value, yorum
   chunks/*_NN.txt          40 KB altı okunabilir parçalar
-  NOTES-genie-visibility.md
-  NOTES-skill-weapon.md
+  NOTES-genie-visibility.md     Genie görünürlük düzeltmesi
+  NOTES-skill-weapon.md         Skill tablosunda silah alanı yok
+  NOTES-multi-skill.md          Çoklu skill / okçu kombo (Cast/Flying/Effect)
+  NOTES-skill-list-rogue.md     Koxp skill listesi (ad → sayı) + notlar
 tools/
   build_index.py           Map'i değiştirince indeksi yeniden kurar
   q.py                     Hedefli arama CLI'ı (context tasarrufu)
@@ -191,6 +193,22 @@ Harici alternatif: mitmproxy ile 0x31 yakala, aynı bayt dizisini aralıklarla r
   Aday yayın kanalları: 0x29 STATE_CHANGE, 0x07 USER_INOUT, 0x2F PARTY (0x00821620
   0x760'a dokunuyor). Ayrıntı: `ko-map/NOTES-genie-visibility.md`.
 
+## Çoklu skill / okçu kombo (özet)
+
+- 0x31 alt-tipleri: **Cast → Flying → Effect**. Melee (Tip-1): sadece Effect.
+  Okçu: Cast+Flying+Effect; mage/priest: Cast+Effect.
+- Legal akış: hedef seç → skill bas → animasyon → ~0.7 sn sonra ok çıkar →
+  çarpınca damage. Koxp akışı: **Cast/Flying atlanır, sadece Effect (damage) paketi**.
+  Sunucu "Cast gelmiş mi" diye bakmıyor.
+- İstemci kilidi `KO_OFF_CASTING_SKILL_ID=0x1170` + `KO_OFF_MAGIC_GLOBAL_DELAY=0x1D0`
+  sadece `CastMagic` yolunu kullanırsan devreye girer; paket elle basılırsa bekleme yok.
+- Gözlem: 5li→(anim iptali)→3lü kabul; 5li→5li ret (aynı skill ID penceresi).
+  Koxp 5li+3lü'yü 1 ms arayla atıyor → farklı skill'ler arası sunucu süre kuralı yok.
+- Piyasa seçenekleri: **Çiftli Ok** (3lü/5li + tekli, başlangıç paketi var) /
+  **Ultra Çiftli Ok** (iki tekli, başlangıç paketi yok = Effect-only).
+- Ölçüm matrisi: `A→A`, `A→B`, `A→B→A`, `A→A (hedef farklı)` — pencere skill'e mi,
+  (skill, hedef) çiftine mi bağlı. Detay: `ko-map/NOTES-multi-skill.md`.
+
 ## Bilinen sınırlar
 
 - Sunucu kodu/binary'si elde yok → sunucu doğrulama kuralları, rate-limit ve log/flag
@@ -199,6 +217,8 @@ Harici alternatif: mitmproxy ile 0x31 yakala, aynı bayt dizisini aralıklarla r
   harici olarak yapılmalı, adresler map'te.
 - Map'teki bazı kayıtlar çakışıyor (aynı ofset iki sınıfta, örn. 0x760) — kullanmadan
   önce referans fonksiyon kontrol edilmeli.
+- Koxp skill listesindeki 3-haneli sayılar (500..830) ile tablodaki 6-haneli `dwID`
+  eşleşmesi doğrulanmadı (suffix mi, index mi?). Kaynak: `NOTES-skill-list-rogue.md`.
 
 ## Açık uçlar / sonraki adımlar
 
@@ -210,6 +230,12 @@ Harici alternatif: mitmproxy ile 0x31 yakala, aynı bayt dizisini aralıklarla r
 4. Paket izleme altyapısı: Wireshark/Npcap loopback → mitmproxy → socket hook
    (`KO_FNC_SEND_PACKET_CHECK` / `KO_OFF_SOCK_RECV_BUF`).
 5. 0x760 çakışmasını netleştir (CPlayerMySelf genie bayrağı mı, CGameProcMain std::string mi).
+6. **Effect-only 0x31 paket şablonu** — bayt düzeni: alt-tip baytı, skill ID alanı,
+   hedef ID. Koxp'un 1 ms'lik kombo'sunun tek gereksinimi. Kaynak: canlı soket hook
+   ya da koxp kaynağı (CastMagic: `0x008953E0` / `MsgSend_MagicProcess`: `0x0089B540`).
+7. Sunucu per-skill pencere ölçümü: `A→A`, `A→B`, `A→B→A`, `A→A (hedef farklı)`.
+   Beklenen: aynı skill penceresi 0.7–1.4 sn arası; farklı skill'de 1 ms kabul.
+8. Skill listesi doğrulama: 3-haneli sayı ↔ 6-haneli `dwID` eşleşmesi (tbl veya canlı 0x31).
 
 ## Çalışma kuralları
 
