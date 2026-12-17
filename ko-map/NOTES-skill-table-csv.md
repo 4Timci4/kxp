@@ -131,3 +131,57 @@ Fuzzer'da `A→A` taramasını 10 ms adımla **1.2–1.6 sn** bandına odakla; s
   CSV'deki `iFlyingFX`, `iTargetFX`, `iTargetPart` yeni alanlar — offset'leri
   (muhtemel aday: `+0x64`/`+0x68`/`+0x6C`) binary'den doğrulanmalı.
 
+
+## 8) Koxp runtime'da CSV değil, bellek
+
+CSV statik referanstır; koxp **çalışma anında değerleri client belleğinden okur** —
+private server / sürüm tabloyu değiştirebilir, sabit CSV o zaman yalan söyler.
+
+**Zincir:**
+1. `KO_PTR_TBL_SKILL=0x011299BC` (skill tablosu global işaretçisi) → okunan değer
+   `CN3TableBase<__TABLE_UPC_SKILL>*` (skill tablosu C++ sarmalayıcısı).
+2. Satır arama iki yolla yapılabilir:
+   - Client'ın kendi fonksiyonu: `KO_FNC_TABLE_FIND=0x004FA0E0` (CN3TableBase::Find —
+     birincil anahtar ID ile satır arar; `this` = CN3TableBase*; sig ilk baytları
+     `55 8B EC 83 EC 0C 56 8D 45 08 50 8D 71 10 ...` → içeride `this+0x10` kullanılıyor,
+     yani veri dizisi o civarda; çağırmak için client'ın kendi çağrı kuralına uy)
+   - Elle: satır dizisini tara, her satırın `+0x00` (dwID) alanına bak. Satır boyu
+     `0xD0` (208 bayt), ~3889 satır → ~1.0 MB; **bir kez** blok okuyup mapa al,
+     çalışma anında oradan sorgula.
+3. Bilinen ID'ler (hex, tarama doğrulaması için): 107505=0x1A3F1, 107515=0x1A3FB
+   (Multiple Shot), 107555=0x1A423 (Arrow Shower), 108575=0x1A81F (Blow Arrow).
+
+**Doğrulama (canlı, 5 dk):** 107555 (0x1A423) satırının 0xD0 baytını dök; içinde
+şu değerler görünmeli: `26` (iSelfAnimID1), `500` (iSelfFX1), `12` (iSelfPart1),
+`10203`=0x27DB (iFlyingFX), `551`=0x227 (iTargetFX), `7` (iTarget), `55` (iNeedLevel),
+`1075`=0x433 (iNeedSkill), `150` (iExhaustMSP), `15` (iCastTime), `0` (iReCastTime),
+`2` (dw1stTableType), `0` (iValidDist). Hangi değer hangi offset'te bulunursa
+kolon→offset eşlemesi kilitlenir.
+
+**Açık çelişki — isimler doğrulanmadan güvenilmez:** CSV kolon sırası `iSelfAnimID1,
+iSelfAnimID2, idwTargetAnimID, iSelfFX1, iSelfPart1, iSelfFX2, iSelfPart2,
+iFlyingFX, iTargetFX, iTargetPart, iTarget, iNeedLevel` iken harita `0x50`'ye
+`iSelfPart1`, `0x70`'e `dwMoral`, `0x74`'e `iNeedLevel` diyor ve `iFlyingFX` /
+`iTargetFX` / `iTargetPart` alanlarını hiç adlandırmıyor. Ayrıca `0x4C`→`0x8C` arası
+CSV'de 17 slot (iSelfAnimID1..iCastTime, `siExhaustItemCount`+`dwNeedItem` WORD
+çifti → 1 slot sayıldı), haritada 16 slot → bir yerde 4 baytlık kayma var.
+`0x8C` iCastTime ve `0x90` iReCastTime iki kaynakta da uyuşuyor (bu kısım sağlam).
+Dolayısıyla aday tablo: `0x68` iFlyingFX, `0x6C` iTargetFX, `0x70` iTargetPart,
+`0x74` iTarget gibi — ama **önce canlı dump** (§8 doğrulama), sonra isim.
+
+**Koxp'un okuyacağı alanlar ve ne için:**
+- `dwID` (+0x00): 0x31 paketine giden skill kimliği
+- `iFlyingFX`: 0 ise 0x31'de Flying alt-tipi doğmaz (Effect-only) — paket kurma kararı
+- `iCastTime`: Cast alt-tipi var mı + "son kullanım + iCastTime" pencere hipotezi (§5)
+- `iReCastTime`: 600'lükler (Counter Strike, Blinding Strafe, Power Shot) gerçek cooldown
+- `iTarget` (7 düşman), `iValidDist` (menzil 0 → Tip-2 tablosundaki `+0x10 iAddDist`)
+- `dw1stTableType` → alt tablo seçimi (`[[KO_PTR_MGR]+0x4A8]+0x24..0x44` = Skill_Magic_1..9,
+  okçu Tip 2 `+0x14 iNeedArrow` = tek kullanımda harcanan ok sayısı)
+
+**Client'ın kendi sayaçları da bellekte:** `KO_OFF_MAGIC_RECAST_MAP=0x70`
+(cooldown map'i, eleman `+0xA0` float kalan süre), `KO_OFF_MAGIC_GLOBAL_DELAY=0x1D0`
+(global bekleme sayacı), `KO_OFF_CASTING_SKILL_ID=0x1170` (o anda cast edilen skill,
+-1 = yok). Koxp kendi zamanlayıcısını kurmak yerine bunları okuyup "sunucu nu
+reddedecek mi" sorusunu göndermeden önce cevaplayabilir — bu, fuzzer ölçümünün de
+kontrol değişkeni olur (client ne kadar bekliyor, sunucu ne kadar bekliyor).
+

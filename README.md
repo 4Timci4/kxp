@@ -236,9 +236,12 @@ Harici alternatif: mitmproxy ile 0x31 yakala, aynı bayt dizisini aralıklarla r
 ## Açık uçlar / sonraki adımlar
 
 1. Skill listesi: `Skill_Magic_Main_us.csv` elde → ID/ad/cooldown tablosu çıkarıldı
-   (`NOTES-skill-table-csv.md`). Kalan: CSV kolonlarının client struct ofsetlerine
-   eşlenmesi (`+0x8C` iCastTime, `+0x90` iReCastTime doğrulanmış; `iFlyingFX`/
-   `iTargetFX`/`iTargetPart` aday `+0x64/+0x68/+0x6C`) ve `iSkillOption` başlık kayması.
+   (`NOTES-skill-table-csv.md`). Koxp değerleri **runtime'da bellekten** okur
+   (`KO_PTR_TBL_SKILL=0x011299BC`, `KO_FNC_TABLE_FIND=0x004FA0E0`, satır 0xD0 —
+   ayrıntı `NOTES-skill-table-csv.md` §8). Kalan: 107555 (0x1A423) satırını canlı
+   dökerek offset eşlemesini kilitle — CSV kolon sırası ile haritadaki isimler
+   arasında 0x50–0x74 bandında çelişki var, `iFlyingFX`/`iTargetFX`/`iTargetPart`
+   haritada adlandırılmamış.
 2. 0x31 hız denemesi: yukarıdaki tasarımı çalıştır, sunucu limitini ölç.
 3. Genie görünürlük: 0x29 / 0x07 / 0x2F handler'larında `+0x760` (veya CPlayerOther'daki
    karşılığı) yazan kodu bul; hangi paketin genie yaydığını doğrula.
