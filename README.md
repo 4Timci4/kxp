@@ -245,4 +245,6 @@ Harici alternatif: mitmproxy ile 0x31 yakala, aynı bayt dizisini aralıklarla r
 - Yeni bulgu → `ko-map/NOTES-*.md` dosyasına, bu README'nin ilgili bölümüne özet.
 - Map formatı: `KEY=value ; [durum] (sıra) tip (fonksiyon) — açıklama`. Yanlış/şüpheli kaydı
   silme, not düş ve çakışmayı belirt.
+- Yazarken her offset/opcode'un yanına **parantez içinde ne olduğu** yazılır
+  (örn. `0x16C` (saldırı hızı çarpanı float)).
 
