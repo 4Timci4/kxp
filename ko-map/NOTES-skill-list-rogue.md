@@ -3,10 +3,12 @@
 Kaynak: piyasadaki koxp'un Delphi sabit listesi (Ritmada'dan).
 Biçim: `Ad → TObject*(sayı)`.
 
-> **Uyarı:** sayılar 3 haneli (1..830). Map'e göre `dwID` **6 haneli**
-> (`KO_OFF_TBL_SKILL_ID`). Bu değerler büyük ihtimalle 6 haneli ID'nin
-> kuyruğu (suffix) ya da tablo index'i — kesin eşleme `skill_magic_main_us.tbl`
-> veya canlı 0x31 paketiyle doğrulanmalı.
+> **Çözüldü (kısmen):** sayılar `dwID % 1000` (6 haneli ID'nin son üç hanesi).
+> Örn. 515 → 107515 / 108515 Multiple Shot, 555 → 107555 / 108555 Arrow Shower.
+> **Uyarı:** suffix sınıflar arasında çakışıyor (500 = 105500 Hash savaşçı /
+> 107500 Through Shot okçu); koxp listesi sınıf sekmeli olduğu için pratikte sorun
+> yok, paket tarafında recv'den gelen tam dwID loglanmalı.
+> Kanıt ve birimler: `NOTES-skill-table-csv.md` (`Skill_Magic_Main_us.csv`).
 
 ## Rogue — Archery (okçu)
 

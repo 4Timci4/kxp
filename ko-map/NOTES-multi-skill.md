@@ -62,10 +62,16 @@ sadece damage paketi var. Ok, mage cast ve priest büyü skillerinde start paket
   → yanıt `MsgRecv_MagicProcess` 0x0081F6D0
 
 ## Feature: A/B alternasyon motoru
-- A = Arrow Shower ID, B = Multiple Shot ID (dwID, skill_magic_main_us.tbl)
+- A = Arrow Shower (dwID 107555 El Morad / 108555 Karus), B = Multiple Shot
+  (dwID 107515 / 108515) — `Skill_Magic_Main_us.csv` / `skill_magic_main_us.tbl`
+- Tablo değerleri: A `iCastTime=15` (1.5 sn), B `iCastTime=13` (1.3 sn), ikisinde
+  `iReCastTime=0` (cooldown yok), `iFlyingFX=10203`, `iTarget=7` (düşman).
+  Ayrıntı: `NOTES-skill-table-csv.md`.
 - Döngü: A → B → A → B; her gönderimde `0x1170=-1`, `0x1D0=0`
 - Hedef: A ve B aynı tick (0–20 ms); ret gelirse 50 ms adım ile aralık aç
 - Ret tespiti: 0x31 yanıtında Effect yok
+- Aynı-skill penceresi hipotezi: "son kullanım + iCastTime" → A→A taramasını
+  1.2–1.6 sn bandında 10 ms adımla yap
 
 ## Ölçülecek sayılar (fuzzer) — sunucu per-skill pencere matrisi
 

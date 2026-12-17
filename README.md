@@ -9,6 +9,7 @@ yerden devam et.
 
 ```
 ko-2640-offsets.txt        Kaynak map. 611 KB / 2814 satır / 2501 girdi.
+Skill_Magic_Main_us.csv    Skill tablosu CSV dökümü (3889 satır, git dışı) — bkz. NOTES-skill-table-csv.md
 .clinerules/rules.md       Asistan çalışma kuralları.
 README.md                  Bu dosya.
 ko-map/
@@ -24,6 +25,7 @@ ko-map/
   NOTES-skill-weapon.md         Skill tablosunda silah alanı yok
   NOTES-multi-skill.md          Çoklu skill / okçu kombo (Cast/Flying/Effect)
   NOTES-skill-list-rogue.md     Koxp skill listesi (ad → sayı) + notlar
+  NOTES-skill-table-csv.md      Skill_Magic_Main_us.csv çözümlemesi (birimler, suffix eşleşmesi, okçu ağacı)
 tools/
   build_index.py           Map'i değiştirince indeksi yeniden kurar
   q.py                     Hedefli arama CLI'ı (context tasarrufu)
@@ -162,6 +164,15 @@ Ayrıntı: `ko-map/NOTES-skill-weapon.md`.
 **Skill akışı:** `CastMagic` → `MsgSend_MagicProcess` → 0x31 → sunucu → 0x31 →
 `MsgRecv_MagicProcess` (alt-tipler: Cast / Flying / Effect).
 
+**CSV dökümü:** `Skill_Magic_Main_us.csv` (3889 satır) aynı tablonun okunabilir hali —
+çözümleme `ko-map/NOTES-skill-table-csv.md`'de. Özet:
+- `iCastTime` **0.1 sn** biriminde (13 = 1.3 sn, 15 = 1.5 sn, **0 = Cast alt-tipi yok**).
+- `iReCastTime` **0.1 sn** (600 = 60 sn). 3lü (107515) ve 5li (107555) için 0 → tabloda
+  cooldown yok (gözlemle uyumlu).
+- `iFlyingFX` dolu ise (okçu: 532/592/10110/10116/10203/10204) Flying alt-tipi beklenir;
+  melee ve 108575 Blow Arrow'da 0 → doğal Effect-only.
+- 3 haneli koxp sayısı = `dwID % 1000`; sınıflar arası çakışabilir (500 = 105500 Hash / 107500 Through Shot).
+
 ## Skill hızı deneme tasarımı (henüz uygulanmadı)
 
 Amaç: sunucunun kabul ettiği minimum skill aralığını ölçmek.
@@ -217,13 +228,17 @@ Harici alternatif: mitmproxy ile 0x31 yakala, aynı bayt dizisini aralıklarla r
   harici olarak yapılmalı, adresler map'te.
 - Map'teki bazı kayıtlar çakışıyor (aynı ofset iki sınıfta, örn. 0x760) — kullanmadan
   önce referans fonksiyon kontrol edilmeli.
-- Koxp skill listesindeki 3-haneli sayılar (500..830) ile tablodaki 6-haneli `dwID`
-  eşleşmesi doğrulanmadı (suffix mi, index mi?). Kaynak: `NOTES-skill-list-rogue.md`.
+- Koxp skill listesindeki 3-haneli sayılar (500..830) = `dwID % 1000` (suffix) —
+  `Skill_Magic_Main_us.csv` ile doğrulandı. Suffix sınıflar arasında çakışabiliyor
+  (500 = 105500 Hash / 107500 Through Shot); recv'de gelen tam dwID loglanmalı.
+  Kaynak: `NOTES-skill-list-rogue.md`, `NOTES-skill-table-csv.md`.
 
 ## Açık uçlar / sonraki adımlar
 
-1. Skill listesi: `Data\skill_magic_main_us.tbl` (0xD0 stride) parser yaz → ID/ad/cooldown
-   tablosu çıkar. (Dosya elde yok; istemci klasöründen alınacak.)
+1. Skill listesi: `Skill_Magic_Main_us.csv` elde → ID/ad/cooldown tablosu çıkarıldı
+   (`NOTES-skill-table-csv.md`). Kalan: CSV kolonlarının client struct ofsetlerine
+   eşlenmesi (`+0x8C` iCastTime, `+0x90` iReCastTime doğrulanmış; `iFlyingFX`/
+   `iTargetFX`/`iTargetPart` aday `+0x64/+0x68/+0x6C`) ve `iSkillOption` başlık kayması.
 2. 0x31 hız denemesi: yukarıdaki tasarımı çalıştır, sunucu limitini ölç.
 3. Genie görünürlük: 0x29 / 0x07 / 0x2F handler'larında `+0x760` (veya CPlayerOther'daki
    karşılığı) yazan kodu bul; hangi paketin genie yaydığını doğrula.
@@ -235,7 +250,9 @@ Harici alternatif: mitmproxy ile 0x31 yakala, aynı bayt dizisini aralıklarla r
    ya da koxp kaynağı (CastMagic: `0x008953E0` / `MsgSend_MagicProcess`: `0x0089B540`).
 7. Sunucu per-skill pencere ölçümü: `A→A`, `A→B`, `A→B→A`, `A→A (hedef farklı)`.
    Beklenen: aynı skill penceresi 0.7–1.4 sn arası; farklı skill'de 1 ms kabul.
-8. Skill listesi doğrulama: 3-haneli sayı ↔ 6-haneli `dwID` eşleşmesi (tbl veya canlı 0x31).
+8. Skill listesi doğrulama: 3-haneli ↔ 6-haneli eşleşmesi **suffix** olarak çözüldü
+   (`NOTES-skill-table-csv.md`). Kalan: canlı 0x31'de hangi kopyanın (1075xx / 1085xx)
+   geldiğini recv loguyla kesinleştir.
 
 ## Çalışma kuralları
 
