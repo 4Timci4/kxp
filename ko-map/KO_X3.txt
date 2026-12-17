@@ -1,0 +1,17 @@
+; --- XignCode3 (2640) Fonksiyon & Tablo İşaretçileri ---
+KO_X3_INIT_FNC=0x004DEBC0 ; [2640 GÜNCELLENDİ] X3 InitWrapper (cmp dword ptr [0x012436EC], 0) — XignCode3 anti-hile modülünü başlatan sarmalayıcıyı çağırır | SIG: 83 3D ?? ?? ?? ?? 00 56 74 09 83 3D ?? ?? ?? ??
+KO_X3_SEND_CMD_FNC=0x004DEC50 ; [2640 GÜNCELLENDİ] X3 SendCommand Wrapper — XignCode3 sürücüsüne/servisine denetim komutu iletir | SIG: 55 8B EC A1 ?? ?? ?? ?? 56 8B 75 08 85 C0 75 3F
+KO_X3_STUB_LOAD_FNC=0x0055C220 ; [2640 GÜNCELLENDİ] X3 Stub Loader — XignCode3 dinamik kütüphanesini belleğe yükler ve dışa aktarım tablosunu çözer | SIG: 55 8B EC 83 EC 10 56 57 ?? ?? ?? ?? 30 00 00 68
+KO_X3_FULL_INIT_FNC=0x0055C380 ; [2640 GÜNCELLENDİ] X3 Full Init — XignCode3 koruma servisini tam yapılandırmayla başlatır | SIG: 55 8B EC 81 EC 18 04 00 00 A1 ?? ?? ?? ?? 33 C5
+KO_X3_CALLBACK=0x007B9950 ; [2640 GÜNCELLENDİ] X3 Heartbeat Callback (Opcode 0xA0; ErrorCallback: 0x007BA2A0) — Sunucudan gelen güvenlik yoklamasına yanıt üretir | SIG: 55 8B EC 81 EC 04 06 00 00 A1 ?? ?? ?? ?? 33 C5
+KO_X3_SVC_CHECK_FNC=0x007B9B70 ; [2640 GÜNCELLENDİ] X3 Service Check — XignCode3 koruma servisinin canlı ve çalışır durumda olduğunu doğrular
+KO_X3_ORD4_PTR=0x012436E8 ; [2640 GÜNCELLENDİ] X3 Ordinal 4 Slot — XignCode3 kütüphanesinin Ordinal 4 fonksiyon işaretçisini tutar | XSIG: 00 A3 ?? ?? ?? ?? ?? ?? ?? ?? ?? 19 E0 FF 15 20@+2
+KO_X3_HMODULE_PTR=0x012436EC ; [2640 GÜNCELLENDİ] X3 HMODULE Slot — Yüklü XignCode3 DLL modülünün bellek tutamacını (HMODULE) saklar | XSIG: 83 3D ?? ?? ?? ?? 00 56 74 09 83 3D ?? ?? ?? ??@+2
+KO_X3_ORD1_PTR=0x012436F0 ; [2640 GÜNCELLENDİ] X3 Ordinal 1 Slot — XignCode3 dağıtım/sorgu (Ordinal 1) fonksiyon işaretçisini tutar | XSIG: 83 3D ?? ?? ?? ?? 00 75 70 8B 35 ?? ?? ?? ?? 68@+2
+KO_X3_CASE26_PTR=0x012436F4 ; [2640 GÜNCELLENDİ] X3 Case 26 (SendCommandVa) Slot — Değişken argümanlı XignCode3 komut gönderme işaretçisini tutar | XSIG: EC A1 ?? ?? ?? ?? 56 8B 75 08 85 C0 75 3F E8 5B@+2
+KO_X3_CASE4_PTR=0x01243A90 ; [2640 GÜNCELLENDİ] X3 Case 4 (StopService) Slot — XignCode3 koruma servisini durduran fonksiyon işaretçisini tutar | XSIG: 01 A1 ?? ?? ?? ?? 85 C0 75 3F E8 ?? ?? ?? ?? 85@+2
+KO_X3_DISPATCH_PTR=0x01243AF0 ; [2640 GÜNCELLENDİ] X3 Case 6 (MakeResponse) Slot — Sunucu güvenlik sorgusuna yanıt paketi oluşturan işaretçiyi tutar | XSIG: 0C A1 ?? ?? ?? ?? 85 C0 75 39 E8 ?? ?? ?? ?? 85@+2
+KO_X3_CASE22_PTR=0x01243AF4 ; [2640 GÜNCELLENDİ] X3 Case 22 (SetErrorCallback) Slot — XignCode3 hata geri çağırım (callback) kayıt işaretçisini tutar | XSIG: CC A1 ?? ?? ?? ?? 85 C0 75 3B E8 ?? ?? ?? ?? 85 C0 74 2F 6A 16 68 F4 3A@+2
+KO_X3_CASE1_PTR=0x01245B04 ; [2640 GÜNCELLENDİ] X3 Case 1 (Initialize) Slot (+0x2010 aralıklı) — XignCode3 başlatma fonksiyon işaretçisini tutar | XSIG: FF A1 ?? ?? ?? ?? 5E 85 C0 ?? ?? ?? ?? ?? ?? 8D@+2
+KO_X3_CASE3_PTR=0x01245B84 ; [2640 GÜNCELLENDİ] X3 Case 3 (StartService) Slot — XignCode3 koruma servisini başlatan fonksiyon işaretçisini tutar | XSIG: 00 A1 ?? ?? ?? ?? 83 C4 08 85 C0 75 39 E8 D7 B5@+2
+KO_X3_CASE2_PTR=0x01245C28 ; [2640 GÜNCELLENDİ] X3 Case 2 (Uninitialize) Slot — XignCode3 kaynaklarını temizleyip kapatan fonksiyon işaretçisini tutar | XSIG: CC A1 ?? ?? ?? ?? 85 C0 75 3B E8 ?? ?? ?? ?? 85 C0 74 2F 6A 02 68 28 5C@+2

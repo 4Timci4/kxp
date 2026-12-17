@@ -1,0 +1,1019 @@
+; --- Durum, Model, Hareket ve 3B Konum ---
+KO_OFF_CHR_MODEL=0x358 ; [2640 DOĞRULANDI] (856) CN3Chr m_Chr (0x0064FB20; +0x5C aslında CPlayerWing*) — Karakterin gömülü 3B iskelet, mesh ve animasyon model nesnesine işaret eder
+KO_OFF_STATE=0x134 ; [2640 DOĞRULANDI] (308) int m_eState — Karakterin anlık aksiyon ve animasyon durumunu (boşta, yürüme, saldırı, oturma, ölüm) tutar
+KO_OFF_SPEED_ANTITAMPER=0x168 ; [2640 DOĞRULANDI] (360) float (Varsayılan: 1.0f) — İstemci tarafı temel hareket hızı bütünlük ve anti-tamper doğrulama çarpanını tutar
+KO_OFF_MOVE_SPEED=0x11D8 ; [2640 DOĞRULANDI] (4568) float (0x00920AB0; Varsayılan: 1.0f) — Karakterin gerçek yürüme/koşma hız çarpanını tutar ve hareket mesafesini hesaplatır
+KO_OFF_MOVE_SPEED_SUB=0x7EC ; [2640 DOĞRULANDI] (2028) float (Varsayılan: 1.0f) — Swift/Light Feet veya yavaşlatma efektlerinden gelen ikincil hareket hızı çarpanını tutar
+KO_OFF_ATTACK_SPEED=0x16C ; [2640 DOĞRULANDI] (364) float (Varsayılan: 1.0f) — Temel fiziksel saldırı ve silah savurma hızı çarpanını tutar
+KO_OFF_MOVE_DELTA=0x174 ; [2640 DOĞRULANDI] (372) float — Kare başına hesaplanan anlık yer değiştirme (hareket delta) miktarını tutar
+KO_OFF_CORPSE_ITEM_COUNT=0x1DC ; [2640 DOĞRULANDI] (476) byte (0x00917CC0) — Ölen yaratığın ceset kutusunda düşen eşya adedini tutar
+KO_OFF_CORPSE_BOX_SHAPE=0x1E0 ; [2640 DOĞRULANDI] (480) uintptr_t (*(boxShape + 388) = bundleId) — Yerdeki ceset/loot sandığı 3B nesnesine işaret eder; kutu kimliğini (bundleId) okutur
+KO_OFF_X=0x3CC ; [2640 DOĞRULANDI] (972) float — Karakterin dünya haritasındaki anlık X (yatay eksen) koordinatını tutar
+KO_OFF_Z=0x3D0 ; [2640 DOĞRULANDI] (976) float — Karakterin dünya haritasındaki anlık Z (yükseklik/irtifa) koordinatını tutar
+KO_OFF_Y=0x3D4 ; [2640 DOĞRULANDI] (980) float — Karakterin dünya haritasındaki anlık Y (derinlik ekseni) koordinatını tutar
+KO_OFF_MOB=0x660 ; [2640 DOĞRULANDI] (1632) int m_iIDTarget — Oyuncunun o anda seçili tuttuğu hedef NPC, yaratık veya oyuncu kimliğini (ID) tutar
+
+; --- Kimlik, İsim, Irk, Ulus, Sınıf, Klan, Rebirth ve Genie ---
+KO_OFF_ID=0x6A0 ; [2640 DOĞRULANDI] (1696) int — Karakterin sunucu tarafındaki benzersiz soket/varlık kimliğini (Socket ID) tutar
+KO_OFF_NAME=0x6A4 ; [2640 DOĞRULANDI] (1700) std::string — Karakterin oyun içi kullanıcı adını tutan MSVC std::string tamponuna işaret eder
+KO_OFF_NAMELEN=0x6B4 ; [2640 DOĞRULANDI] (1716) int — Karakter ismi std::string alanının geçerli karakter uzunluğunu tutar
+KO_OFF_NAMECAP=0x6B8 ; [2640 DOĞRULANDI] (1720) int (> 0xF kontrolü) — Karakter ismi std::string bellek kapasitesini tutar; 15 üzeri ise +0x6A4 heap işaretçisi okunur
+KO_OFF_NAME_COLOR=0x6BC ; [2640 DOĞRULANDI] (1724) D3DCOLOR — Karakter baş üstü isim yazısının ARGB renk kodunu tutar
+KO_OFF_RACE=0x6C0 ; [2640 DOĞRULANDI] (1728) int — Karakterin ırk kodunu (Barbarian, El Morad Male/Female, Kurian vb.) tutar
+KO_OFF_NATION=0x6C4 ; [2640 DOĞRULANDI] (1732) int (1=Karus, 2=El Morad) — Karakterin bağlı olduğu ulus (ırk tarafı) kimliğini tutar
+KO_OFF_CLASS=0x6CC ; [2640 DOĞRULANDI] (1740) int — Karakterin meslek ve uzmanlık sınıf kodunu (Warrior, Rogue, Mage, Priest, Portu/Kurian) tutar
+KO_OFF_LEVEL=0x6D0 ; [2640 DOĞRULANDI] (1744) int — Karakterin anlık deneyim seviyesini (Level) tutar
+KO_OFF_MAXHP=0x6D4 ; [2640 DOĞRULANDI] (1748) int — Karakterin buff ve ekipman dahil maksimum can (HP) değerini tutar
+KO_OFF_HP=0x6D8 ; [2640 DOĞRULANDI] (1752) int — Karakterin o anki mevcut can (HP) değerini tutar
+KO_OFF_AUTHORITY=0x6DC ; [2640 DOĞRULANDI] (1756) int (1=Normal Oyuncu, 0=GM, 250=Görünmez GM) — Karakterin sunucu yetki ve GM görünürlük seviyesini tutar
+KO_OFF_IS_CHICKEN_OR_HIDDEN=0x6E1 ; [2640 DOĞRULANDI] (1761) byte — Karakterin gizlilik, dönüşüm veya özel görünüm durum bayrağını tutar
+KO_OFF_KNIGHTS_ID=0x6F8 ; [2640 DOĞRULANDI] (1784) int — Karakterin üye olduğu klanın (Knights) sunucu kimlik numarasını tutar
+KO_OFF_KNIGHTS_NAME=0x704 ; [2640 DOĞRULANDI] (1796) std::string (0x00E672F0) — Karakterin bağlı olduğu klanın adını metin olarak tutar
+KO_OFF_KNIGHTS_CAPE=0x724 ; [2640 DOĞRULANDI] (1828) int — Klan pelerin (Cape) model ve tip kimliğini tutar
+KO_OFF_KNIGHTS_DUTY=0x728 ; [2640 DOĞRULANDI] (1832) int (Leader/Assistant/Member) — Karakterin klan içindeki yetki ve rütbe görevini tutar
+KO_OFF_KNIGHTS_RANK=0x72C ; [2640 DOĞRULANDI] (1836) int — Klanın sunucu sıralama derecesini (Grade/Rank) tutar
+KO_OFF_GENIE_ENABLED=0x760 ; [2640 DOĞRULANDI] (1888) byte (0x00821620) — Karakterde Genie otomatik avlanma sisteminin açık olup olmadığını belirten bayrağı tutar
+KO_OFF_GENIE_RUNNING=0x761 ; [2640 DOĞRULANDI] (1889) byte — Genie motorunun o anda aktif olarak çalışıp çalışmadığını gösteren durum bayrağını tutar
+KO_OFF_REBIRTH_LEVEL=0x764 ; [2640 DOĞRULANDI] (1892) int (0x00850930) — Karakterin 83 seviye sonrası Rebirth (Lv 83/%d) derecesini tutar
+KO_OFF_GENIE_REMAIN_TIME=0x76C ; [2640 DOĞRULANDI] (1900) float — Karakterin kalan Genie kullanım süresini dakika/saniye cinsinden tutar
+KO_OFF_CHICKEN_BADGE=0x7B4 ; [2640 DOĞRULANDI] (1972) byte — Yeni başlayan (Beginner/Civciv) simgesinin karakter üzerinde gösterilip gösterilmeyeceğini belirler
+KO_OFF_FRIENDLY_NPC_FLAG=0x7C0 ; [2640 DOĞRULANDI] (1984) byte (0=Saldırılabilir Monster, 1=Dost NPC/Oyuncu) — Varlığın dost mu yoksa saldırılabilir düşman mı olduğunu belirler
+
+; --- Hedeflenen Hareket Noktası (0x0092EBA0 Fare / Otomatik Yürüme Hedefi) ---
+KO_OFF_MOVE_BY_MOUSE=0x1184 ; [2640 DOĞRULANDI] (4484) byte — Fare tıklaması veya otomatik yürüme ile hedef koordinata gidilip gidilmediğini tutar
+KO_OFF_MOVE_DIR_LOCK=0x1188 ; [2640 DOĞRULANDI] (4488) int (-1 = kilit yok) — Otomatik hareket sırasında yön kilidi durumunu tutar
+KO_OFF_MX=0x1190 ; [2640 DOĞRULANDI] (4496) float (0x0092EBA0) — Fare veya otomatik yürüme ile gidilecek hedef noktanın X koordinatını tutar
+KO_OFF_MZ=0x1194 ; [2640 DOĞRULANDI] (4500) float (0x0092EBA0) — Fare veya otomatik yürüme ile gidilecek hedef noktanın Z (yükseklik) koordinatını tutar
+KO_OFF_MY=0x1198 ; [2640 DOĞRULANDI] (4504) float (0x0092EBA0) — Fare veya otomatik yürüme ile gidilecek hedef noktanın Y koordinatını tutar
+KO_OFF_WALL_REPORT_SENT=0x11D1 ; [2640 DOĞRULANDI] (4561) byte (0x00926950) — Duvar/engel çarpışma raporunun sunucuya gönderilip gönderilmediğini izleyen bayrağı tutar
+
+; --- Otomatik Koşu, MP, EXP, Altın, Ağırlık ve Stat Puanları (0x00850930 & 0x00A64210) ---
+KO_OFF_SKILL_POINT_FREE=0x160 ; [2640 DOĞRULANDI] (352) int — CUISkillTreeDlg ([[KO_PTR_MGR]+0x250]+0x160; Sekmeler 1..8: +0x164..+0x180) içindeki dağıtılmamış serbest yetenek puanını tutar
+KO_OFF_AUTORUN=0xCF5 ; [2640 DOĞRULANDI] (3317) byte (0x007BF8B0) — E tuşu ile açılan otomatik ileri koşu modunun aktiflik bayrağını tutar
+KO_OFF_FACE=0xD28 ; [2640 DOĞRULANDI] (3368) int — Karakterin seçili yüz modeli (Face) kimliğini tutar
+KO_OFF_HAIR_STYLE=0xD2C ; [2640 DOĞRULANDI] (3372) int — Karakterin saç modeli/stili kimliğini tutar
+KO_OFF_HAIR_COLOR=0xD30 ; [2640 DOĞRULANDI] (3376) int — Karakterin saç RGB renk kodunu tutar
+KO_OFF_RANK=0xD38 ; [2640 DOĞRULANDI] (3384) int — Karakterin bireysel NP sıralama rütbesini (Rank/Symbol) tutar
+KO_OFF_POINT_STAT=0xD54 ; [2640 DOĞRULANDI] (3412) int (0x00838790 --v9[853] & sub_E68710) — Karakterin henüz dağıtmadığı serbest bonus stat puanını tutar
+KO_OFF_LEVEL_PREV=0xD58 ; [2640 DOĞRULANDI] (3416) int — Seviye atlama (Level-Up) efektini ve bildirimini tetiklemek için önceki seviyeyi tutar
+KO_OFF_MAXMP=0xD5C ; [2640 DOĞRULANDI] (3420) int — Karakterin maksimum mana (MP/MSP) kapasitesini tutar
+KO_OFF_MP=0xD60 ; [2640 DOĞRULANDI] (3424) int — Karakterin anlık mevcut mana (MP/MSP) değerini tutar
+KO_OFF_GOLD=0xD6C ; [2640 DOĞRULANDI] (3436) int (98 Xref + 0x00850930 v180) — Karakterin üzerindeki mevcut Noah/Altın miktarını tutar
+KO_OFF_MAXEXP=0xD70 ; [2640 DOĞRULANDI] (3440) int64 (QWORD) — Bir sonraki seviyeye geçmek için gereken toplam deneyim (Max EXP) değerini tutar
+KO_OFF_EXP=0xD78 ; [2640 DOĞRULANDI] (3448) int64 (QWORD) — Karakterin mevcut birikmiş deneyim puanını (EXP) tutar
+KO_OFF_NP=0xD80 ; [2640 DOĞRULANDI] (3456) int — Karakterin toplam Ulusal Puan (National Points / Loyalty) miktarını tutar
+KO_OFF_NP_MONTHLY=0xD84 ; [2640 DOĞRULANDI] (3460) int — Karakterin aylık liderlik Ulusal Puan (Monthly/Leader NP) miktarını tutar
+KO_OFF_MAXWEIGHT=0xD88 ; [2640 DOĞRULANDI] (3464) int (0.1 birimli, /10.0 gösterim) — Karakterin taşıyabileceği maksimum envanter ağırlık sınırını tutar
+KO_OFF_WEIGHT=0xD90 ; [2640 DOĞRULANDI] (3472) int (0.1 birimli, /10.0 gösterim) — Karakterin envanterindeki eşyaların mevcut toplam ağırlığını tutar
+KO_OFF_STAT_STR=0xD94 ; [2640 DOĞRULANDI] (3476) int (sub_E677F0 arg1) — Karakterin temel Güç (STR) stat puanını tutar
+KO_OFF_STAT_STR_BONUS=0xD98 ; [2640 DOĞRULANDI] (3480) int (sub_E677F0 arg2) — Ekipman ve bufflardan gelen ek Güç (Bonus STR) değerini tutar
+KO_OFF_STAT_HP=0xD9C ; [2640 DOĞRULANDI] (3484) int (sub_E67950 arg1) — Karakterin temel Sağlık (HP) stat puanını tutar
+KO_OFF_STAT_HP_BONUS=0xDA0 ; [2640 DOĞRULANDI] (3488) int (sub_E67950 arg2) — Ekipman ve bufflardan gelen ek Sağlık (Bonus HP) stat değerini tutar
+KO_OFF_STAT_DEX=0xDA4 ; [2640 DOĞRULANDI] (3492) int (sub_E67AB0 arg1) — Karakterin temel Çeviklik (DEX) stat puanını tutar
+KO_OFF_STAT_DEX_BONUS=0xDA8 ; [2640 DOĞRULANDI] (3496) int (sub_E67AB0 arg2) — Ekipman ve bufflardan gelen ek Çeviklik (Bonus DEX) değerini tutar
+KO_OFF_STAT_INT=0xDAC ; [2640 DOĞRULANDI] (3500) int (sub_E67C10 arg1) — Karakterin temel Zeka (INT) stat puanını tutar
+KO_OFF_STAT_INT_BONUS=0xDB0 ; [2640 DOĞRULANDI] (3504) int (sub_E67C10 arg2) — Ekipman ve bufflardan gelen ek Zeka (Bonus INT) değerini tutar
+KO_OFF_STAT_MP=0xDB4 ; [2640 DOĞRULANDI] (3508) int (sub_E67D70 arg1) — Karakterin temel Büyü Gücü (Magic Power / MP) stat puanını tutar
+KO_OFF_STAT_MP_BONUS=0xDB8 ; [2640 DOĞRULANDI] (3512) int (sub_E67D70 arg2) — Ekipman ve bufflardan gelen ek Büyü Gücü (Bonus MP) değerini tutar
+KO_OFF_ATTACK=0xDBC ; [2640 DOĞRULANDI] (3516) int (Bonus: +0xDC0) — Karakterin toplam fiziksel saldırı gücü (AP) değerini tutar
+KO_OFF_ATTACK_BONUS=0xDC0 ; [2640 DOĞRULANDI] (3520) int — Buff veya pasif efektlerden gelen ek saldırı gücü (AP) bonusunu tutar
+KO_OFF_DEFENSE=0xDC4 ; [2640 DOĞRULANDI] (3524) int (Bonus: +0xDC8) — Karakterin toplam savunma/zırh (Defense/AC) değerini tutar
+KO_OFF_DEFENSE_BONUS=0xDC8 ; [2640 DOĞRULANDI] (3528) int — Buff veya kalkan efektlerinden gelen ek savunma (AC) bonusunu tutar
+KO_OFF_RESIST_FIRE=0xDCC ; [2640 DOĞRULANDI] (3532) int (Bonus: +0xDD0) — Karakterin Ateş (Flame) büyülerine karşı direnç puanını tutar
+KO_OFF_RESIST_COLD=0xDD4 ; [2640 DOĞRULANDI] (3540) int (Bonus: +0xDD8) — Karakterin Buz (Glacier/Cold) büyülerine karşı direnç puanını tutar
+KO_OFF_RESIST_LIGHTNING=0xDDC ; [2640 DOĞRULANDI] (3548) int (Bonus: +0xDE0) — Karakterin Yıldırım (Lightning) büyülerine karşı direnç puanını tutar
+KO_OFF_RESIST_MAGIC=0xDE4 ; [2640 DOĞRULANDI] (3556) int (Bonus: +0xDE8) — Karakterin genel Büyü (Magic) hasarına karşı direnç puanını tutar
+KO_OFF_RESIST_CURSE=0xDEC ; [2640 DOĞRULANDI] (3564) int (Bonus: +0xDF0) — Karakterin Lanet ve hastalık (Curse/Disease) etkilerine karşı direnç puanını tutar
+KO_OFF_RESIST_POISON=0xDF4 ; [2640 DOĞRULANDI] (3572) int (Bonus: +0xDF8) — Karakterin Zehir (Poison) hasarına karşı direnç puanını tutar
+KO_OFF_ZONE=0xE00 ; [2640 DOĞRULANDI] (3584) int — Karakterin o anda bulunduğu harita/bölge (Zone) kimlik numarasını tutar
+KO_OFF_SUBZONE=0xE04 ; [2640 DOĞRULANDI] (3588) int — Bulunulan harita içindeki alt bölge (SubZone / kamp / oda) kimliğini tutar
+KO_OFF_TITLE_ACHIEVE=0xE14 ; [2640 DOĞRULANDI] (3604) int — Karakterin aktif olarak taktığı Başarım Ünvanı (Achieve Title) kimliğini tutar
+KO_OFF_MANNER=0xE40 ; [2640 DOĞRULANDI] (3648) int (0x00850930 v112) — Karakterin birikmiş Manner (nezaket/yardım) puanını tutar
+KO_OFF_ATTACK_CONTINOUS=0x1131 ; [2640 DOĞRULANDI] (4401) byte — Sürekli temel saldırı (R Attack) döngüsünün açık olup olmadığını tutar
+KO_OFF_SITTING=0x1132 ; [2640 DOĞRULANDI] (4402) byte — Karakterin oturma (Sit) veya ayakta durma durum bayrağını tutar
+
+; --- Ek Karakter, Model, Görünüm, NPC Proto & Binek/Pet Ofsetleri [YENİ EKLENDİ] ---
+KO_OFF_PLAYER_WING_PTR=0x5C ; [2640 DOĞRULANDI] (92) CPlayerWing* m_pWing (VTable: 0x0102EDCC, Boyut: 0xAE8; 0x0091AD60 & 0x00945FF0) — Karakterin kanat, peri ve oto-kutu görsel eklentilerini yöneten nesneye işaret eder
+KO_OFF_YAW_CUR=0x178 ; [2640 DOĞRULANDI] (376) float m_fYawCur (0x0091B150 & 0x0091B210) — Karakterin dünya eksenindeki anlık bakış/dönüş açısını radyan cinsinden tutar
+KO_OFF_YAW_TARGET=0x17C ; [2640 DOĞRULANDI] (380) float m_fYawToReach (0x0091B150 & 0x0091B210) — Karakterin yumuşak dönüşle ulaşmaya çalıştığı hedef bakış açısını radyan cinsinden tutar
+KO_OFF_EQUIPPED_ITEM_IDS=0x1C0 ; [2640 DOĞRULANDI] (448) uint32_t m_dwIDItem[...] (0x0091AD60: *(this + 4*slot + 448)) — Karakterin üzerinde kuşanılmış zırh ve silah parçalarının eşya ID dizisini tutar
+KO_OFF_SCALE=0x340 ; [2640 DOĞRULANDI] (832) D3DXVECTOR3 m_vScale (varsayılan 1.0f; hedef ölçek +0x34C; 0x0091B330) — Karakter modelinin 3B X/Y/Z boyut ölçek vektörünü tutar
+KO_OFF_CHR_EMBEDDED=0x358 ; [2640 DOĞRULANDI] (856) CN3Chr m_Chr (Ctor: 0x0064FB20, VTable: 0x0101791C; 0x00919230) — Karakterin gömülü 3B iskelet ve parça render nesnesine işaret eder
+KO_OFF_CHR_QROT=0x3B0 ; [2640 DOĞRULANDI] (944) D3DXQUATERNION m_qRot (0x00944500) — Gömülü CN3Chr modelinin 3B rotasyon kuaterniyon değerini tutar
+KO_OFF_ANIM_CTRL_PTR=0x578 ; [2640 DOĞRULANDI] (1400) CN3AnimControl* (0x0091AD60) — Karakterin aktif animasyon kliplerini yöneten kontrolcü nesnesine işaret eder
+KO_OFF_ANIM_CUR_ID=0x580 ; [2640 DOĞRULANDI] (1408) int m_iAniCur (0x0091AD60) — Oynatılan mevcut animasyon klibinin indeks numarasını tutar
+KO_OFF_ANIM_FRM_START=0x588 ; [2640 DOĞRULANDI] (1416) float/int (0x0091AD60) — Aktif animasyon klibinin başlangıç kare (frame) numarasını tutar
+KO_OFF_ANIM_FRM_END=0x58C ; [2640 DOĞRULANDI] (1420) float/int (0x0091AD60) — Aktif animasyon klibinin bitiş kare (frame) numarasını tutar
+KO_OFF_SHAPE_PTR=0x65C ; [2640 DOĞRULANDI] (1628) CN3Shape* (0x008447A0) — Kapı, sandık veya sabit obje tipindeki NPC varlıklarının 3B şekil modeline işaret eder
+KO_OFF_NPC_PID_BASE=0x780 ; [2640 DOĞRULANDI] (1920) uint32_t sPid (0x008447A0) — CPlayerBase üzerindeki NPC/yaratık görünüm (Picture/Looks) kimliğini tutar
+KO_OFF_NEXT_X=0x7D8 ; [2640 DOĞRULANDI] (2008) float (Z: +0x7DC, Y: +0x7E0; 0x009324C0) — CPlayerNPC hareket paketinden gelen sonraki hedef X koordinatını tutar
+KO_OFF_LOOKS_PTR=0xC28 ; [2640 DOĞRULANDI] (3112) __TABLE_PLAYER_LOOKS* m_pLooksRef (0x008447A0 & 0x00942B70) — NPC veya oyuncunun görünüm tablosu (.TBL) satırına işaret eder
+KO_OFF_NPC_PROTO_ID=0xCBC ; [2640 DOĞRULANDI] (3260) uint32_t sSid (0x008447A0) — CPlayerNPC yaratık/NPC prototip (Monster Proto) kimlik numarasını tutar
+KO_OFF_NPC_PICTURE_ID=0xCC0 ; [2640 DOĞRULANDI] (3264) uint32_t sPid (0x008447A0) — CPlayerNPC görünüm (Picture/Model) kimlik numarasını tutar
+KO_OFF_NPC_LAST_HP_PCT=0xCC8 ; [2640 DOĞRULANDI] (3272) int (0..100; 0x0082C440) — Hedef NPC veya yaratığın sunucudan alınan son can yüzdesini tutar
+KO_OFF_OTHER_PARTS_IDS=0xDD4 ; [2640 DOĞRULANDI] (3540) uint32_t[...] (MsgRecv_LookChange 0x0083FDA0) — Diğer oyuncuların (CPlayerOther) görünür kuşanılmış parça ID dizisini tutar
+KO_OFF_CASTING_SKILL_ID=0x1170 ; [2640 DOĞRULANDI] (4464) uint32_t (-1 = yok; 0x008917D0 & 0x0089D2E0) — Karakterin o anda kullanmakta (cast) olduğu yetenek/büyü kimliğini tutar
+KO_OFF_MY_PET_PTR=0x11AC ; [2640 DOĞRULANDI] (4524) CPlayerPat* (0x008917D0) — Karakterin çağırdığı aktif pet veya binek varlık nesnesine işaret eder
+
+; Doğrulama: CPlayerOtherMgr::CPlayerOtherMgr (0x00943BB0) & TargetSelect_NearestEnemy (0x00942B70)
+KO_OFF_OPMGR_NPCS_MAP=0x60 ; [2640 DOĞRULANDI] (96) std::map<int, CPlayerNPC*> m_NPCs (_Myhead ptr: +0x60, _Mysize: +0x64) — Görüş alanındaki tüm NPC ve yaratıkları Socket ID anahtarıyla tutan RB-tree haritasına işaret eder
+KO_OFF_OPMGR_NPCS_COUNT=0x64 ; [2640 DOĞRULANDI] (100) int — Görüş alanındaki aktif NPC ve yaratık (Monster) varlıklarının toplam sayısını tutar
+KO_OFF_OPMGR_UPCS_MAP=0x68 ; [2640 DOĞRULANDI] (104) std::map<int, CPlayerOther*> m_UPCs (_Myhead ptr: +0x68, _Mysize: +0x6C) — Görüş alanındaki diğer oyuncuları Socket ID anahtarıyla tutan RB-tree haritasına işaret eder
+KO_OFF_OPMGR_UPCS_COUNT=0x6C ; [2640 DOĞRULANDI] (108) int — Görüş alanındaki diğer oyuncuların (UPC) toplam sayısını tutar
+KO_OFF_OPMGR_CORPSES_MAP=0x70 ; [2640 DOĞRULANDI] (112) std::map<int, CPlayerNPC*> m_Corpses (_Myhead ptr: +0x70, _Mysize: +0x74) — Ölmüş ve henüz kaybolmamış yaratık cesetlerini tutan RB-tree haritasına işaret eder
+KO_OFF_OPMGR_CORPSES_COUNT=0x74 ; [2640 DOĞRULANDI] (116) int — Görüş alanındaki aktif ceset/loot varlıklarının toplam sayısını tutar
+
+; --- Temel Oyun İçi Arayüz Pencereleri ---
+KO_OFF_INVENTORY_PTR=0x218 ; [2640 DOĞRULANDI] (536) CUIInventory* m_pUIInventory (VTable: 0x0103D890) — Karakter çantası ve kuşanılmış ekipman (Inventory) arayüz penceresine işaret eder
+KO_OFF_VARIOUS_PTR=0x21C ; [2640 DOĞRULANDI] (540) CUIVarious* m_pUIVarious (VTable: 0x010503F0; CUIState* +0x114) — Karakter stat, klan, arkadaş ve görev sekmelerini barındıran çoklu pencereye (U tuşu) işaret eder
+KO_OFF_CHAT_PTR=0x220 ; [2640 DOĞRULANDI] (544) CUIChat* m_pUIChat (VTable: 0x010340A0) — Ana sohbet girişi ve mesaj geçmişi penceresine işaret eder
+KO_OFF_CHECK_BLOCK_PTR=0x224 ; [2640 DOĞRULANDI] (548) CUICheckBlock* (Sohbet engelleme listesi, VTable: 0x01034940) — Sohbet ve fısıltı (PM) engelleme listesi penceresine işaret eder
+KO_OFF_MSGOUTPUT_PTR=0x228 ; [2640 DOĞRULANDI] (552) CUIMessageWnd* m_pUIMsgDlg (Sağ alt bilgi penceresi, VTable: 0x0104124C) — Sağ alt bilgi, hasar ve sistem mesajı çıktı penceresine işaret eder
+KO_OFF_STATEBAR_PTR=0x22C ; [2640 DOĞRULANDI] (556) CUIStateBar* m_pUIStateBar (VTable: 0x0104D71C) — Alt durum çubuğu, mini harita koordinatları ve saat göstergesine işaret eder
+KO_OFF_BUFFER_MGR_PTR=0x230 ; [2640 DOĞRULANDI] (560) CUIBufferMgr* (Aktif Buff/Debuff ikon yöneticisi, VTable: 0x01031A74) — Karakter üzerindeki aktif buff ve debuff simgelerini yöneten arayüze işaret eder
+KO_OFF_TARGETBAR_PTR=0x234 ; [2640 DOĞRULANDI] (564) CUI_TargetFrameBar* m_pUITargetBar (VTable: 0x0104E0DC) — Üst orta seçili hedef (NPC/oyuncu/boss) HP ve isim çubuğuna işaret eder
+KO_OFF_CLAN_BREAK_PTR=0x238 ; [2640 DOĞRULANDI] (568) CUIClanBreak* (VTable: 0x01034F60) — Klan dağıtma ve klandan ayrılma onay penceresine işaret eder
+KO_OFF_TRANSACTION_PTR=0x23C ; [2640 DOĞRULANDI] (572) CUITransactionDlg* (NPC Sundries/Shop Alış-Satış, VTable: 0x0104F818) — NPC Sundries ve mağaza eşya alış-satış/tamir penceresine işaret eder
+KO_OFF_DROPPED_ITEM_PTR=0x240 ; [2640 DOĞRULANDI] (576) CUIDroppedItemDlg* m_pUIDroppedItemDlg (Loot kutusu, VTable: 0x01037FF4) — Yere düşen ceset/loot kutusu eşya toplama penceresine işaret eder
+KO_OFF_PER_TRADE_PTR=0x248 ; [2640 DOĞRULANDI] (584) CSubProcPerTrade* m_pSubProcPerTrade (VTable: 0x0102F3A8) — Oyuncular arası birebir ticaret (Trade) alt süreç yöneticisine işaret eder
+KO_OFF_PARTY_PTR=0x24C ; [2640 DOĞRULANDI] (588) CUIPartyOrForce* m_pUIPartyOrForce (VTable: 0x010450C8) — Parti ve Force üye listesi, HP/MP ve liderlik penceresine işaret eder
+KO_OFF_SKILLTREE_PTR=0x250 ; [2640 DOĞRULANDI] (592) CUISkillTreeDlg* m_pUISkillTreeDlg (VTable: 0x0104CDB4) — Yetenek ağacı (K tuşu) ve skill puanı dağıtım penceresine işaret eder
+KO_OFF_HOTKEY_PTR=0x254 ; [2640 DOĞRULANDI] (596) CUIHotKeyDlgMng* m_pUIHotKeyDlgMng (CUIHotKeyDlg* = +0x20) — Kısayol beceri çubuğu (Skill Bar 1..8) yöneticisine işaret eder
+KO_OFF_NOTICE_UI_PTR=0x258 ; [2640 DOĞRULANDI] (600) CUINotice* (VTable: 0x01043DA4) — Sunucu duyuru ve etkinlik bilgilendirme penceresine işaret eder
+KO_OFF_CLASS_CHANGE_PTR=0x25C ; [2640 DOĞRULANDI] (604) CUIClassChange* (VTable: 0x01035C20) — Sınıf/uzmanlık (Job Change) değiştirme penceresine işaret eder
+KO_OFF_NPCEVENT_PTR=0x260 ; [2640 DOĞRULANDI] (608) CUINPCEvent* m_pUINpcEvent (VTable: 0x0104407C) — NPC diyalog ve etkinlik seçim penceresine işaret eder
+KO_OFF_ITEM_EXCHANGE_PTR=0x264 ; [2640 DOĞRULANDI] (612) CUIItemExchange* (VTable: 0x0103DC88) — NPC üzerinden eşya/kupon takas (Exchange) penceresine işaret eder
+KO_OFF_REPAIR_TOOLTIP_PTR=0x268 ; [2640 DOĞRULANDI] (616) CUIRepairTooltipDlg* (VTable: 0x01049924) — Eşya dayanıklılığı (RPR) ve tamir ücreti ipucu penceresine işaret eder
+KO_OFF_WAREHOUSE_PTR=0x26C ; [2640 DOĞRULANDI] (620) CUIWareHouseDlg* m_pUIWareHouseDlg (Banka/Inn, VTable: 0x01050B64) — Inn Hostess kasa/banka depolama penceresine işaret eder
+KO_OFF_VIP_WAREHOUSE_PTR=0x270 ; [2640 DOĞRULANDI] (624) CUICashWareHouse* (VIP Banka / Storage, VTable: 0x010325F0) — VIP Key şifreli ek kasa (VIP Storage) penceresine işaret eder
+KO_OFF_INN_PTR=0x274 ; [2640 DOĞRULANDI] (628) CUIInn* (Inn Hostess menüsü, VTable: 0x0103CB68) — Inn Hostess ana menü (Banka/Klan Bankası/VIP) seçim penceresine işaret eder
+KO_OFF_MINI_HPBAR_PTR=0x27C ; [2640 DOĞRULANDI] (636) CUIMIniHpBar* (VTable: 0x010419AC) — Karakter baş üstü veya kompakt mini HP/MP göstergesine işaret eder
+KO_OFF_DRAKY_RANK_PTR=0x288 ; [2640 DOĞRULANDI] (648) CUI_DrakyRankBoard* (VTable: 0x010527F8) — Draki Kulesi aylık sıralama ve ödül tablosu penceresine işaret eder
+KO_OFF_DRAKY_CHAPTER_PTR=0x28C ; [2640 DOĞRULANDI] (652) CUI_DrakyChapterBoard* (VTable: 0x010523A4) — Draki Kulesi bölüm ve kat ilerleme bilgi penceresine işaret eder
+KO_OFF_DRAKY_FLOOR_PTR=0x290 ; [2640 DOĞRULANDI] (656) CUI_DrakyFloor* (VTable: 0x010524C0) — Draki Kulesi mevcut kat ve kalan süre göstergesine işaret eder
+KO_OFF_DRAKY_QUEUE_BOX_PTR=0x294 ; [2640 DOĞRULANDI] (660) CUI_DrakyQueueBox* (VTable: 0x010526B4) — Draki Kulesi giriş sıra bekleme kutusuna işaret eder
+KO_OFF_DRAKY_QUEUE_BAR_PTR=0x298 ; [2640 DOĞRULANDI] (664) CUI_DrakyQueueBar* (VTable: 0x010525B8) — Draki Kulesi sıra ilerleme çubuğuna işaret eder
+KO_OFF_KNIGHTS_OP_PTR=0x2A0 ; [2640 DOĞRULANDI] (672) CUIKnightsOperation* (VTable: 0x0103F298) — Klan yönetim, kurma ve derece yükseltme operasyon penceresine işaret eder
+KO_OFF_PARTY_BBS_PTR=0x2A4 ; [2640 DOĞRULANDI] (676) CUIPartyBBSExt* m_pUIPartyBBS (VTable: 0x01044968) — Parti arama ve ilan panosu (Seeking Party / H->Party) penceresine işaret eder
+KO_OFF_TRADE_SEL_PTR=0x2A8 ; [2640 DOĞRULANDI] (680) CUITradeSellBBS* (VTable: 0x0104F45C) — Pazar ve ticaret ilan panosu listeleme penceresine işaret eder
+KO_OFF_DEAD_PTR=0x2B0 ; [2640 DOĞRULANDI] (688) CUIDead* m_pUIDead (VTable: 0x01037A2C) — Karakter öldüğünde açılan dirilme/kalkma (Press OK) penceresine işaret eder
+KO_OFF_TRADE_BBS_SEL_PTR=0x2B4 ; [2640 DOĞRULANDI] (692) CUITradeBBSSelector* (VTable: 0x0104EA20) — Ticaret ilan panosu kategori seçim penceresine işaret eder
+KO_OFF_ANVIL_PTR=0x2BC ; [2640 DOĞRULANDI] (700) CUIItemUpgrade* (Magic Anvil / Upgrade, VTable: 0x0103E2A4) — Magic Anvil eşya yükseltme (Upgrade) penceresine işaret eder
+KO_OFF_ACCESSORY_RETURN_PTR=0x2C4 ; [2640 DOĞRULANDI] (708) CUIAccessoryReturn* (VTable: 0x0102F888) — Takı (Accessory) dönüştürme ve iade penceresine işaret eder
+KO_OFF_REVIVAL_POINT_PTR=0x2C8 ; [2640 DOĞRULANDI] (712) UIRevivalPoint* (VTable: 0x0104A3A8) — Ölüm sonrası dirilme noktası seçim penceresine işaret eder
+KO_OFF_EXP_SAVE_PTR=0x2CC ; [2640 DOĞRULANDI] (716) UIExpSave* (Exp Seal penceresi, VTable: 0x0103A1D4) — EXP Seal (Deneyim mühürleme/kavanoz) penceresine işaret eder
+KO_OFF_UPGRADE_SELECT_PTR=0x2D0 ; [2640 DOĞRULANDI] (720) CUIUpgradeSelect* (VTable: 0x0104FCB0) — Magic Anvil işlem türü (Upgrade/Disassemble/Unique) seçim penceresine işaret eder
+KO_OFF_TRADE_INVENTORY_PTR=0x2D8 ; [2640 DOĞRULANDI] (728) CUITradeInventory* (Satış Pazarı envanteri, VTable: 0x0104EF14) — Oyuncu satış pazarı (Merchant) eşya yerleştirme penceresine işaret eder
+KO_OFF_CMD_PTR=0x2E8 ; [2640 DOĞRULANDI] (744) CUICmdList* (H Komut Menüsü, VTable: 0x01036510) — H tuşu komut ve kısa yol menüsü penceresine işaret eder
+KO_OFF_SHOPPING_MALL_PTR=0x2EC ; [2640 DOĞRULANDI] (748) CUIShoppingMall* (Power Up Store, VTable: 0x0104C3B8) — Power Up Store (PUS) oyun içi mağaza penceresine işaret eder
+KO_OFF_EXIT_MENU_PTR=0x310 ; [2640 DOĞRULANDI] (784) CUIExitMenu* (VTable: 0x0103A03C) — ESC çıkış, karakter seçimi ve ayarlar menüsü penceresine işaret eder
+KO_OFF_RESURRECTION_PTR=0x314 ; [2640 DOĞRULANDI] (788) CUIResurrection* (VTable: 0x0104A270) — Priest diriltme (Rez) onay penceresine işaret eder
+KO_OFF_DISGUISE_PTR=0x338 ; [2640 DOĞRULANDI] (824) CUIDisguise* (TS Dönüşüm penceresi, VTable: 0x01037B1C) — Transformation Scroll (TS) yaratık dönüşüm seçim penceresine işaret eder
+KO_OFF_MESSENGER_MGR_PTR=0x340 ; [2640 DOĞRULANDI] (832) CUIMessengerManager* (VTable: 0x010413F4) — Arkadaş listesi ve özel mesajlaşma yöneticisine işaret eder
+KO_OFF_RENTAL_PTR=0x34C ; [2640 DOĞRULANDI] (844) CUIRental* (Eşya Kiralama, VTable: 0x010491E4) — Eşya kiralama (Rental) penceresine işaret eder
+KO_OFF_DURABILITY_CHECK_PTR=0x380 ; [2640 DOĞRULANDI] (896) CUIDurabilityCheck* (VTable: 0x01038960) — Düşük dayanıklılıklı (RPR gereken) eşya uyarı göstergesine işaret eder
+KO_OFF_PIECE_CHANGE_PTR=0x388 ; [2640 DOĞRULANDI] (904) CUIPieceChange* (Chaotic Generator, VTable: 0x01045CFC) — Chaotic Generator gem/fragment/kutu kırdırma penceresine işaret eder
+KO_OFF_MAIL_SYSTEM_PTR=0x390 ; [2640 DOĞRULANDI] (912) CUIMailSystem* (Letter / Posta, VTable: 0x01040708) — Oyun içi posta ve hediye kutusu (Letter/L) penceresine işaret eder
+KO_OFF_QUEST_TALK_PTR=0x3A4 ; [2640 DOĞRULANDI] (932) CUIQuestNpcTalk* m_pUIQuestTalk (VTable: 0x01047AE8) — NPC görev konuşma ve hikaye metni penceresine işaret eder
+KO_OFF_QUEST_MENU_PTR=0x3A8 ; [2640 DOĞRULANDI] (936) CUIQuestNpcMenu* m_pUIQuestMenu (VTable: 0x010478A8) — NPC görev seçim ve kabul/teslim listesi penceresine işaret eder
+KO_OFF_NPC_MENU_PTR=0x3B0 ; [2640 DOĞRULANDI] (944) CUINpcMenu* (VTable: 0x010441B4) — Genel NPC etkileşim menüsü penceresine işaret eder
+KO_OFF_QUEST_VIEWER_PTR=0x3B4 ; [2640 DOĞRULANDI] (948) CUIQuestViewer* (J Görev Listesi, VTable: 0x01048334) — J tuşu aktif ve tamamlanan görevler takip penceresine işaret eder
+KO_OFF_QUEST_MAP_PTR=0x3BC ; [2640 DOĞRULANDI] (956) CUIQuestMap* (VTable: 0x010474B4) — Görev hedeflerini harita üzerinde gösteren pencereye işaret eder
+KO_OFF_INSTANCE_MGR_PTR=0x3C4 ; [2640 DOĞRULANDI] (964) CInstanceManager* (VTable: 0x0102C6F0) — Zindan ve instanced harita (FT/JR/BDW/Draki) durum yöneticisine işaret eder
+KO_OFF_EVENT_MGR_UI_PTR=0x3D4 ; [2640 DOĞRULANDI] (980) CUIEventManager* (BDW/Chaos/JR kayıt barı, VTable: 0x0103944C) — BDW, Chaos ve Juraid Mountain etkinlik kayıt ve geri sayım çubuğuna işaret eder
+KO_OFF_TOURNAMENT_PTR=0x3D8 ; [2640 DOĞRULANDI] (984) CUITournament* (VTable: 0x0104E5E0) — Klan turnuvası ve özel arena arayüz penceresine işaret eder
+KO_OFF_ITEM_SEAL_PTR=0x3E0 ; [2640 DOĞRULANDI] (992) CUIItemSeal* (VTable: 0x0103E0AC) — Eşya kilitleme/açma (Item Seal/Unseal) penceresine işaret eder
+KO_OFF_TASKBAR_MAIN_PTR=0x3E8 ; [2640 DOĞRULANDI] (1000) CUITaskBar_Main* (VTable: 0x0104E33C) — Alt ana görev/menü butonları çubuğuna işaret eder
+KO_OFF_TASKBAR_SUB_PTR=0x3EC ; [2640 DOĞRULANDI] (1004) CUITaskBar_Sub* (VTable: 0x0104E4D8) — Alt ikincil görev/kısayol çubuğuna işaret eder
+KO_OFF_HPBAR_PTR=0x3F0 ; [2640 DOĞRULANDI] (1008) CUIHPBar* (Sol üst HP/MP/EXP bar, VTable: 0x0103C92C) — Sol üst karakter HP, MP, EXP ve seviye çubuğu penceresine işaret eder
+KO_OFF_MINIMAP_PTR=0x3F4 ; [2640 DOĞRULANDI] (1012) CUIMiniMap* (VTable: 0x01041CE0) — Sağ üst mini harita (MiniMap) penceresine işaret eder
+KO_OFF_MINIMENU_PTR=0x3F8 ; [2640 DOĞRULANDI] (1016) CUIMiniMenu* (VTable: 0x01041E14) — Mini harita altındaki hızlı erişim ikon menüsüne işaret eder
+KO_OFF_RADDER_PTR=0x400 ; [2640 DOĞRULANDI] (1024) CUIRadder* (Savaş/Etkinlik skor tablosu, VTable: 0x01048614) — Savaş ve etkinlik anlık skor tablosu (Ladder) penceresine işaret eder
+
+; --- Pet, Genie, Auto-Loot, Pazar ve Yeni 2640 Sistemleri [YENİ EKLENDİ] ---
+KO_OFF_PET_MENU_PTR=0x410 ; [2640 DOĞRULANDI] (1040) CUIPetMenu* (VTable: 0x01045938) — Pet komut (Saldır/Topla/Takip Et) kontrol menüsüne işaret eder
+KO_OFF_PET_STATE_PTR=0x414 ; [2640 DOĞRULANDI] (1044) CUIPetState* (VTable: 0x01045B64) — Pet seviye, açlık, EXP ve stat bilgisi penceresine işaret eder
+KO_OFF_PET_ITEM_PTR=0x418 ; [2640 DOĞRULANDI] (1048) CUIPetItem* (Pet Envanter/Oto Kutu eşyası, VTable: 0x010457F0) — Pet envanteri ve oto-kutu (Auto-Loot) eşya yuvası penceresine işaret eder
+KO_OFF_PET_SKILL_PTR=0x41C ; [2640 DOĞRULANDI] (1052) CUIPetSkill* (VTable: 0x01045A2C) — Pet yetenek ve pasif beceri penceresine işaret eder
+KO_OFF_PET_HOTKEY_PTR=0x420 ; [2640 DOĞRULANDI] (1056) CUIPetHotkey* (VTable: 0x01045598) — Pet beceri kısayol çubuğu penceresine işaret eder
+KO_OFF_PET_HPBAR_PTR=0x428 ; [2640 DOĞRULANDI] (1064) CUIPetHpBar* (VTable: 0x010456F4) — Aktif pet HP/MP durum göstergesine işaret eder
+KO_OFF_CHARACTER_SEAL_PTR=0x434 ; [2640 DOĞRULANDI] (1076) CUICharacterSeal* (Cypher Ring, VTable: 0x01033A70) — Cypher Ring karakter mühürleme ve aktarım penceresine işaret eder
+KO_OFF_MAGIC_SKILL_MNG=0x4A8 ; [2640 DOĞRULANDI] (1192) CMagicSkillMng* m_pMagicSkillMng (VTable: 0x0102CAEC) — Karakterin büyü/skill kullanımı, cooldown ve paket gönderim motoruna işaret eder
+KO_OFF_PET_MAGIC_MNG=0x4AC ; [2640 DOĞRULANDI] (1196) CPetMagicMng* (VTable: 0x0102E338) — Pet yetenek ve büyü kullanım motoruna işaret eder
+KO_OFF_NPC_TALK_PTR=0x4B0 ; [2640 DOĞRULANDI] (1200) CUINpcTalk* (VTable: 0x01044390) — Standart NPC sohbet ve bilgi penceresine işaret eder
+KO_OFF_NPC_CHANGE_EVENT_PTR=0x4B4 ; [2640 DOĞRULANDI] (1204) CUINPCChangeEvent* (VTable: 0x01043F84) — NPC etkinlik/kupon dönüştürme penceresine işaret eder
+KO_OFF_WARP_UI_PTR=0x4B8 ; [2640 DOĞRULANDI] (1208) CUIWarp* (Teleport Gate penceresi, VTable: 0x01051808) — Teleport Gate harita ışınlanma seçim penceresine işaret eder
+KO_OFF_PET_MGR_PTR=0x4DC ; [2640 DOĞRULANDI] (1244) CPetMgr* (Pet/Oto Kutu yöneticisi, VTable: 0x0102E3A8) — Pet çağırma, davranış ve oto-kutu sistem yöneticisine işaret eder
+KO_OFF_KING_MGR_PTR=0x4E0 ; [2640 DOĞRULANDI] (1248) CKingSystemMgr* (Krallık yöneticisi, VTable: 0x0102C734) — Krallık seçimi, hazine, vergi ve kral duyuruları yöneticisine işaret eder
+KO_OFF_BUY_STORE_MGR_PTR=0x548 ; [2640 DOĞRULANDI] (1352) CUIBuyStoreMgr* (Alış Pazarı yöneticisi, VTable: 0x0103215C) — Alış pazarı (Buying Merchant) kurma ve yönetim penceresine işaret eder
+KO_OFF_SUPERMARKET_PTR=0x54C ; [2640 DOĞRULANDI] (1356) CUISupermaketMain* (Mithril/Pazar arama, VTable: 0x0104DB84) — Pazar arama (Merchant Eye / Menissiah) ana penceresine işaret eder
+KO_OFF_SCHEDULER_MGR_PTR=0x570 ; [2640 DOĞRULANDI] (1392) CUISchedulerMgr* (Etkinlik Saatleri, VTable: 0x0104AC44) — Günlük etkinlik saatleri ve takvim yöneticisine işaret eder
+KO_OFF_GENIE_PTR=0x578 ; [2640 DOĞRULANDI] (1400) CUIAngerSkillGage* (VTable: 0x010302DC; gerçek CGenie* = [[s_pProcMain+0x57C]+0x3BC]) — Öfke/Anger yetenek barı arayüzüne işaret eder (gerçek CGenie* = [[s_pProcMain+0x57C]+0x3BC])
+KO_OFF_GENIE_MAIN_PTR=0x57C ; [2640 DOĞRULANDI] (1404) CUIGenie_Main* (Genie Ayar Penceresi, VTable: 0x0103B6F8) — Genie otomatik saldırı, destek, pot ve tamir ayarları ana penceresine işaret eder
+KO_OFF_GENIE_SUB_PTR=0x580 ; [2640 DOĞRULANDI] (1408) CUIGenie_Sub* (Genie Başlat/Durdur Üst Çubuğu, VTable: 0x0103B92C) — Genie başlat/durdur ve kalan süre üst kontrol çubuğuna işaret eder
+KO_OFF_CHAOS_SKILLTREE_PTR=0x58C ; [2640 DOĞRULANDI] (1420) CUIChaosSkillTreeDlg* (VTable: 0x01032F88) — Chaos etkinliği özel yetenek ağacı penceresine işaret eder
+KO_OFF_CLAN_WINDOW_PTR=0x5B0 ; [2640 DOĞRULANDI] (1456) CUIClanWindow* (Klan penceresi, VTable: 0x01035B14) — Gelişmiş klan üye, bağış ve bilgi yönetim penceresine işaret eder
+KO_OFF_ITEM_CRASH_PTR=0x5C4 ; [2640 DOĞRULANDI] (1476) CUIItemCrash* (Eşya Parçalama, VTable: 0x0103DB40) — Eşya parçalama ve materyal elde etme penceresine işaret eder
+KO_OFF_ZONE_CHANNEL_PTR=0x5C8 ; [2640 DOĞRULANDI] (1480) CUIZoneChannel* (Military Camp Kanal Seçimi, VTable: 0x0105211C) — Military Camp / harita kanalı değiştirme penceresine işaret eder
+KO_OFF_REBUY_PTR=0x5CC ; [2640 DOĞRULANDI] (1484) CUIRebuy* (NPC Satılan Eşyayı Geri Alma, VTable: 0x01048B44) — NPC mağazasına satılan eşyaları geri alma (Rebuy) penceresine işaret eder
+KO_OFF_ACHIEVEMENTS_PTR=0x5EC ; [2640 DOĞRULANDI] (1516) CUIAchievements* (Başarım / Title penceresi, VTable: 0x0102FC7C) — Başarım (Achievement) görevleri ve ünvan seçim penceresine işaret eder
+KO_OFF_COMMANDER_SKILL_PTR=0x604 ; [2640 DOĞRULANDI] (1540) CUICommanderSkill* (Savaş Komutanı yetenekleri, VTable: 0x01036FB4) — Lunar War savaş komutanı özel yetenek penceresine işaret eder
+KO_OFF_VANGUARD_PTR=0x614 ; [2640 DOĞRULANDI] (1556) CUIBountyPaper* (VTable: 0x01031880; gerçek CUIVanguard* = [[s_pProcMain+0x614]+0x13C]) — Ödül avcılığı / Bounty belgesi penceresine işaret eder (gerçek CUIVanguard* = [[s_pProcMain+0x614]+0x13C])
+KO_OFF_PRESET_PTR=0x658 ; [2640 DOĞRULANDI] (1624) CUIPreset* (Stat/Skill Preset, VTable: 0x01046858; +0x654 aslında CUIDayPrice*) — Kayıtlı Stat/Skill dizilimi (Preset) değiştirme penceresine işaret eder
+KO_OFF_CAPTCHA_PTR=0x668 ; [2640 DOĞRULANDI] (1640) CUICaptcha* (Captcha doğrulama penceresi, VTable: 0x010321C0) — Bot doğrulama (Captcha) kod giriş penceresine işaret eder
+KO_OFF_MINI_CAPTCHA_PTR=0x66C ; [2640 DOĞRULANDI] (1644) CUIMiniCaptcha* (Mini Captcha bildirimi, VTable: 0x01032294) — Ekran köşesindeki mini Captcha uyarı simgesine işaret eder
+KO_OFF_CAPTCHA_TALK_PTR=0x670 ; [2640 DOĞRULANDI] (1648) CUICaptcha_Talk* (VTable: 0x0101BF68) — Captcha doğrulama bilgilendirme diyalog penceresine işaret eder
+KO_OFF_SPECIAL_AUCTION_PTR=0x688 ; [2640 DOĞRULANDI] (1672) CUISpecialAuction* (Akara's Altar, VTable: 0x0104D500) — Akara's Altar günlük açık artırma penceresine işaret eder
+KO_OFF_NEW_LOOTING_OPT_PTR=0x698 ; [2640 DOĞRULANDI] (1688) NewLootingPair* (8 bayt sarmalayıcı: +0x00 = CUINewLootingOption*, +0x04 = CUINewLooting*) — Gelişmiş oto-kutu filtre ayarları (+0x00) ve toplama penceresi (+0x04) sarmalayıcısına işaret eder
+KO_OFF_KILL_COUNT_PTR=0x69C ; [2640 DOĞRULANDI] (1692) CUI_KillCount* (VTable: 0x01052A10) — Etkinlik/savaş öldürme sayacı (Kill Count) göstergesine işaret eder
+KO_OFF_ATTENDANCE_PTR=0x6AC ; [2640 DOĞRULANDI] (1708) CUIAttendanceCheck* (VTable: 0x0103050C) — Günlük giriş (Attendance Check) ödül takvimi penceresine işaret eder
+KO_OFF_ROULETTE_PTR=0x6B0 ; [2640 DOĞRULANDI] (1712) CUIBoard_Roulette* (Wheel of Fun, VTable: 0x01031364) — Wheel of Fun çarkıfelek ödül penceresine işaret eder
+KO_OFF_SHOP_BAN_LIST_PTR=0x6B4 ; [2640 DOĞRULANDI] (1716) CUI_ShopBanList* (Pazar Engelleme Listesi, VTable: 0x010531B8) — Pazar engelleme (Merchant Block) listesi penceresine işaret eder
+KO_OFF_VOICE_CHAT_MGR_PTR=0x6B8 ; [2640 DOĞRULANDI] (1720) CVoiceChatMng* (Sesli Sohbet Yöneticisi, VTable: 0x01053998) — Oyun içi parti/klan sesli sohbet (Voice Chat) ses yöneticisine işaret eder
+KO_OFF_DESTROY_ITEM_PTR=0x6BC ; [2640 DOĞRULANDI] (1724) CUIDestoryItemIntro* (Yeni Eşya Yok Etme penceresi, VTable: 0x0101E2D0) — Eşya kalıcı yok etme (Destroy Item) onay penceresine işaret eder
+KO_OFF_SURVIVAL_PTR=0x6CC ; [2640 DOĞRULANDI] (1740) CSurvival* (Yeni Survival Modu penceresi, VTable: 0x0101B9C0) — Survival / hayatta kalma etkinlik modu arayüz yöneticisine işaret eder
+KO_OFF_KNIGHT_MARBLE_PTR=0x6DC ; [2640 DOĞRULANDI] (1756) UIEventKnightMarble* (VTable: 0x01039268) — Knight Marble zar/masa oyunu etkinlik penceresine işaret eder
+KO_OFF_SHADER_OPTION_PTR=0x6EC ; [2640 DOĞRULANDI] (1772) UI_ShaderOption* (Yeni DX9/Shader Grafik Ayarları, VTable: 0x0101D434) — DX9/DX11 ve Shader grafik efekt ayarları penceresine işaret eder
+KO_OFF_DAMAGE_METER_PTR=0x6F4 ; [2640 DOĞRULANDI] (1780) UIDamageMeter* (Yeni Hasar Ölçer penceresi, VTable: 0x0101E700) — Detaylı hasar ölçer (Damage Meter) analiz penceresine işaret eder
+KO_OFF_DAMAGE_METER_MINI_PTR=0x6F8 ; [2640 DOĞRULANDI] (1784) UIDamageMeter_Mini* (Parti/Mini Hasar Ölçer, VTable: 0x0101E62C) — Kompakt mini/parti hasar ölçer göstergesine işaret eder
+KO_OFF_VOICE_CHAT_UI_PTR=0x6FC ; [2640 DOĞRULANDI] (1788) UI_VoiceChat_New* (Yeni Sesli Sohbet UI, VTable: 0x01053508) — Yeni sesli sohbet mikrofon/kanal kontrol arayüzüne işaret eder
+KO_OFF_OTHER_USER_STATE_PTR=0x704 ; [2640 DOĞRULANDI] (1796) UIOtherUserState* (Yeni Hedef Oyuncu Ekipman İnceleme, VTable: 0x0101C890) — Hedef oyuncunun kuşanılmış ekipman ve statlarını inceleme (View Info) penceresine işaret eder
+KO_OFF_RONARK_WAR_RESULT_PTR=0x708 ; [2640 DOĞRULANDI] (1800) CUIRonarkWarResult* (Yeni Ronark War Sonuç UI, VTable: 0x0101B730) — Ronark War etkinlik sonu skor ve ödül sonuç penceresine işaret eder
+KO_OFF_TICKET_EXCHANGE_PTR=0x70C ; [2640 DOĞRULANDI] (1804) CUITiketExchange* (Yeni Bilet Takas UI, VTable: 0x0101BDBC) — Bilet/kupon takas (Ticket Exchange) arayüz penceresine işaret eder
+KO_OFF_KEY_CUSTOM_PTR=0x720 ; [2640 DOĞRULANDI] (1824) UI_KeyCustom* (Yeni Tuş Atama UI, VTable: 0x0101CA88) — Özel klavye tuş atama (Key Customization) ayar penceresine işaret eder
+
+; --- Ek CGameProcMain UI & Alt Yönetici Ofsetleri [YENİ EKLENDİ] ---
+KO_OFF_ANGER_SKILL_GAGE_PTR=0x578 ; [2640 DOĞRULANDI] (1400) CUIAngerSkillGage* ([s_pProcMain+0x578], VTable: 0x010302DC) — Öfke (Anger) patlaması doluluk göstergesi arayüzüne işaret eder
+KO_OFF_BOUNTY_PAPER_PTR=0x614 ; [2640 DOĞRULANDI] (1556) CUIBountyPaper* ([s_pProcMain+0x614], VTable: 0x01031880) — Bounty/Vanguard aranan oyuncu bilgi kağıdı penceresine işaret eder
+KO_OFF_DAY_PRICE_PTR=0x654 ; [2640 DOĞRULANDI] (1620) CUIDayPrice* ([s_pProcMain+0x654], VTable: 0x01037934) — Günlük eşya piyasa/teklif fiyatı bilgi penceresine işaret eder
+KO_OFF_GENIE_MGR_IN_MAIN=0x3BC ; [2640 DOĞRULANDI] (956) CGenie* ([CUIGenie_Main+0x3BC] = [[s_pProcMain+0x57C]+0x3BC]) — CUIGenie_Main içindeki gerçek CGenie otomatik avlanma motoru ofsetini tutar
+KO_OFF_VANGUARD_INNER_PTR=0x13C ; [2640 DOĞRULANDI] (316) CUIVanguard* ([CUIBountyPaper+0x13C] = [[s_pProcMain+0x614]+0x13C]) — CUIBountyPaper içindeki gömülü CUIVanguard alt pencere işaretçisi ofsetini tutar
+KO_OFF_VIRTUAL_INVENTORY_PTR=0x244 ; [2640 DOĞRULANDI] (580) CUIVirtualInventory* (VTable: 0x010507AC) — Etkinlik/özel mod sanal envanter (Virtual Inventory) penceresine işaret eder
+KO_OFF_CREATE_CLAN_NAME_PTR=0x278 ; [2640 DOĞRULANDI] (632) CUICreateClanName* (VTable: 0x0103757C) — Yeni klan adı belirleme ve oluşturma penceresine işaret eder
+KO_OFF_BLACK_LIST_CAPTURE_PTR=0x280 ; [2640 DOĞRULANDI] (640) CUIBlackListCapture* (VTable: 0x01030EB0) — Kara liste ve kural ihlali ekran görüntüsü alma penceresine işaret eder
+KO_OFF_RE_BORDER_DFF_PTR=0x284 ; [2640 DOĞRULANDI] (644) CUI_Re_BorderDFF* (VTable: 0x0105302C) — Yenilenmiş Border Defense War (BDW) skor ve durum penceresine işaret eder
+KO_OFF_TRAINING_PTR=0x29C ; [2640 DOĞRULANDI] (668) CUITraining* (VTable: 0x0104F54C) — Yeni oyuncu eğitim/öğretici (Training) penceresine işaret eder
+KO_OFF_QUEST_EDIT_PTR=0x2AC ; [2640 DOĞRULANDI] (684) CUIQuestEdit* (VTable: 0x01046E64) — Görev metni/not düzenleme yardımcı penceresine işaret eder
+KO_OFF_TRADE_BBSEDIT_DLG_PTR=0x2B8 ; [2640 DOĞRULANDI] (696) CUITradeBBSEditDlg* (VTable: 0x0104E934) — Ticaret ilan panosuna yeni ilan yazma/düzenleme penceresine işaret eder
+KO_OFF_DUEL_LIST_PTR=0x2D4 ; [2640 DOĞRULANDI] (724) CUIDuelList* (VTable: 0x01038514) — Arena/düello davet ve karşılaşma listesi penceresine işaret eder
+KO_OFF_TRADE_ITEM_DISPLAY_PTR=0x2DC ; [2640 DOĞRULANDI] (732) CUITradeItemDisplay* (VTable: 0x0104EFF0) — Satış pazarı tezgah eşya vitrini penceresine işaret eder
+KO_OFF_TRADE_ITEM_DISPLAY_SPECIAL_PTR=0x2E0 ; [2640 DOĞRULANDI] (736) CUITradeItemDisplaySpecial* (VTable: 0x0104F0C4) — Özel/premium pazar eşya vitrini penceresine işaret eder
+KO_OFF_TRADE_MESSAGE_PTR=0x2E4 ; [2640 DOĞRULANDI] (740) CUITradeMessage* (VTable: 0x0104F198) — Pazar kurma reklam mesajı giriş penceresine işaret eder
+KO_OFF_WEB_PAGE_PTR=0x2F0 ; [2640 DOĞRULANDI] (752) CUIWebPage* (VTable: 0x01051BB4) — Oyun içi gömülü web tarayıcı penceresine işaret eder
+KO_OFF_GENERAL_WEB_PAGE_PTR=0x2F4 ; [2640 DOĞRULANDI] (756) CUIGeneralWebPage* (VTable: 0x0103AD48) — Genel duyuru ve etkinlik web sayfası görüntüleyici penceresine işaret eder
+KO_OFF_SYMBOL_REGIST_PTR=0x2F8 ; [2640 DOĞRULANDI] (760) CUISymbolRegist* (VTable: 0x0104DDA4) — Klan sembolü (Symbol) yükleme ve kaydetme penceresine işaret eder
+KO_OFF_MARK_SELECT_PTR=0x2FC ; [2640 DOĞRULANDI] (764) CUIMarkSelect* (VTable: 0x01040F3C) — Klan bayrak/arma simgesi seçim penceresine işaret eder
+KO_OFF_WARFARE_NPC_PTR=0x300 ; [2640 DOĞRULANDI] (768) CUIWarfareNpc* (VTable: 0x010510E8) — Castle Siege War (CSW) NPC yönetim penceresine işaret eder
+KO_OFF_WARFARE_REQUEST_LIST_PTR=0x304 ; [2640 DOĞRULANDI] (772) CUIWarfareRequestList* (VTable: 0x01051230) — CSW kale savaşı katılım başvuru listesi penceresine işaret eder
+KO_OFF_WARFARE_CASTLE_KEEP_UNION_PTR=0x308 ; [2640 DOĞRULANDI] (776) CUIWarfareCastleKeepUnion* (VTable: 0x01050FD8) — CSW kale sahibi klan ittifakı (Union) yönetim penceresine işaret eder
+KO_OFF_WARFARE_SCHEDULE_PTR=0x30C ; [2640 DOĞRULANDI] (780) CUIWarfareSchedule* (VTable: 0x0105132C) — CSW kale savaşı takvim ve saat belirleme penceresine işaret eder
+KO_OFF_CHANGE_ID_PTR=0x318 ; [2640 DOĞRULANDI] (792) CUIChangeID* (VTable: 0x0103284C) — Name Change Scroll (NCS) karakter adı değiştirme penceresine işaret eder
+KO_OFF_CHANGE_ID_RESULT_PTR=0x31C ; [2640 DOĞRULANDI] (796) CUIChangeID_Result* (VTable: 0x01032A60) — Karakter adı değişikliği sonuç bildirim penceresine işaret eder
+KO_OFF_CHANGE_ID_CHECK_PTR=0x320 ; [2640 DOĞRULANDI] (800) CUIChange_ID_Check* (VTable: 0x01032D30) — Yeni karakter adının uygunluk kontrol penceresine işaret eder
+KO_OFF_FORCE_BAR_PTR=0x324 ; [2640 DOĞRULANDI] (804) CUIForceBar* (VTable: 0x0103A934) — Genişletilmiş ittifak/Force parti durum çubuğuna işaret eder
+KO_OFF_WARFARE_TAX_LIST_PTR=0x328 ; [2640 DOĞRULANDI] (808) CUIWarfareTaxList* (VTable: 0x01051510) — CSW kale vergi oranları ve gelir listesi penceresine işaret eder
+KO_OFF_WARFARE_ADMINISTRATION_NPC_PTR=0x32C ; [2640 DOĞRULANDI] (812) CUIWarfareAdministrationNpc* (VTable: 0x01050EB0) — CSW kale idaresi ve savunma NPC yönetim penceresine işaret eder
+KO_OFF_KNIGHTS_ORNAMENT_PTR=0x330 ; [2640 DOĞRULANDI] (816) CUIKnightsOrnament* (VTable: 0x0103F388) — Klan pelerin süsleme ve dekorasyon penceresine işaret eder
+KO_OFF_KNIGHTS_MANTLE_SHOP_PTR=0x334 ; [2640 DOĞRULANDI] (820) CUIKnightsMantleShop* (VTable: 0x0103F14C) — Klan pelerin (Mantle/Cape) satın alma mağazası penceresine işaret eder
+KO_OFF_SYMBOL_PREVIEW_PTR=0x33C ; [2640 DOĞRULANDI] (828) CUISymbol_Preview* (VTable: 0x0104DE78) — Klan sembolü önizleme penceresine işaret eder
+KO_OFF_CONVERSATION_PTR=0x344 ; [2640 DOĞRULANDI] (836) CUIConversation* (VTable: 0x01037348) — Özel sohbet konuşma penceresine işaret eder
+KO_OFF_ROOKIE_TIP_PTR=0x348 ; [2640 DOĞRULANDI] (840) CUIRookieTip* (VTable: 0x0104A5C0) — Yeni başlayan oyuncular için ipucu (Rookie Tip) penceresine işaret eder
+KO_OFF_RENTAL_REGIST_PTR=0x350 ; [2640 DOĞRULANDI] (848) CUIRentalRegist* (VTable: 0x01049808) — Eşyayı kiraya verme kayıt penceresine işaret eder
+KO_OFF_RENTAL_ITEM_CHECK_PTR=0x354 ; [2640 DOĞRULANDI] (852) CUIRentalItemCheck* (VTable: 0x010495E8) — Kiralık eşya durum ve süre kontrol penceresine işaret eder
+KO_OFF_RENTAL_MESSAGE_PTR=0x358 ; [2640 DOĞRULANDI] (856) CUIRentalMessage* (VTable: 0x010496E4) — Eşya kiralama bildirim mesajı penceresine işaret eder
+KO_OFF_GUARD_PET_STATE_PTR=0x35C ; [2640 DOĞRULANDI] (860) CUIGuardPetState* (VTable: 0x0103C44C) — Koruyucu/Guard pet durum göstergesine işaret eder
+KO_OFF_PPCARD_INPUT_PTR=0x37C ; [2640 DOĞRULANDI] (892) CUIPPCardInput* (VTable: 0x010461BC) — Ön ödemeli kart / ESN kod giriş penceresine işaret eder
+KO_OFF_INVENTORY_REMAINING_SLOT_PTR=0x384 ; [2640 DOĞRULANDI] (900) CUIInventoryRemainingSlot* (VTable: 0x0103D9B8) — Envanterde kalan boş yuva sayısını gösteren uyarı penceresine işaret eder
+KO_OFF_CLOCK_PTR=0x38C ; [2640 DOĞRULANDI] (908) CUIClock* (VTable: 0x01035E08) — Oyun içi sunucu saati göstergesine işaret eder
+KO_OFF_SHOW_ICON_PTR=0x394 ; [2640 DOĞRULANDI] (916) CUIShowIcon* (VTable: 0x0104C4E4) — Ekran üstü özel etkinlik/durum simgesi görüntüleyicisine işaret eder
+KO_OFF_MSG_EDIT_PTR=0x398 ; [2640 DOĞRULANDI] (920) CUIMsgEdit* (VTable: 0x01042550) — Posta veya duyuru metin düzenleme kutusuna işaret eder
+KO_OFF_SEED_HELPER_PTR=0x39C ; [2640 DOĞRULANDI] (924) CUISeedHelper* (VTable: 0x0104B17C) — Seed yardımcı rehber arayüz penceresine işaret eder
+KO_OFF_QUEST_SEED_PTR=0x3A0 ; [2640 DOĞRULANDI] (928) CUIQuestSeed* (VTable: 0x01047E80) — Başlangıç/Seed görev rehberi penceresine işaret eder
+KO_OFF_EVENT_WEB_SELECT_PTR=0x3AC ; [2640 DOĞRULANDI] (940) CUIEventWebSelect* (VTable: 0x01039E90) — Web etkinlik bağlantısı seçim penceresine işaret eder
+KO_OFF_QUEST_COMPLETED_PTR=0x3B8 ; [2640 DOĞRULANDI] (952) CUIQuestCompleted* (VTable: 0x01046C80) — Tamamlanan görev kutlama ve ödül bildirimi penceresine işaret eder
+KO_OFF_QUEST_REQUITAL_PTR=0x3C0 ; [2640 DOĞRULANDI] (960) CUIQuestRequital* (VTable: 0x01047CF4) — Görev ödülü (Requital) seçim penceresine işaret eder
+KO_OFF_WAR_ICON_PTR=0x3C8 ; [2640 DOĞRULANDI] (968) CUIWarIcon* (VTable: 0x0102C61C) — Aktif savaş durumu üst bildirim simgesine işaret eder
+KO_OFF_MAIN_TOP_NOTICE_PTR=0x3CC ; [2640 DOĞRULANDI] (972) CUIMainTopNotice* (VTable: 0x01040B24) — Ekran üstü kayan ana duyuru şeridine işaret eder
+KO_OFF_MAIN_STORY_MGR_PTR=0x3D0 ; [2640 DOĞRULANDI] (976) CMainStoryMgr* (VTable: 0x0102CBC4) — Ana hikaye (Main Story) görev akışı yöneticisine işaret eder
+KO_OFF_COSPRE_REVIEW_PTR=0x3E4 ; [2640 DOĞRULANDI] (996) CUICospreReview* (VTable: 0x0103747C) — Kozmetik/Valkyrie/Pathos (Cospre) kıyafet önizleme penceresine işaret eder
+KO_OFF_REPORT_LIST_PTR=0x3FC ; [2640 DOĞRULANDI] (1020) CUIReportList* (VTable: 0x01049DE4) — Şerif/oyuncu rapor listesi penceresine işaret eder
+KO_OFF_RADDER2_PTR=0x404 ; [2640 DOĞRULANDI] (1028) CUIRadder2* (VTable: 0x010486F0) — İkincil savaş/etkinlik skor tablosu penceresine işaret eder
+KO_OFF_VOTE_BOARD_PTR=0x408 ; [2640 DOĞRULANDI] (1032) CUIVoteBoard* (VTable: 0x01050A00) — Kral veya etkinlik oylama panosu penceresine işaret eder
+KO_OFF_QUEST_MINI_TIP_PTR=0x40C ; [2640 DOĞRULANDI] (1036) CUIQuestMiniTip* (VTable: 0x010476A4) — Ekran kenarı mini görev ipucu takip kutusuna işaret eder
+KO_OFF_NPC_PET_UPGRADE_PTR=0x424 ; [2640 DOĞRULANDI] (1060) CUINpcPetUpgrade* (VTable: 0x010442B4) — Pet dönüştürme ve seviye yükseltme NPC penceresine işaret eder
+KO_OFF_PET_BALLOON_MGR_PTR=0x42C ; [2640 DOĞRULANDI] (1068) CUIPetBalloonMgr* (VTable: 0x01045450) — Pet baş üstü konuşma balonu yöneticisine işaret eder
+KO_OFF_NPCBALLOON_MGR_PTR=0x430 ; [2640 DOĞRULANDI] (1072) CNPCBalloonMgr* (VTable: 0x0102E24C) — NPC baş üstü konuşma balonu yöneticisine işaret eder
+KO_OFF_CHR_SEAL_TRANS_PTR=0x438 ; [2640 DOĞRULANDI] (1080) CUIChrSealTrans* (VTable: 0x01034BA4) — Karakter mühürleme (Cypher Ring) transfer onay penceresine işaret eder
+KO_OFF_CHR_SEAL_TOOLTIP_PTR=0x43C ; [2640 DOĞRULANDI] (1084) CUIChrSealTooltip* (VTable: 0x01034AC0) — Mühürlü yüzük içindeki karakterin stat/ekipman önizleme ipucuna işaret eder
+KO_OFF_FORTUNE_PTR=0x440 ; [2640 DOĞRULANDI] (1088) CUIFortune* (VTable: 0x0103AB94) — Şans/fal etkinliği (Fortune) penceresine işaret eder
+KO_OFF_REPORTER_LIST_PTR=0x444 ; [2640 DOĞRULANDI] (1092) CUIReporterList* (VTable: 0x01049C24) — Oyun içi raporlayıcı/şerif üye listesi penceresine işaret eder
+KO_OFF_REPORTER_AGREEMENT_MSG_PTR=0x448 ; [2640 DOĞRULANDI] (1096) CUIReporterAgreementMsg* (VTable: 0x01049A44) — Raporlama sözleşmesi onay mesajı penceresine işaret eder
+KO_OFF_KEYBOARD_TOOL_TIP_PTR=0x44C ; [2640 DOĞRULANDI] (1100) CUIKeyboardToolTip* (VTable: 0x0103E4C0) — Klavye kısayol yardım ipucu penceresine işaret eder
+KO_OFF_CLAN_BBS_PTR=0x450 ; [2640 DOĞRULANDI] (1104) CUIClanBBS* (VTable: 0x01034E38) — Klan arama ve üye alım ilan panosu penceresine işaret eder
+KO_OFF_JOIN_FORCE_PTR=0x454 ; [2640 DOĞRULANDI] (1108) CUIJoinForce* (VTable: 0x0103E390) — İttifak/Force katılım davet penceresine işaret eder
+KO_OFF_CLAN_POINT_PTR=0x458 ; [2640 DOĞRULANDI] (1112) CUIClanPoint* (VTable: 0x0103539C) — Klan NP bağış ve puan yönetimi penceresine işaret eder
+KO_OFF_REALM_POINT_SAVE_PTR=0x45C ; [2640 DOĞRULANDI] (1116) CUIRealmPointSave* (VTable: 0x010489FC) — Ulusal/Realm puanı kaydetme ve aktarım penceresine işaret eder
+KO_OFF_LEADER_TRANSFER_PTR=0x460 ; [2640 DOĞRULANDI] (1120) CUILeaderTransfer* (VTable: 0x0103FA40) — Klan liderliği devir penceresine işaret eder
+KO_OFF_CLAN_POINT_SAVE_LIST_PTR=0x464 ; [2640 DOĞRULANDI] (1124) CUIClanPointSaveList* (VTable: 0x01035598) — Klan NP bağışı yapan üyeler listesi penceresine işaret eder
+KO_OFF_CLAN_POINT_LIST_OR_SAVE_PTR=0x468 ; [2640 DOĞRULANDI] (1128) CUIClanPointListOrSave* (VTable: 0x0103547C) — Klan puanı listeleme veya bağış seçim penceresine işaret eder
+KO_OFF_CLOAK_PALETTE_PTR=0x46C ; [2640 DOĞRULANDI] (1132) CUICloakPalette* (VTable: 0x01035D34) — Klan pelerin renk paleti seçim penceresine işaret eder
+KO_OFF_CLAN_LADDER_POINT_LIST_PTR=0x470 ; [2640 DOĞRULANDI] (1136) CUIClanLadderPointList* (VTable: 0x0103566C) — Klan aylık Ladder NP katkı listesi penceresine işaret eder
+KO_OFF_MOVIE_SAVE_PTR=0x474 ; [2640 DOĞRULANDI] (1140) CUIMovieSave* (VTable: 0x010422D4) — Oyun içi video kayıt başlatma ve kaydetme penceresine işaret eder
+KO_OFF_MOVIE_RESULT_PTR=0x478 ; [2640 DOĞRULANDI] (1144) CUIMovieResult* (VTable: 0x010421F0) — Video kaydı tamamlandı sonuç bildirim penceresine işaret eder
+KO_OFF_MOVIE_RESOLUTION_PTR=0x47C ; [2640 DOĞRULANDI] (1148) CUIMovieResolution* (VTable: 0x01042100) — Oyun içi video kayıt çözünürlüğü seçim penceresine işaret eder
+KO_OFF_COMBINATE_ITEM_PTR=0x480 ; [2640 DOĞRULANDI] (1152) CUICombinateItem* (VTable: 0x01036764) — Eşya birleştirme/üretim (Crafting/Combination) penceresine işaret eder
+KO_OFF_COMBINATION_METHOD_PTR=0x484 ; [2640 DOĞRULANDI] (1156) CUICombinationMethod* (VTable: 0x010368E4) — Eşya birleştirme tarif ve yöntem rehberi penceresine işaret eder
+KO_OFF_QUEST_NPC_TALK2_PTR=0x488 ; [2640 DOĞRULANDI] (1160) CUIQuestNpcTalk2* (VTable: 0x01047C08) — Gelişmiş ikinci tip NPC görev konuşma penceresine işaret eder
+KO_OFF_QUEST_NPC_MENU2_PTR=0x48C ; [2640 DOĞRULANDI] (1164) CUIQuestNpcMenu2* (VTable: 0x010479A8) — Gelişmiş ikinci tip NPC görev seçim menüsüne işaret eder
+KO_OFF_WAR_MESSAGE_PTR=0x4BC ; [2640 DOĞRULANDI] (1212) CWarMessage* (VTable: 0x01053EDC) — Savaş bölgesi olay ve zafer mesajları yöneticisine işaret eder
+KO_OFF_ORDER_MESSAGE_PTR=0x4C0 ; [2640 DOĞRULANDI] (1216) COrderMessage* (VTable: 0x0102E320) — Komutan emir ve üst bildirim mesajı yöneticisine işaret eder
+KO_OFF_LIGHT_MGR_PTR=0x4C4 ; [2640 DOĞRULANDI] (1220) CLightMgr* (VTable: 0x0102C744) — Sahne dinamik ışık kaynakları yöneticisine işaret eder
+KO_OFF_BGMMANAGER_PTR=0x4C8 ; [2640 DOĞRULANDI] (1224) CBGMManager* (VTable: 0x0101B3D8) — Harita arka plan müziği (BGM) çalma yöneticisine işaret eder
+KO_OFF_EVENT_MANAGER_PTR=0x4CC ; [2640 DOĞRULANDI] (1228) CEventManager* (VTable: 0x0101F2B0) — Oyun içi etkinlik zamanlama ve durum mantığı yöneticisine işaret eder
+KO_OFF_ENVIRONMENT_SOUND_PTR=0x4D0 ; [2640 DOĞRULANDI] (1232) CEnvironmentSound* (VTable: 0x0101F2A0) — Harita ortam ve doğa sesleri (Ambient Sound) yöneticisine işaret eder
+KO_OFF_EVENT_SUB_MANAGER_PTR=0x4D8 ; [2640 DOĞRULANDI] (1240) CEventSubManager* (VTable: 0x0101F2E0) — Alt etkinlik kuralları ve tetikleyici yöneticisine işaret eder
+KO_OFF_MAP_SYSTEM_MGR_PTR=0x4E4 ; [2640 DOĞRULANDI] (1252) CMapSystemMgr* (VTable: 0x0102CBCC) — Harita geçişi, bölge kuralları ve minimap sistem yöneticisine işaret eder
+KO_OFF_PRISON_PTR=0x4E8 ; [2640 DOĞRULANDI] (1256) CPrison* (VTable: 0x0102EE38) — Disiplin Zindanı (Prison/Hapishane) görev ve çıkış yöneticisine işaret eder
+KO_OFF_BATTLE_ZONE_PTR=0x4EC ; [2640 DOĞRULANDI] (1260) CBattleZone* (VTable: 0x0101B3D0) — Lunar War ve savaş bölgesi durumu yöneticisine işaret eder
+KO_OFF_NEW_SEED_TIP_PTR=0x4F0 ; [2640 DOĞRULANDI] (1264) CNewSeedTip* (VTable: 0x0102E058) — Güncel yeni oyuncu rehberi/ipucu yöneticisine işaret eder
+KO_OFF_FADE_DATA_PTR=0x4F4 ; [2640 DOĞRULANDI] (1268) CFadeData* (VTable: 0x0101F2F0) — Ekran kararma/açılma (Fade In/Out) geçiş efekt yöneticisine işaret eder
+KO_OFF_CHAT_ROOM_CREAT_PTR=0x528 ; [2640 DOĞRULANDI] (1320) CUIChatRoomCreat* (VTable: 0x010341B8) — Özel sohbet odası oluşturma penceresine işaret eder
+KO_OFF_CHAT_ROOM_MAIN_PTR=0x52C ; [2640 DOĞRULANDI] (1324) CUIChatRoomMain* (VTable: 0x01034618) — Özel sohbet odası ana konuşma penceresine işaret eder
+KO_OFF_CHAT_ROOM_IN_BOX_PTR=0x530 ; [2640 DOĞRULANDI] (1328) CUIChatRoomInBox* (VTable: 0x010343D0) — Sohbet odası gelen davet/mesaj kutusuna işaret eder
+KO_OFF_CHAT_ROOM_MINIMENU_PTR=0x534 ; [2640 DOĞRULANDI] (1332) CUIChatRoomMinimenu* (VTable: 0x0103472C) — Sohbet odası küçültülmüş hızlı erişim menüsüne işaret eder
+KO_OFF_NEST_INDUN_PTR=0x538 ; [2640 DOĞRULANDI] (1336) CUINestIndun* (VTable: 0x01043424) — Özel zindan (Nest/Instance Dungeon) bilgi ve giriş penceresine işaret eder
+KO_OFF_REQUEST_HELP_BUTTON_PTR=0x540 ; [2640 DOĞRULANDI] (1344) CUIRequestHelpButton* (VTable: 0x0104A15C) — Yardım/destek çağırma buton arayüzüne işaret eder
+KO_OFF_STORE_SELECT_PTR=0x544 ; [2640 DOĞRULANDI] (1348) CUIStoreSelect* (VTable: 0x0104D80C) — Alış veya satış pazarı türü seçim penceresine işaret eder
+KO_OFF_MOVE_CHR_SELECT_PTR=0x550 ; [2640 DOĞRULANDI] (1360) CUIMoveChrSelect* (VTable: 0x01041FB0) — Karakter seçim ekranına geçiş onay penceresine işaret eder
+KO_OFF_CHANGE_RACE_PTR=0x554 ; [2640 DOĞRULANDI] (1364) CUIChangeRace* (VTable: 0x01032C54) — Irk/Cinsiyet değiştirme (Nation/Race Transfer) penceresine işaret eder
+KO_OFF_WISH_CLAN_BBS_PTR=0x558 ; [2640 DOĞRULANDI] (1368) CUIWishClanBBS* (VTable: 0x01051D6C) — Klana katılmak isteyen oyuncular istek panosuna işaret eder
+KO_OFF_EVENT_WEB_PTR=0x55C ; [2640 DOĞRULANDI] (1372) CUIEventWeb* (VTable: 0x01039D54) — Etkinlik web sayfası görüntüleme penceresine işaret eder
+KO_OFF_DROP_OFF_PTR=0x564 ; [2640 DOĞRULANDI] (1380) CUIDropOff* (VTable: 0x01037DD4) — Etkinlik/görev ayrılma veya bırakma onay penceresine işaret eder
+KO_OFF_CAPTURE_PTR=0x568 ; [2640 DOĞRULANDI] (1384) CUICapture* (VTable: 0x01032368) — Ekran görüntüsü alma (Screen Capture) arayüzüne işaret eder
+KO_OFF_CAPTURE_TIME_PTR=0x56C ; [2640 DOĞRULANDI] (1388) CUICaptureTime* (VTable: 0x01032448) — Zamanlı ekran görüntüsü sayacı penceresine işaret eder
+KO_OFF_SCHEDULER_BTN_PTR=0x574 ; [2640 DOĞRULANDI] (1396) CUISchedulerBtn* (VTable: 0x0104A7D8) — Etkinlik takvimini açan kısayol butonuna işaret eder
+KO_OFF_LADDER_CHAOS_PTR=0x584 ; [2640 DOĞRULANDI] (1412) CUILadderChaos* (VTable: 0x0103F750) — Chaos etkinliği anlık öldürme ve sıralama tablosuna işaret eder
+KO_OFF_CHAOS_WARFARE_PTR=0x588 ; [2640 DOĞRULANDI] (1416) CChaosWarfare* (VTable: 0x0101E100) — Chaos savaş mekaniği ve puanlama yöneticisine işaret eder
+KO_OFF_CHAOS_CAPTION_PTR=0x590 ; [2640 DOĞRULANDI] (1424) CUIChaosCaption* (VTable: 0x01032E24) — Chaos etkinliği üst başlık ve geri sayım bandına işaret eder
+KO_OFF_ITEM_HERMETIC_SEAL_PTR=0x594 ; [2640 DOĞRULANDI] (1428) CUIItemHermeticSeal* (VTable: 0x0103DEA4) — Eşya kalıcı/hermetik mühürleme penceresine işaret eder
+KO_OFF_CHARACTER_MAKE_HAIR_PTR=0x598 ; [2640 DOĞRULANDI] (1432) CUICharacterMakeHair* (VTable: 0x0103390C) — Oyun içi saç/yüz görünümü değiştirme (Makeup) penceresine işaret eder
+KO_OFF_SIEGE_WARFARE_PTR=0x59C ; [2640 DOĞRULANDI] (1436) CUISiegeWarfare* (VTable: 0x0104C620) — Kale Savaşı (CSW) genel durum ve yönetim penceresine işaret eder
+KO_OFF_SIEGE_WARFARE_SIUTATION_INFO_PTR=0x5A4 ; [2640 DOĞRULANDI] (1444) CUISiegeWarfareSiutationInfo* (VTable: 0x0104C6F4) — CSW kale kristali ve kuşatma anlık durum bilgi penceresine işaret eder
+KO_OFF_SOCCER_STATUS_PTR=0x5A8 ; [2640 DOĞRULANDI] (1448) CUISoccerStatus* (VTable: 0x0104D124) — Oyun içi futbol etkinliği (Soccer) skor ve süre göstergesine işaret eder
+KO_OFF_REPORT_QUESTIONNAIRE_PTR=0x5AC ; [2640 DOĞRULANDI] (1452) CUIReportQuestionnaire* (VTable: 0x01049EE0) — Oyun içi anket ve geri bildirim penceresine işaret eder
+KO_OFF_UNION_WINDOW_PTR=0x5B4 ; [2640 DOĞRULANDI] (1460) CUIUnionWindow* (VTable: 0x0104FBB8) — Klan ittifakı (Ally/Union) yönetim penceresine işaret eder
+KO_OFF_INSERT_ID_1_PTR=0x5B8 ; [2640 DOĞRULANDI] (1464) CUIInsertID* (VTable: 0x0103CEE0) — Birinci tip oyuncu/öğe ID giriş diyalog penceresine işaret eder
+KO_OFF_INSERT_ID_2_PTR=0x5BC ; [2640 DOĞRULANDI] (1468) CUIInsertID* (VTable: 0x0103CEE0) — İkinci tip oyuncu/öğe ID giriş diyalog penceresine işaret eder
+KO_OFF_CHARACTER_INDEX_CHANGE_PTR=0x5C0 ; [2640 DOĞRULANDI] (1472) CUICharacterIndexChange* (VTable: 0x010337E0) — Karakter slot sırası değiştirme penceresine işaret eder
+KO_OFF_NCSCHANNEL_LIST_PTR=0x5D0 ; [2640 DOĞRULANDI] (1488) CUINCSChannelList* (VTable: 0x01042ED4) — Sohbet kanalı listesi ve 0x19 -> sub 11 kanal yöneticisi penceresine işaret eder (Ctor: 0x00C66320, Boyut: 796 byte)
+KO_OFF_NCSCHAT_ROOM_CREATE_PTR=0x5D4 ; [2640 DOĞRULANDI] (1492) CUINCSChatRoomCreate* (VTable: 0x01043030) — Yeni nesil sohbet kanalı/odası oluşturma penceresine işaret eder
+KO_OFF_NCSCHAT_ROOM_PW_PTR=0x5D8 ; [2640 DOĞRULANDI] (1496) CUINCSChatRoomPW* (VTable: 0x01043114) — Şifreli sohbet odası parola giriş penceresine işaret eder
+KO_OFF_NCSCHAT_ROOM_SEARCH_PTR=0x5DC ; [2640 DOĞRULANDI] (1500) CUINCSChatRoomSearch* (VTable: 0x010431E8) — Sohbet odası arama ve filtreleme penceresine işaret eder
+KO_OFF_NCSCHAT_ROOM_USER_LIST_PTR=0x5E0 ; [2640 DOĞRULANDI] (1504) CUINCSChatRoomUserList* (VTable: 0x01043338) — Sohbet odasındaki katılımcı listesi penceresine işaret eder
+KO_OFF_MAP_USER_LIST_PTR=0x5E4 ; [2640 DOĞRULANDI] (1508) CUIMapUserList* (VTable: 0x01040E58) — Bulunulan haritadaki oyuncu listesi penceresine işaret eder
+KO_OFF_USER_INFO_PTR=0x5E8 ; [2640 DOĞRULANDI] (1512) CUIUserInfo* (VTable: 0x0104FF90) — Seçili oyuncu özet profil ve bilgi penceresine işaret eder
+KO_OFF_ACHIEVEMENT_TITLE_PTR=0x5F0 ; [2640 DOĞRULANDI] (1520) CUIAchievementTitle* (VTable: 0x0102FFFC) — Kazanılmış başarım ünvanlarını seçme ve kuşanma penceresine işaret eder
+KO_OFF_WAR_SCORE_BOARD_PTR=0x5F8 ; [2640 DOĞRULANDI] (1528) CUIWarScoreBoard* (VTable: 0x010519F8) — Ulusal savaş genel skor ve istatistik tablosuna işaret eder
+KO_OFF_EVENT_TAX_PTR=0x5FC ; [2640 DOĞRULANDI] (1532) CUIEventTax* (VTable: 0x01039BD4) — Etkinlik/pazar vergi fonu bilgi penceresine işaret eder
+KO_OFF_COMMANDER_HOT_KEY_PTR=0x600 ; [2640 DOĞRULANDI] (1536) CUICommanderHotKey* (VTable: 0x01036E54) — Savaş komutanı özel kısayol çubuğuna işaret eder
+KO_OFF_COMMANDER_CENTER_ALARM_PTR=0x608 ; [2640 DOĞRULANDI] (1544) CUICommanderCenterAlarm* (VTable: 0x01036AB8) — Komutanın tüm ulusa gönderdiği ekran ortası uyarı bandına işaret eder
+KO_OFF_ACHIEVEMENT_MINI_PTR=0x60C ; [2640 DOĞRULANDI] (1548) CUIAchievementMini* (VTable: 0x0102F9F8) — Yeni kazanılan başarım mini bildirim kutusuna işaret eder
+KO_OFF_DOSTORTIONS_MORADON_PTR=0x610 ; [2640 DOĞRULANDI] (1552) CUIDostortionsMoradon* (VTable: 0x01037CE0) — Moradon/bölge özel etkinlik ve anomali arayüzüne işaret eder
+KO_OFF_CHAOS_SKILLTREE_2_PTR=0x640 ; [2640 DOĞRULANDI] (1600) CUIChaosSkillTreeDlg* (VTable: 0x01032F88) — İkincil Chaos yetenek ağacı arayüz örneğine işaret eder
+KO_OFF_FULL_MOON_CAPTION_PTR=0x644 ; [2640 DOĞRULANDI] (1604) CUIFullMoonCaption* (VTable: 0x0103AC74) — Full Moon Rift etkinliği üst başlık ve dalga göstergesine işaret eder
+KO_OFF_BATTLE_ROYAL_MGR_PTR=0x648 ; [2640 DOĞRULANDI] (1608) CBattleRoyalMgr* (VTable: 0x0101B2D4) — Knight Royale (Battle Royale) etkinlik mantığı ve arayüz yöneticisine işaret eder
+KO_OFF_COMBINE_BUTTON_PTR=0x64C ; [2640 DOĞRULANDI] (1612) CUICombineButton* (VTable: 0x01036690) — Hızlı eşya birleştirme/üretim erişim butonuna işaret eder
+KO_OFF_DISPLAY_WARNING_PTR=0x650 ; [2640 DOĞRULANDI] (1616) CUIDisplayWarning* (VTable: 0x01037BF8) — Ekran üstü kritik uyarı mesajı penceresine işaret eder
+KO_OFF_ITEM_LIST_PTR=0x65C ; [2640 DOĞRULANDI] (1628) CUIItemList* (VTable: 0x0103DFAC) — Genel eşya önizleme/ödül listesi penceresine işaret eder
+KO_OFF_ITEMTIME_BTN_PTR=0x660 ; [2640 DOĞRULANDI] (1632) CUIItemtimeBtn* (VTable: 0x0103E190) — Süreli eşya kalan zaman bildirim butonuna işaret eder
+KO_OFF_NEW_TOOL_TIP_MNG_PTR=0x664 ; [2640 DOĞRULANDI] (1636) CNewToolTipMng* (VTable: 0x0102E078) — Yeni nesil çok satırlı eşya/yetenek ipucu (Tooltip) yöneticisine işaret eder
+KO_OFF_DAILY_OVERALL_RANK_PTR=0x674 ; [2640 DOĞRULANDI] (1652) CUIDailyOverallRank* (VTable: 0x01037718) — Günlük genel NP/etkinlik sıralama tablosu penceresine işaret eder
+KO_OFF_NEW_TOOL_TIP_CUSTUM_PTR=0x68C ; [2640 DOĞRULANDI] (1676) CNewToolTip_Custum* (VTable: 0x0102E178) — Özelleştirilmiş yeni nesil ipucu (Custom Tooltip) penceresine işaret eder
+KO_OFF_USER_VOTE_PTR=0x690 ; [2640 DOĞRULANDI] (1680) CUIUserVote* (VTable: 0x0105019C) — Oyuncu/parti oylama (Vote Kick / Etkinlik) penceresine işaret eder
+KO_OFF_REPORT_NOTICE_PTR=0x694 ; [2640 DOĞRULANDI] (1684) CUIReportNotice* (VTable: 0x010500C8) — Rapor sonucu veya uyarı bildirimi penceresine işaret eder
+KO_OFF_ASSIST_COUNT_PTR=0x6A0 ; [2640 DOĞRULANDI] (1696) CUI_AssistCount* (VTable: 0x01052260) — Savaşta yapılan asist (Assist) sayacı göstergesine işaret eder
+KO_OFF_SKILL_ICON_VIEW_OPTION_PTR=0x6A8 ; [2640 DOĞRULANDI] (1704) CUISkillIconViewOption* (VTable: 0x0104C978) — Yetenek ve buff simgesi görünüm ayarları penceresine işaret eder
+KO_OFF_EVENT_JIG_SAW_PUZZLE_PTR=0x6C0 ; [2640 DOĞRULANDI] (1728) CUIEventJigSawPuzzle* (VTable: 0x01039058) — Yapboz (Jigsaw Puzzle) etkinlik penceresine işaret eder
+KO_OFF_EVENT_COIN_PTR=0x6C4 ; [2640 DOĞRULANDI] (1732) CUIEventCoin* (VTable: 0x01038CB0) — Etkinlik jetonu (Event Coin) toplama ve takas penceresine işaret eder
+KO_OFF_EVENT_COIN_STATE_PTR=0x6C8 ; [2640 DOĞRULANDI] (1736) CUIEventCoinState* (VTable: 0x01038DA0) — Anlık etkinlik jetonu sayısı durum göstergesine işaret eder
+KO_OFF_SCREEN_CAPTURE_CONFIG_PTR=0x6D0 ; [2640 DOĞRULANDI] (1744) CUIScreenCaptureConfig* (VTable: 0x0101EE00) — Ekran görüntüsü klasörü ve format ayarları penceresine işaret eder
+KO_OFF_PRESET_HOT_KEY_PTR=0x6D4 ; [2640 DOĞRULANDI] (1748) UIPreset_HotKey* (VTable: 0x01046A9C) — Stat/Skill Preset hızlı geçiş kısayol çubuğuna işaret eder
+KO_OFF_CHAT_COLOR_PTR=0x6D8 ; [2640 DOĞRULANDI] (1752) UIChatColor* (VTable: 0x0101EF68) — Sohbet kanalı yazı rengi özelleştirme penceresine işaret eder
+KO_OFF_MERCHAN_MSG_BOX_PTR=0x6E0 ; [2640 DOĞRULANDI] (1760) UI_MerchanMsgBox* (VTable: 0x01052B78) — Pazar alış-satış bildirim ve onay mesaj kutusuna işaret eder
+KO_OFF_NARRATION_PTR=0x6E8 ; [2640 DOĞRULANDI] (1768) UI_Narration* (VTable: 0x01052EE4) — Hikaye ve etkinlik seslendirme/altyazı (Narration) bandına işaret eder
+KO_OFF_FILTER_WHISPER_DETAIL_PTR=0x710 ; [2640 DOĞRULANDI] (1808) UI_Filter_Whisper_Detail* (VTable: 0x0101C510) — Fısıltı (PM) detaylı filtreleme ve engelleme penceresine işaret eder
+KO_OFF_LUNA_WAR_BOARD_PTR=0x714 ; [2640 DOĞRULANDI] (1812) CUILunaWarBoard* (VTable: 0x01051924) — Lunar War savaş anlık skor ve istatistik panosuna işaret eder
+KO_OFF_RANKER_MSG_PTR=0x718 ; [2640 DOĞRULANDI] (1816) UI_RankerMsg* (VTable: 0x0101CBE0) — Sıralama liderlerinin özel duyuru mesajı penceresine işaret eder
+KO_OFF_RANKER_TALK_PTR=0x71C ; [2640 DOĞRULANDI] (1820) UI_RankerTalk* (VTable: 0x0101CD14) — Sıralama lideri sohbet balonu arayüzüne işaret eder
+KO_OFF_GAME_MINI_GAME_YUT_PTR=0xA78 ; [2640 DOĞRULANDI] (2680) CGameMiniGameYut* (VTable: 0x01020198) — Yut Nori geleneksel mini oyun etkinlik yöneticisine işaret eder
+KO_OFF_MONTHLY_RADDER_PTR=0xC20 ; [2640 DOĞRULANDI] (3104) CUIMonthly_Radder* (VTable: 0x010488E4) — Aylık Ladder/NP sıralama tablosu penceresine işaret eder
+
+; --- CGameProcMain İç Durum, Zamanlayıcı & Alt Nesne Alanları (+0x000..+0xD54) [YENİ EKLENDİ] ---
+KO_OFF_PROCMAIN_VEC_52=0x034 ; [2640 DOĞRULANDI] (52) std::vector<void*> (8-byte proxy/pair) — CGameProcMain kurucusunda sub_55EFF0 ile başlatılan konteyner (+0x34..+0x3B). (0x0086A3D0)
+KO_OFF_PROCMAIN_VEC_60=0x03C ; [2640 DOĞRULANDI] (60) std::vector<void*> — CGameProcMain kurucusunda sub_55EFF0 ile başlatılan konteyner (+0x3C..+0x43). (0x0086A3D0)
+KO_OFF_PROCMAIN_VEC_68=0x044 ; [2640 DOĞRULANDI] (68) std::vector<void*> — CGameProcMain kurucusunda sub_55EFF0 ile başlatılan konteyner (+0x44..+0x4B). (0x0086A3D0)
+KO_OFF_PROCMAIN_MOVIE_MAKER=0x04C ; [2640 DOĞRULANDI] (76) CMovieMaker (embedded, VTable: 0x0102CCEC) — CGameProcMain içine gömülü CMovieMaker video/kayıt alt nesnesi (+0x04C..+0x1B4+; sub_8B2C40). (0x0086A3D0, 0x008B2C40)
+KO_OFF_PROCMAIN_INIT_STATE=0x724 ; [2640 DOĞRULANDI] (1828) int / BOOL — ProcessUIKeyInput (0x00858640) girişinde kontrol edilen aktif/hazır durumu; 0 ise tuş girişi işlenmez. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_KEY_INPUT_BLOCKED=0x72D ; [2640 DOĞRULANDI] (1837) BYTE / bool — ProcessUIKeyInput (0x00858640) girişinde kontrol edilen UI klavye girişi engelleme bayrağı. (0x00858640)
+KO_OFF_PROCMAIN_STR_DIR=0x748 ; [2640 DOĞRULANDI] (1864) std::string (24 bytes) — Kurucuda Directory stringi ile başlatılan çalışma dizini std::string alanı. (0x0086A3D0)
+KO_OFF_PROCMAIN_STR_760=0x760 ; [2640 DOĞRULANDI] (1888) std::string (24 bytes) — CGameProcMain kurucusunda başlatılan std::string alanı. (0x0086A3D0)
+KO_OFF_PROCMAIN_VIEW_DIST_OR_RANGE=0x784 ; [2640 DOĞRULANDI] (1924) float (init: 300.0f / 0x43960000) — Kurucuda 1133903872 (300.0f) olarak başlatılan float parametre. (0x0086A3D0)
+KO_OFF_PROCMAIN_FLAG_7B8=0x7B8 ; [2640 DOĞRULANDI] (1976) BYTE / bool — ProcessUIKeyInput (0x00858640) içinde sıfırlanan durum bayrağı. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_TIMER_7DC=0x7DC ; [2640 DOĞRULANDI] (2012) float — ProcessUIKeyInput (0x00858640) içinde delta-time (dword_11101A0) eklenerek güncellenen zamanlayıcı. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_STATE_7E0=0x7E0 ; [2640 DOĞRULANDI] (2016) BYTE — 0x7DC zamanlayıcısına eşlik eden durum baytı (1 iken zamanlayıcı ilerler). (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_TIMER_7E8=0x7E8 ; [2640 DOĞRULANDI] (2024) float — ProcessUIKeyInput (0x00858640) içinde 0x7EC aktifken delta-time eklenen ikinci zamanlayıcı. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_FLAG_7EC=0x7EC ; [2640 DOĞRULANDI] (2028) BYTE / bool — 0x7E8 zamanlayıcısını etkinleştiren durum bayrağı. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_PARAM_838=0x838 ; [2640 DOĞRULANDI] (2104) float / int (init: -1.0f) — Kurucuda -1.0f (-1082130432) başlatılan, ProcessUIKeyInput içinde 0 yapılan alan. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_STR_840=0x840 ; [2640 DOĞRULANDI] (2112) std::string (24 bytes) — CGameProcMain kurucusunda başlatılan std::string alanı. (0x0086A3D0)
+KO_OFF_PROCMAIN_LAST_CURSOR_X=0x870 ; [2640 DOĞRULANDI] (2160) int — CLocalInput ppvOut[7] ile karşılaştırılıp güncellenen son fare X koordinatı. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_LAST_CURSOR_Y=0x874 ; [2640 DOĞRULANDI] (2164) float / int — CLocalInput ppvOut[8] ile karşılaştırılıp güncellenen son fare Y koordinatı. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_INPUT_TIMESTAMP=0x878 ; [2640 DOĞRULANDI] (2168) __int64 (QWORD, +0x878..+0x87F) — Fare/giriş hareketinde sub_5F30FD ile güncellenen 64-bit zaman damgası. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_MAP_890=0x890 ; [2640 DOĞRULANDI] (2192) std::map / std::set (head ptr + size) — 24-byte sentinel düğümlü RB-tree konteyneri (+0x890 head, +0x894 size). (0x0086A3D0)
+KO_OFF_PROCMAIN_VEC_8C8=0x8C8 ; [2640 DOĞRULANDI] (2248) std::vector — Kurucuda sub_55EF80 ile başlatılan vektör konteyneri. (0x0086A3D0)
+KO_OFF_PROCMAIN_STATE_8FC=0x8FC ; [2640 DOĞRULANDI] (2300) int — ProcessUIKeyInput içinde (val - 1) <= 2 (1..3 aralığı) kontrolü yapılan durum alanı. (0x00858640)
+KO_OFF_PROCMAIN_CAM_PARAM_1=0x900 ; [2640 DOĞRULANDI] (2304) float (init: 1.0f) — Kurucuda 1.0f (1065353216) başlatılan, tuşlarla +-0.5 adım değişen float çarpan. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_CAM_PARAM_2=0x904 ; [2640 DOĞRULANDI] (2308) float (init: 1.0f) — Kurucuda 1.0f başlatılan, tuşlarla +-0.1 adım (min 0.2f) değişen float çarpan. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_CAM_PARAM_3=0x908 ; [2640 DOĞRULANDI] (2312) float (init: 1.0f) — Kurucuda 1.0f başlatılan, tuşlarla +-0.5 değişen ve sub_7B5620(-0.5 * val) çağrısına verilen float parametre. (0x0086A3D0, 0x00858640)
+KO_OFF_PROCMAIN_ARR_944=0x944 ; [2640 DOĞRULANDI] (2372) SubObj[10] (10 * 0x18 = 0xF0 bytes, +0x944..+0xA33) — eh vector constructor iterator ile kurulan 10 adet 24-byte alt nesne dizisi (ctor: sub_4D8A30). (0x0086A3D0)
+KO_OFF_PROCMAIN_MAP_A64=0xA64 ; [2640 DOĞRULANDI] (2660) std::map / std::set (head ptr + size) — 24-byte sentinel düğümlü RB-tree konteyneri (+0xA64 head, +0xA68 size). (0x0086A3D0)
+KO_OFF_PROCMAIN_V7_RESET_A74=0xA74 ; [2640 DOĞRULANDI] (2676) DWORD / int — CGameProcMain::vfunc_7 (0x008642D0) temizleme/çıkış rutini içinde 0 yapılan durum alanı. (0x008642D0)
+KO_OFF_PROCMAIN_SELECTED_TARGET_ID=0xAD4 ; [2640 DOĞRULANDI] (2772) int — ProcessUIKeyInput (0x00858640) içinde s_pPlayer+0x6A0 (1696) hedef ID ile karşılaştırılan seçili hedef ID. (0x00858640)
+KO_OFF_PROCMAIN_SUBOBJ_AE4=0xAE4 ; [2640 DOĞRULANDI] (2788) Embedded struct (~124 bytes, +0xAE4..+0xB5F) — Kurucuda sıfırlanıp sub_716460(this + 0xAE4) ile başlatılan gömülü alt yapı. (0x0086A3D0)
+KO_OFF_PROCMAIN_MAP_B6C=0xB6C ; [2640 DOĞRULANDI] (2924) std::map / std::set (head ptr + size) — 24-byte sentinel düğümlü RB-tree konteyneri (+0xB6C head, +0xB70 size). (0x0086A3D0)
+KO_OFF_PROCMAIN_COOLDOWN_BFC=0xBFC ; [2640 DOĞRULANDI] (3068) float — ProcessUIKeyInput içinde 0.0f kontrolü sonrası sub_8258C0 çağrısını kapılayan zamanlayıcı/bekleme süresi. (0x00858640)
+KO_OFF_PROCMAIN_ARR_C74=0xC74 ; [2640 DOĞRULANDI] (3188) SubObj[4] (4 * 0x30 = 0xC0 bytes, +0xC74..+0xD33) — Kurucuda döngü ile sub_4DA9D0 üzerinden kurulan 4 adet 48-byte alt nesne dizisi. (0x0086A3D0)
+KO_OFF_PROCMAIN_TAIL_PARAM_D50=0xD50 ; [2640 DOĞRULANDI] (3408) float (init: 1.2f / 0x3F99999A) — CGameProcMain sonundaki (0xD58 sınırından önceki) 1.2f (1067030938) başlatılan float parametre. (0x0086A3D0)
+
+; --- CGameProcIntro ([0x01129A94]), ChrSelect ([0x01129A90]), CharCreate ([0x01129A40]) & NationSelect ([0x01129A58]) Ofsetleri [YENİ EKLENDİ] ---
+KO_OFF_INTRO_LOGIN_PTR=0x2C ; [2640 DOĞRULANDI] (44) CGameProcIntro -> CUILoginIntro* (0x007CBDD0 L174-176: v1[11] = sub_BE5160()) — Giriş ekranı kullanıcı adı/şifre ve sunucu seçimi arayüzüne işaret eder
+KO_OFF_INTRO_CAPTCHA_PTR=0x30 ; [2640 DOĞRULANDI] (48) CGameProcIntro -> CUICaptcha* (0x007CBDD0 L271-273: v1[12] = sub_9D5440()) — Giriş ekranı Captcha doğrulama penceresine işaret eder
+KO_OFF_INTRO_OTPSEND_PTR=0x34 ; [2640 DOĞRULANDI] (52) CGameProcIntro -> CUIOtpsend* (0x007CBDD0 L232-239: v1[13] = CUIOtpsend*) — ICS/OTP tek kullanımlık güvenlik kodu giriş penceresine işaret eder
+KO_OFF_INTRO_STANDBY_SYS_PTR=0x38 ; [2640 DOĞRULANDI] (56) CGameProcIntro -> CUIStanbySystem* (0x007CBDD0 L313-318: v1[14] = CUIStanbySystem*) — Sunucu giriş sırası (Premium/Free Queue) bekleme penceresine işaret eder
+KO_OFF_INTRO_STANDBY_OTP_PTR=0x3C ; [2640 DOĞRULANDI] (60) CGameProcIntro -> CUIStanbySystemOTP* (0x007CBDD0 L350-358: v1[15] = CUIStanbySystemOTP*) — OTP doğrulama sonrası sunucu sırası bekleme penceresine işaret eder
+KO_OFF_INTRO_CONSENT_FORM_PTR=0x40 ; [2640 DOĞRULANDI] (64) CGameProcIntro -> CUIConsentForm* (0x007CBDD0 L503-515: v1[16] = CUIConsentForm*) — Kullanıcı sözleşmesi ve KVKK/gizlilik onay penceresine işaret eder
+KO_OFF_INTRO_CASH_PRBOARD_PTR=0x44 ; [2640 DOĞRULANDI] (68) CGameProcIntro -> CUICashPRBoard* (0x007CBDD0 L397-436: v1[17] = CUICashPRBoard*) — Giriş ekranı mağaza/etkinlik tanıtım panosuna işaret eder
+KO_OFF_INTRO_CASH_TOOLTIP_PTR=0x48 ; [2640 DOĞRULANDI] (72) CGameProcIntro -> CUICashTooltip* (0x007CBDD0 L479-488: v1[18] = CUICashTooltip*) — Giriş ekranı tanıtım panosu eşya ipucu penceresine işaret eder
+KO_OFF_CHRSEL_CAMERA_PTR=0x3A4 ; [2640 DOĞRULANDI] (932) CGameProcIntroChrSelect -> CN3Camera* (0x007DE7C0 L211-213: *(a1 + 932) = sub_642720()) — Karakter seçim sahnesinin 3B kamera nesnesine işaret eder
+KO_OFF_CHRSEL_LIGHTS_ARR=0x3A8 ; [2640 DOĞRULANDI] (936) CGameProcIntroChrSelect -> CN3Light*[8] (0x007DE7C0 L214-231: a1 + 936..964 (8x CN3Light*)) — Karakter seçim sahnesindeki 8 adet 3B ışık kaynağı dizisine işaret eder
+KO_OFF_CHRSEL_UI_SELECT_PTR=0x598 ; [2640 DOĞRULANDI] (1432) CGameProcIntroChrSelect -> CUICharacterSelect* (0x007DE7C0 L257-298: *(v13 + 1432) = CUICharacterSelect*) — Karakter seçim ekranı ana arayüz ve slot seçim penceresine işaret eder
+KO_OFF_CHRSEL_UI_CREATE_PTR=0x59C ; [2640 DOĞRULANDI] (1436) CGameProcIntroChrSelect -> CUICharacterCreate* (0x007DD610 L74-77: *(this + 1436) = sub_9FCA80()) — Karakter seçiminden açılan yeni karakter oluşturma penceresine işaret eder
+KO_OFF_CHRSEL_UI_CHANGEID_PTR=0x5A0 ; [2640 DOĞRULANDI] (1440) CGameProcIntroChrSelect -> CUIChangeID_Intro* (0x007DE7C0 L373-404: *(v13 + 1440) = CUIChangeID_Intro*) — Giriş/seçim ekranında karakter adı değiştirme penceresine işaret eder
+KO_OFF_CHRSEL_UI_CLOAK_PTR=0x5A4 ; [2640 DOĞRULANDI] (1444) CGameProcIntroChrSelect -> CUICloakPalette* (0x007DD610 L113-116: *(this + 1444) = sub_A672F0()) — Karakter seçim ekranı pelerin renk paleti penceresine işaret eder
+KO_OFF_CHRSEL_UI_MAKEHAIR_PTR=0x5A8 ; [2640 DOĞRULANDI] (1448) CGameProcIntroChrSelect -> CUICharacterMakeHair* (0x007DD610 L123-126: *(this + 1448) = sub_A05DB0()) — Karakter seçim ekranı saç ve görünüm düzenleme penceresine işaret eder
+KO_OFF_CHRSEL_UI_RENAMEID_PTR=0x5AC ; [2640 DOĞRULANDI] (1452) CGameProcIntroChrSelect -> CUIRenameID* (0x007DE7C0 L439-447: *(v13 + 1452) = CUIRenameID*) — Sunucu birleşimi/zorunlu yeniden adlandırma penceresine işaret eder
+KO_OFF_CHRCREATE_UI_PTR=0x2C ; [2640 DOĞRULANDI] (44) CGameProcCharacterCreate -> CUICharacterCreate* (0x007B8840 L75-78: *((_DWORD *)this + 11) = sub_9FCA80()) — Yeni karakter oluşturma (Irk/Sınıf/Stat) arayüz penceresine işaret eder
+KO_OFF_CHRCREATE_TBL_NEWCHR=0x40 ; [2640 DOĞRULANDI] (64) CGameProcCharacterCreate -> CN3TableBase<__TABLE_NEW_CHR> (0x007B8840 L36: sub_55B520((_DWORD *)this + 16, ...)) — Yeni karakter başlangıç istatistik ve model tablosuna (.TBL) işaret eder
+KO_OFF_NATIONSEL_UI_PTR=0x2C ; [2640 DOĞRULANDI] (44) CGameProcNationSelect -> CUINationSelect* (0x008752F0 L44-59: *(this + 11) = CUINationSelect*) — Karus veya El Morad ulus seçim ekranı arayüz penceresine işaret eder
+
+; --- 2640 Yeni Keşfedilen CGameProcMain Üye & Alt Yönetici Ofsetleri (0x0086A3D0 Doğrulandı) ---
+KO_OFF_RING_UPGRADE_PTR=0x2C0 ; [2640 YENİ KEŞİF] (704) CUIRingUpgrade* (Ctor: 0x00D8A9B0, VTable: 0x0104A4D4, Boyut: 1092 byte; MsgSend: 0x00D86F40) — Yüzük/takı yükseltme penceresine işaret eder
+KO_OFF_EVENT_WEB_DATA_PTR=0x4A4 ; [2640 YENİ KEŞİF] (1188) CUIEventPostUp* (VTable: CUIEventPostUp, +0x184: 100x 0x60 kayıt dizisi; 0x0086A3D0) — 0x9C web/etkinlik duyuru paketi verilerini ve arayüzünü yönetir
+KO_OFF_NET_THREAD_HELPER_PTR=0x5F4 ; [2640 YENİ KEŞİF] (1524) NetThreadHelper* (Init: 0x00703A10; 0x0086A3D0 v289[381]) — Arka plan ağ/iş parçacığı yardımcı nesnesine işaret eder
+KO_OFF_RONARK_WAR_PTR=0x6E4 ; [2640 YENİ KEŞİF] (1764) RonarkWarMgr* (8 byte sarmalayıcı: +0x00 CUIRonarkTooltip*, +0x04 CUIRonarkWarResult*; 0x0086A3D0 v504[441]) — 0xD3 Ronark War etkinliği arayüz ve sonuçlarını yönetir
+KO_OFF_TICKET_EXCHANGE_MGR_PTR=0x700 ; [2640 YENİ KEŞİF] (1792) TicketExchangeMgr* (4x CPlayerMySelf dizisi: 0x00930060/0x0092FEA0; 0x0086A3D0 v405[448]) — 0xD6 Ticket Exchange / karakter takas önizleme yöneticisine işaret eder
+
+; Not: std::list<__PartyOrForce> düğüm boyutu 0x68 (104) byte'tır (_Myval = Node + 0x08).
+KO_OFF_PARTY_LIST=0x374 ; [2640 DOĞRULANDI] (884) std::list<__PartyOrForce> (_Myhead, this[221]) — Parti üyelerini tutan çift yönlü bağlı listenin baş (sentinel) düğümüne işaret eder
+KO_OFF_PARTY_COUNT=0x378 ; [2640 DOĞRULANDI] (888) int (_Mysize, this[222]) — Partideki anlık toplam üye sayısını tutar
+KO_OFF_PARTY_SELECTED=0x38C ; [2640 DOĞRULANDI] (908) int m_iIndexSelected (this[227]; eski 0x37C ikincil liste idi) — Parti penceresinde seçili olan üyenin sıra indeksini tutar
+
+; --- CN3UIBase Ortak Pencere Alanları (Tüm UI Sınıflarında Geçerli) ---
+KO_OFF_UI_RECT_LEFT=0xC8 ; [2640 DOĞRULANDI] (200) LONG m_rcRegion.left — Pencerenin ekrandaki sol X koordinatını tutar
+KO_OFF_UI_RECT_TOP=0xCC ; [2640 DOĞRULANDI] (204) LONG m_rcRegion.top — Pencerenin ekrandaki üst Y koordinatını tutar
+KO_OFF_UI_RECT_RIGHT=0xD0 ; [2640 DOĞRULANDI] (208) LONG m_rcRegion.right — Pencerenin ekrandaki sağ X sınır koordinatını tutar
+KO_OFF_UI_RECT_BOTTOM=0xD4 ; [2640 DOĞRULANDI] (212) LONG m_rcRegion.bottom — Pencerenin ekrandaki alt Y sınır koordinatını tutar
+KO_OFF_UI_VISIBLE=0xEA ; [2640 DOĞRULANDI] (234) bool m_bVisible — Pencerenin ekranda görünürlük durumunu belirler (1=Açık, 0=Kapalı)
+
+; --- CUIInventory ([s_pProcMain+0x218]) Slot Dizileri ---
+KO_OFF_INV_REPAIR_MGR=0x13C ; [2640 DOĞRULANDI] (316) CItemRepairMgr — Envanter penceresi içine gömülü eşya tamir (RPR) yöneticisi nesnesi
+KO_OFF_INV_EQUIP_SLOTS=0x260 ; [2640 DOĞRULANDI] (608) __IconItemSkill* m_pMySlot[14] — Karakterin kuşanılmış 14 ekipman slotu dizisi (0x260..0x297)
+KO_OFF_INV_BAG_SLOTS=0x298 ; [2640 DOĞRULANDI] (664) __IconItemSkill* m_pMyInvWnd[28] — Ana çantadaki 28 envanter slotu işaretçi dizisi (0x298..0x307)
+KO_OFF_INV_COSPRE_SLOTS=0x308 ; [2640 DOĞRULANDI] (776) __IconItemSkill*[15] — Cospre, kanat, peri ve dövme ekipman slotları dizisi (0x308..0x343)
+KO_OFF_INV_MAGICBAG_SLOTS=0x344 ; [2640 DOĞRULANDI] (836) __IconItemSkill*[36] — Magic Bag 1-2 ve ek cospre çanta slotları dizisi (0x344..0x3D3)
+
+; --- __IconItemSkill / CItem (Envanter, Banka, Pazar ve Kutu Eşya Hücresi Yapısı) ---
+KO_OFF_ICON_UIICON=0x04 ; [2640 DOĞRULANDI] (4) CN3UIIcon* pUIIcon — Eşya veya skill hücresinin ekranda çizilen ikon kontrol işaretçisi
+KO_OFF_ICON_ITEM_BASIC=0x60 ; [2640 DOĞRULANDI] (96) __TABLE_ITEM_BASIC* pItemBasic — Eşyanın temel tablo satırına işaret eder (*pItemBasic = 9 haneli temel ID)
+KO_OFF_ICON_ITEM_EXT=0x64 ; [2640 DOĞRULANDI] (100) __TABLE_ITEM_EXT* pItemExt — Eşyanın ek/upgrade tablo satırına işaret eder (Tam ID = *pItemBasic + (*pItemExt % 1000))
+KO_OFF_ICON_COUNT=0x68 ; [2640 DOĞRULANDI] (104) int iCount — Hücredeki eşyanın mevcut adet / yığın (stack) miktarını tutar
+KO_OFF_ICON_DURABILITY=0x6C ; [2640 DOĞRULANDI] (108) int iDurability — Eşyanın mevcut dayanıklılık (RPR) değerini tutar
+KO_OFF_ITEM_BASIC_ID=0x00 ; [2640 DOĞRULANDI] (0) uint32_t __TABLE_ITEM_BASIC::dwID — Temel eşya tablosundaki benzersiz eşya kimlik numarası
+KO_OFF_ITEM_BASIC_EXT_INDEX=0x04 ; [2640 DOĞRULANDI] (4) uint8_t __TABLE_ITEM_BASIC::byExtIndex — Eşyanın bağlı olduğu Item_Ext_0..44 uzantı tablo indeksi
+KO_OFF_ITEM_BASIC_COUNTABLE=0x50 ; [2640 DOĞRULANDI] (80) uint8_t __TABLE_ITEM_BASIC::byClass — Stack/dayanıklılık ayrımında kullanılan sınıf/kontrol baytı (0x00B815A0: 0xFF kontrolü; byContable: +0x6A)
+
+; --- CUIHotKeyDlgMng ([s_pProcMain+0x254]) & CUIHotKeyDlg (Skill Bar) ---
+KO_OFF_HOTKEYMNG_DLG=0x20 ; [2640 DOĞRULANDI] (32) CUIHotKeyDlg* — Skill bar yöneticisi içindeki aktif kısayol çubuğu pencere işaretçisi
+KO_OFF_HOTKEY_CUR_PAGE=0x25C ; [2640 DOĞRULANDI] (604) int m_iCurPage — Aktif skill bar sayfa indeksini tutar (0..7 arası, F1..F8 tuşlarına karşılık gelir)
+
+; --- CUIDroppedItemDlg ([s_pProcMain+0x240] — Kutu / Loot Penceresi) ---
+KO_OFF_LOOT_SLOTS=0x114 ; [2640 DOĞRULANDI] (276) __IconItemSkill* m_pMyDroppedItem[12] — Açık ganimet kutusundaki 12 eşya slotu dizisi
+KO_OFF_LOOT_SENT_FLAGS=0x144 ; [2640 DOĞRULANDI] (324) bool m_bSendedIconArray[12] — İlgili kutu slotu için toplama paketinin gönderilip gönderilmediğini tutar
+KO_OFF_LOOT_GOLD=0x180 ; [2640 DOĞRULANDI] (384) int — Kutudaki son dolu slot indeksi (0..11, 0x0083F530; Noah eşya ID 900000000 olarak slotlarda tutulur)
+KO_OFF_LOOT_BUNDLE_ID=0x184 ; [2640 DOĞRULANDI] (388) uint32_t m_iItemBundleID — Açık ganimet kutusunun sunucu tarafındaki benzersiz Bundle ID değeri (0x0083F530)
+
+; --- CUIGenie_Main ([s_pProcMain+0x57C]), CPetMgr ([s_pProcMain+0x4DC]) & CGameEng ([0x011299EC]) ---
+KO_OFF_GENIE_SETTINGS=0x4D1 ; [2640 DOĞRULANDI] (1233) Genie Ayar Bloğu (0x4D1..0x4FB) — Otomatik HP/MP pot yüzdeleri, saldırı menzili ve parti destek ayarlarını tutar
+KO_OFF_GENIE_SKILL_SLOTS=0x5B4 ; [2640 DOĞRULANDI] (1460) __IconItemSkill* m_pGenieSkill[32] — Genie arayüzündeki 4x8 otomatik skill ve pot ikon slotları dizisi
+KO_OFF_PETMGR_SUMMONED=0x18 ; [2640 DOĞRULANDI] (24) bool — Evcil hayvanın (Pet) şu an çağrılmış ve aktif olup olmadığını gösterir
+KO_OFF_PETMGR_MODE=0x19 ; [2640 DOĞRULANDI] (25) uint8_t — Aktif pet davranış modunu tutar (3 = Auto-Loot / Oto Kutu toplama modu)
+KO_OFF_NEWLOOT_WND=0x04 ; [2640 DOĞRULANDI] (4) CUINewLooting* — Oto-loot ayar penceresi ([CUINewLootingOption+0x04]) içindeki ana loot kontrol penceresi
+KO_OFF_WORLDMGR_ACTIVE_WORLD=0x24 ; [2640 DOĞRULANDI] (36) CN3WorldBase* / CN3TerrainManager* — Dünya yöneticisindeki ([CN3WorldManager+0x24]) yüklü harita arazi nesnesi
+KO_OFF_ENG_ACTIVE_CAMERA=0x158 ; [2640 DOĞRULANDI] (344) CN3Camera* — Oyun motorundaki ([CGameEng+0x158]) aktif 3B kamera nesnesi işaretçisi
+KO_OFF_ENG_VIEWMODE=0x1E8 ; [2640 DOĞRULANDI] (488) int — Oyun motorundaki ([CGameEng+0x1E8]) kamera bakış açısı ve yakınlaştırma modu
+
+; --- CUIWareHouseDlg ([s_pProcMain+0x26C]) İç Yapı Ofsetleri ---
+KO_OFF_WARE_SLOTS=0x114 ; [2640 DOĞRULANDI] (276) __IconItemSkill* m_pMyWare[8][24] — 8 sayfa x 24 slot = 192 normal banka eşya slotu dizisi (0x300 byte, 0x00E78E40)
+KO_OFF_WARE_INV_SLOTS=0x414 ; [2640 DOĞRULANDI] (1044) __IconItemSkill* m_pMyInvWnd[28] — Banka penceresindeki 28 slotluk envanter aynası (0x00E74F80)
+KO_OFF_WARE_STR_MY_GOLD=0x484 ; [2640 DOĞRULANDI] (1156) CN3UIString* — Envanterdeki mevcut Noah miktarını gösteren metin alanı (0x00E7AAC0)
+KO_OFF_WARE_STR_GOLD=0x488 ; [2640 DOĞRULANDI] (1160) CN3UIString* — Bankada saklanan toplam Noah miktarını gösteren metin alanı (0x00E7A550)
+KO_OFF_WARE_BTN_GOLD=0x490 ; [2640 YENİ KEŞİF] (1168) CN3UIButton* btn_gold — Envanterden bankaya Noah yatırma penceresini açan buton (0x00E730A0)
+KO_OFF_WARE_BTN_GOLD_WARE=0x494 ; [2640 YENİ KEŞİF] (1172) CN3UIButton* btn_gold_warehouse — Bankadan envantere Noah çekme penceresini açan buton (0x00E730A0)
+KO_OFF_WARE_BTN_PAGE_UP=0x49C ; [2640 YENİ KEŞİF] (1180) CN3UIButton* btn_page_up — Banka sayfalarında bir önceki sayfaya geçiş butonu (0x00E730A0)
+KO_OFF_WARE_BTN_PAGE_DOWN=0x4A0 ; [2640 YENİ KEŞİF] (1184) CN3UIButton* btn_page_down — Banka sayfalarında bir sonraki sayfaya geçiş butonu (0x00E730A0)
+KO_OFF_WARE_GOLD_INPUT=0x4A8 ; [2640 DOĞRULANDI] (1192) int — Bankaya yatırılacak veya çekilecek Noah işlem miktarı (0x00E73EF0)
+KO_OFF_WARE_CUR_PAGE=0x4AC ; [2640 DOĞRULANDI] (1196) int — Bankada görüntülenen aktif sayfa indeksi (0..7 arası, 0x00E7AAC0)
+KO_OFF_WARE_IS_OPEN=0x4C8 ; [2640 YENİ KEŞİF] (1224) bool — Banka penceresinin açık ve aktif işlem durumunda olduğunu gösteren bayrak (0x00E78E40)
+
+; --- CUICashWareHouse ([s_pProcMain+0x270]) İç Yapı Ofsetleri ---
+KO_OFF_VIP_SLOTS=0x114 ; [2640 DOĞRULANDI] (276) __IconItemSkill* m_pMyWare[4][48] — 4 sayfa x 48 slot = 192 VIP kasa eşya slotu dizisi (0x009E2270 & 0x009DA280)
+KO_OFF_VIP_INV_SLOTS=0x414 ; [2640 DOĞRULANDI] (1044) __IconItemSkill* m_pMyInvWnd[28] — VIP kasa penceresindeki 28 slotluk envanter aynası (0x009E2270)
+KO_OFF_VIP_PAGE_OPEN=0x494 ; [2640 DOĞRULANDI] (1172) bool[4] — 4 adet VIP kasa sayfasının açık veya kilitli olma durum bayrakları (0x009E2270 & 0x009E24A0)
+KO_OFF_VIP_CUR_PAGE=0x49C ; [2640 DOĞRULANDI] (1180) int — VIP kasada görüntülenen aktif sayfa indeksi (0..3 arası, 0x009DA280)
+KO_OFF_VIP_LOCKED_STATE=0x4A0 ; [2640 YENİ KEŞİF] (1184) bool — VIP kasa şifre kilidinin etkin olup olmadığını tutan bayrak (0x009E2270)
+KO_OFF_VIP_SLOT_LOCK_FLAG=0x4A1 ; [2640 YENİ KEŞİF] (1185) bool — VIP kasa sunucu yanıtı veya kilit işlemi bekleme bayrağı (0x009E2270)
+KO_OFF_VIP_STATE=0x4A4 ; [2640 YENİ KEŞİF] (1188) int — VIP kasa penceresi işlem durumu kodu (varsayılan 5=boşta, 0x009E2270)
+KO_OFF_VIP_STR_WEIGHT=0x5DC ; [2640 YENİ KEŞİF] (1500) CN3UIString* text_weight — Karakterin mevcut/maksimum ağırlığını gösteren metin alanı (CUICashWareHouse::Load)
+KO_OFF_VIP_STR_PAGE=0x5E0 ; [2640 YENİ KEŞİF] (1504) CN3UIString* str_page — Aktif VIP kasa sayfa numarasını gösteren metin alanı (CUICashWareHouse::Load)
+KO_OFF_VIP_BTN_LOCK=0x5E8 ; [2640 YENİ KEŞİF] (1512) CN3UIButton* btn_lock — VIP kasa kilitleme veya şifre değiştirme butonu (CUICashWareHouse::Load)
+KO_OFF_VIP_BTN_PAGE_DOWN=0x5F8 ; [2640 YENİ KEŞİF] (1528) CN3UIButton* btn_pagedown — VIP kasada bir sonraki sayfaya geçme butonu (CUICashWareHouse::Load)
+
+; --- CUITransactionDlg ([s_pProcMain+0x23C]) İç Yapı Ofsetleri ---
+KO_OFF_SHOP_SLOTS=0x114 ; [2640 DOĞRULANDI] (276) __IconItemSkill* m_pMyShop[12][24] — NPC mağazasındaki 12 sayfa x 24 = 288 eşya slotu (0x480 byte, 0x00E3A910 & 0x00E34DA0)
+KO_OFF_SHOP_INV_SLOTS=0x594 ; [2640 DOĞRULANDI] (1428) __IconItemSkill* m_pMyInvWnd[28] — NPC alış/satış penceresindeki 28 slotluk envanter aynası (0x00E38180)
+KO_OFF_SHOP_CUR_PAGE=0x60C ; [2640 DOĞRULANDI] (1548) int — Açık NPC mağazasında seçili olan aktif sayfa indeksi (0..11 arası, 0x00E34DA0)
+KO_OFF_SHOP_NPC_ID=0x614 ; [2640 DOĞRULANDI] (1556) int — Alışveriş yapılan açık NPC'nin sunucu kimlik numarası (0x00E75270)
+
+; --- CUITradeInventory ([s_pProcMain+0x2D8]) İç Yapı Ofsetleri ---
+KO_OFF_MERCHANT_SLOTS=0x140 ; [2640 DOĞRULANDI] (320) __MerchantItem*[12] — 12 satış pazarı slotu (+0x68=__IconItemSkill*, +0x70=adet, +0x78=itemID, +0x7C=fiyat, +0x84=invSlot; 0x00E24530 & 0x00801A20)
+KO_OFF_MERCHANT_INV_SLOTS=0x170 ; [2640 DOĞRULANDI] (368) __IconItemSkill* m_pMyInvWnd[28] — Pazar penceresindeki 28 slotluk envanter aynası (0x00E24530)
+KO_OFF_MERCHANT_MODE=0x36C ; [2640 DOĞRULANDI] (876) int — Pazar penceresi çalışma modu (0=kendi pazarı, !=0=başka oyuncunun pazarını inceleme; 0x00E209D0)
+KO_OFF_MERCHANT_OPENED=0x384 ; [2640 DOĞRULANDI] (900) bool — Satış pazarının şu an kurulu ve açık olup olmadığını belirleyen bayrak (0x00E209D0 & 0x00801A20)
+
+; --- CUIBuyStoreMgr ([s_pProcMain+0x548]) İç Yapı Ofsetleri ---
+KO_OFF_BUYSTORE_DLG=0x10 ; [2640 DOĞRULANDI] (16) CUIBuyStoreDlg* — Alış pazarı (Buying Merchant) arayüz penceresi işaretçisi (0x00801A20)
+KO_OFF_BUYSTORE_TARGET_ID=0x14 ; [2640 DOĞRULANDI] (20) int — İncelenen alış pazarının sahibi olan hedef oyuncu sunucu ID'si (-1 = yok, 0x009CEF10)
+
+; --- CUIBufferMgr ([s_pProcMain+0x230]) İç Yapı Ofsetleri ---
+KO_OFF_BUFFMGR_BUFF_WND=0x04 ; [2640 DOĞRULANDI] (4) CUIBufferWnd* — Karakter üzerindeki süreli buff ikonlarını gösteren pencere (liste: +0x114 std::list<__BuffInfo*>, 0x009B94E0 & 0x009B9590)
+KO_OFF_BUFFMGR_DEBUFF_WND=0x08 ; [2640 DOĞRULANDI] (8) CUIBufferWnd* — Karakter üzerindeki debuff ve süresiz efektleri gösteren pencere (liste: +0x114 std::list<__BuffInfo*>, 0x009B94E0 & 0x009B9590)
+KO_OFF_BUFFWND_LIST=0x114 ; [2640 DOĞRULANDI] (276) std::list<__BuffInfo*> _Myhead — Aktif buff/debuff düğüm listesi (Node+0x08 = __BuffInfo* 0x20 byte: +0x00=dwSkillID, +0x08=pIcon, +0x0C=float fDuration, +0x11=bHasDuration, +0x14=pSkill, +0x18=iCasterID; 0x009B6E80)
+
+; --- CMagicSkillMng ([s_pProcMain+0x4A8]) İç Yapı Ofsetleri ---
+KO_OFF_MAGIC_TARGET_ID=0x50 ; [2640 DOĞRULANDI] (80) int — Şu an yapılan veya hazırlanan büyünün hedef varlık sunucu ID'si (0x008917D0)
+KO_OFF_MAGIC_RECAST_MAP=0x70 ; [2640 DOĞRULANDI] (112) std::map — Skill soğuma süresi (Cooldown/Recast) haritası (eleman +0xA0 = float kalan bekleme süresi, 0x0089C4D0)
+KO_OFF_MAGIC_NONCAST_MAP=0x78 ; [2640 DOĞRULANDI] (120) std::map — Pasif veya ek aktif skill durumlarını tutan harita (0x0089BA20 & 0x0089C4D0)
+KO_OFF_MAGIC_GLOBAL_DELAY=0x1D0 ; [2640 DOĞRULANDI] (464) float — Tüm skiller arasında uygulanan genel (global) bekleme süresi sayacı (0x0089C4D0)
+
+; --- CUI_TargetFrameBar ([s_pProcMain+0x234]) İç Yapı Ofsetleri ---
+KO_OFF_TARGETFRAME_SLOTS=0x148 ; [2640 DOĞRULANDI] (328) std::vector — Hedef bilgi çubuğundaki efekt/durum öğelerinin vektör başlangıcı (bitiş: +0x14C, 0x00E00DC0)
+KO_OFF_TARGETFRAME_TARGET_ID=0x164 ; [2640 DOĞRULANDI] (356) int — Üst hedef çubuğunda gösterilen seçili hedefin sunucu ID'si (0x0082C440)
+
+; --- CUIChat ([s_pProcMain+0x220]) İç Yapı Ofsetleri ---
+KO_OFF_CHAT_STR_ARRAY=0x17C ; [2640 DOĞRULANDI] (380..388) — Sohbet penceresindeki sekme butonları ve etiket kontrol işaretçileri dizisi (0x00A159C0)
+KO_OFF_CHAT_IS_PM_MODE=0x812 ; [2640 DOĞRULANDI] (2066) bool — Sohbet girişinin özel mesaj (PM/Whisper) modunda olup olmadığını belirler (0x00A159C0)
+KO_OFF_CHAT_ACTIVE_FLAG=0x1414 ; [2640 DOĞRULANDI] (5140) bool — Sohbet penceresinin yazma/etkileşim için aktif olup olmadığını tutar (0x00A159C0 & 0x00A1F1D0)
+
+; --- CUIMiniMap ([s_pProcMain+0x3F4]) İç Yapı Ofsetleri ---
+KO_OFF_MINIMAP_MAP_IMG=0x118 ; [2640 DOĞRULANDI] (280) CN3UIImage* — Mini haritada gösterilen bölge harita dokusu görsel kontrolü (0x00C42F20)
+KO_OFF_MINIMAP_MARKER_LIST=0x308 ; [2640 DOĞRULANDI] (776) std::list — Mini harita üzerindeki parti/görev/NPC işaretçilerinin bağlı listesi (_Mysize: +0x30C, 0x00C3F6A0 & 0x00C42920)
+
+; --- CPetMgr ([s_pProcMain+0x4DC]) İç Yapı Ofsetleri ---
+KO_OFF_PETMGR_LOOT_BUNDLE_ID=0x30 ; [2640 DOĞRULANDI] (48) uint32_t — Petin oto-kutu modunda koşup topladığı hedef kutunun Bundle ID'si (0x008FBBF0)
+
+; --- CAPISocket ([0x01129AA4]) İç Yapı Ofsetleri ---
+KO_OFF_SOCK_HANDLE=0x14 ; [2640 DOĞRULANDI] (20) SOCKET m_hSocket — Sunucuyla kurulu TCP Winsock soket tanıtıcısı (-1 = INVALID_SOCKET; 0x00709BA0, 0x00707840, 0x00708AC0)
+KO_OFF_SOCK_EVENT=0x34 ; [2640 DOĞRULANDI] (52) WSAEVENT m_hEvent — Asenkron soket olaylarını dinleyen WSACreateEvent tanıtıcısı (0x00709BA0)
+KO_OFF_SOCK_IP=0x3C ; [2640 DOĞRULANDI] (60) std::string m_szIP — Bağlı olunan oyun sunucusunun IP adresi metni (0x00709BA0)
+KO_OFF_SOCK_PORT_STR=0x54 ; [2640 DOĞRULANDI] (84) std::string — Bağlantı port numarası veya ek ağ tanımlama metni (0x00709BA0)
+KO_OFF_SOCK_LOCAL_IP=0x6C ; [2640 DOĞRULANDI] (108) std::string — İstemcinin yerel ağ arayüzü IP adresi (0x00709BA0)
+KO_OFF_SOCK_LOCAL_HOST=0x84 ; [2640 DOĞRULANDI] (132) std::string — İstemci bilgisayarının yerel ağ (hostname) adı (0x00709BA0)
+KO_OFF_SOCK_CONNECTED=0xA0 ; [2640 DOĞRULANDI] (160) BOOL — Sunucu soket bağlantısının aktif olup olmadığını gösteren bayrak (0x00707840 & 0x00708AC0)
+KO_OFF_SOCK_RECV_BUF=0xA4 ; [2640 DOĞRULANDI] (164) uint8_t* m_pRecvBuf — Sunucudan gelen ham paketlerin yazıldığı 256KB alış tamponu (head: +0xAC, free: +0xB0; 0x00709BA0 & 0x00708AC0)
+KO_OFF_SOCK_SEND_BUF=0xB8 ; [2640 DOĞRULANDI] (184) uint8_t* m_pSendBuf — Sunucuya gönderilecek paketlerin biriktirildiği 256KB gönderim tamponu (0x00709BA0)
+KO_OFF_SOCK_LAST_RECV_TICK=0x140 ; [2640 DOĞRULANDI] (320) ULONGLONG — Sunucudan son paketin alındığı GetTickCount64() zaman damgası (0x00708AC0)
+KO_OFF_SOCK_ENABLE=0x14C ; [2640 DOĞRULANDI] (332) BOOL — Soket üzerinden paket gönderimine izin verilip verilmediğini belirleyen bayrak (0x00707840)
+
+; --- CLocalInput ([0x01129AAC] (ppvOut, size 0xE88)) İç Yapı Ofsetleri ---
+KO_OFF_INPUT_DI8=0x00 ; [2640 DOĞRULANDI] LPDIRECTINPUT8 m_lpDI — DirectInput8 ana arayüz nesnesi işaretçisi (0x0088AE60)
+KO_OFF_INPUT_DI_KEYBOARD=0x04 ; [2640 DOĞRULANDI] LPDIRECTINPUTDEVICE8 m_lpDIDKeyboard — Klavye tuş durumlarını okuyan DirectInput8 cihaz işaretçisi (0x0088AE60, 0x0088B190)
+KO_OFF_INPUT_HWND=0x08 ; [2640 DOĞRULANDI] HWND m_hWnd — Girdi olaylarının bağlandığı oyun ana penceresi tanıtıcısı (0x0088AE60, 0x0088B190)
+KO_OFF_INPUT_MOUSE_FLAGS=0x0C ; [2640 DOĞRULANDI] int m_nMouseFlag — Mevcut karedeki fare tıklama/sürükleme bit bayrakları (0x01=SolTık, 0x02=SolBırak, 0x04=SolBasılı, 0x08=OrtaTık, 0x10=OrtaBırak, 0x20=OrtaBasılı, 0x40=SağTık, 0x80=SağBırak, 0x100=SağBasılı, 0x200/0x400/0x800=Sürükleme; 0x0088B190)
+KO_OFF_INPUT_MOUSE_FLAGS_OLD=0x10 ; [2640 DOĞRULANDI] int m_nMouseFlagOld — Bir önceki kareye ait fare tıklama ve basılı tutma bit bayrakları (0x0088B190)
+KO_OFF_INPUT_MOUSE_X=0x1C ; [2640 DOĞRULANDI] LONG m_ptCurMouse.x — Oyun görüntü alanına (viewport) ölçeklenmiş güncel fare X koordinatı (0x0088B190)
+KO_OFF_INPUT_MOUSE_Y=0x20 ; [2640 DOĞRULANDI] LONG m_ptCurMouse.y — Oyun görüntü alanına (viewport) ölçeklenmiş güncel fare Y koordinatı (0x0088B190)
+KO_OFF_INPUT_MOUSE_OLD_X=0x24 ; [2640 DOĞRULANDI] LONG m_ptOldMouse.x — Önceki karede kaydedilmiş fare X koordinatı (0x0088B190)
+KO_OFF_INPUT_MOUSE_OLD_Y=0x28 ; [2640 DOĞRULANDI] LONG m_ptOldMouse.y — Önceki karede kaydedilmiş fare Y koordinatı (0x0088B190)
+KO_OFF_INPUT_MOUSE_RAW_X=0x2C ; [2640 DOĞRULANDI] LONG m_ptCurMouseRaw.x — Ölçekleme öncesi ham istemci penceresi fare X koordinatı (0x0088B190)
+KO_OFF_INPUT_MOUSE_RAW_Y=0x30 ; [2640 DOĞRULANDI] LONG m_ptCurMouseRaw.y — Ölçekleme öncesi ham istemci penceresi fare Y koordinatı (0x0088B190)
+KO_OFF_INPUT_LB_DRAG_RECT=0x34 ; [2640 DOĞRULANDI] RECT m_rcLBDrag — Sol fare tuşuyla sürükleme başlangıç ve bitiş dikdörtgeni (16 byte, 0x0088B190)
+KO_OFF_INPUT_MB_DRAG_RECT=0x44 ; [2640 DOĞRULANDI] RECT m_rcMBDrag — Orta fare tuşuyla sürükleme başlangıç ve bitiş dikdörtgeni (16 byte, 0x0088B190)
+KO_OFF_INPUT_RB_DRAG_RECT=0x54 ; [2640 DOĞRULANDI] RECT m_rcRBDrag — Sağ fare tuşuyla sürükleme başlangıç ve bitiş dikdörtgeni (16 byte, 0x0088B190)
+KO_OFF_INPUT_CUR_KEYS=0x74 ; [2640 DOĞRULANDI] BYTE m_byCurKeys[256] — DirectInput8 GetDeviceState ile okunan güncel 256 tuş basım durumu tamponu (0x0088B190)
+KO_OFF_INPUT_OLD_KEYS=0x174 ; [2640 DOĞRULANDI] BYTE m_byOldKeys[256] — Önceki kareye ait 256 klavye tuşu basım durumu tamponu (0x0088B190)
+KO_OFF_INPUT_KEY_PRESS=0x274 ; [2640 DOĞRULANDI] BOOL m_bKeyPress[256] — Bu karede yeni basılan tuşlar dizisi (!old && cur; 0x0088B190)
+KO_OFF_INPUT_KEY_RELEASE=0x674 ; [2640 DOĞRULANDI] BOOL m_bKeyReleased[256] — Bu karede bırakılan tuşlar dizisi (old && !cur; 0x0088B190)
+KO_OFF_INPUT_NO_KEY_DOWN=0xA74 ; [2640 DOĞRULANDI] BOOL m_bNoKeyDown — Hiçbir klavye tuşuna basılmadığında 1 olan boşta kalma bayrağı (0x0088B190)
+KO_OFF_INPUT_KEY_MAP_VEC=0xE78 ; [2640 DOĞRULANDI] std::vector<int> m_vecKeyMap — KeyCustom.Ini dosyasından yüklenen 256 elemanlı özel tuş atama vektörü (0x0088AE60 & 0x0088B790)
+KO_OFF_INPUT_DISABLE=0xE84 ; [2640 DOĞRULANDI] bool m_bDisableInput — Tüm klavye ve fare girdilerinin geçici olarak devre dışı bırakılma bayrağı (0x007C1A30)
+
+; --- CUIManager ([0x01129A7C] (size 0x130)) İç Yapı Ofsetleri ---
+KO_OFF_UIMGR_CHILDREN=0xB0 ; [2640 DOĞRULANDI] std::list<CN3UIBase*> m_Children — UI yöneticisine bağlı tüm üst düzey pencere listesi (_Myhead: +0xB0, _Mysize: +0xB4; 0x006D7A20 & 0x00C07FC0)
+KO_OFF_UIMGR_POPUP_LIST=0x110 ; [2640 DOĞRULANDI] std::list — Üstte açılan açılır (popup/modal) uyarı pencereleri listesi (_Myhead: +0x110, _Mysize: +0x114; 0x007C0290 & 0x00597260)
+KO_OFF_UIMGR_FOCUS_LIST=0x118 ; [2640 DOĞRULANDI] std::list — Aktif pencerelerin çizim ve odak (Z-order) sırası listesi (_Myhead: +0x118, _Mysize: +0x11C; 0x00C07FC0 & 0x00C09C40)
+KO_OFF_UIMGR_FOCUSED_UI=0x120 ; [2640 DOĞRULANDI] CN3UIBase* m_pUIFocused — Şu an klavye/odak sahibi olan aktif UI penceresi işaretçisi (0x00C09C40 & 0x0071A4E0)
+KO_OFF_UIMGR_MOUSEOVER_UI=0x124 ; [2640 DOĞRULANDI] CN3UIBase* m_pUIMouseOver — Fare imlecinin üzerinde durduğu UI kontrolü işaretçisi (CN3UIIcon::MouseProc 0x008E6140; temizleme: 0x0085E940)
+KO_OFF_UIMGR_ENABLE_OP=0x12E ; [2640 DOĞRULANDI] bool m_bEnableOperation — Arayüz tıklama ve etkileşim işlemlerinin etkin olup olmadığını belirler (0x0071B5A0 & 0x007B8FC0)
+
+; --- CSubProcPerTrade ([s_pProcMain+0x248]) İç Yapı Ofsetleri ---
+KO_OFF_PERTRADE_OTHER_ID=0x20 ; [2640 DOĞRULANDI] int m_iOtherID — Birebir takas (trade) yapılan karşı oyuncunun sunucu ID'si (-1 = takas yok; 0x0095FC70 & 0x0095F6C0)
+KO_OFF_PERTRADE_GOLD_BACKUP=0x24 ; [2640 DOĞRULANDI] int m_iGoldOffsetBackup — Takas iptal edilirse geri yüklenecek Noah miktarı yedeği (0x0095FC70)
+KO_OFF_PERTRADE_MSG=0x28 ; [2640 DOĞRULANDI] std::string m_szMsg — Takas onay veya durum bildirim mesajı metni (0x0095FC70 & 0x0095E720)
+KO_OFF_PERTRADE_OTHER_NAME=0x40 ; [2640 DOĞRULANDI] std::string m_szOtherName — Takas yapılan karşı oyuncunun karakter adı (0x0095FC70)
+KO_OFF_PERTRADE_OTHER_CONFIRM=0x5C ; [2640 DOĞRULANDI] bool m_bOtherConfirm — Karşı oyuncunun takas penceresinde Onayla (Confirm) butonuna basıp basmadığı (0x0095FC70)
+KO_OFF_PERTRADE_DLG=0x60 ; [2640 DOĞRULANDI] CUIPerTradeDlg* m_pUIPerTradeDlg — Birebir takas arayüz penceresi işaretçisi (0x0095FEB0)
+KO_OFF_PERTRADE_EDIT_DLG=0x64 ; [2640 DOĞRULANDI] CUITradeEditDlg* m_pUITradeEditDlg — Takasa eklenecek Noah/adet giriş penceresi işaretçisi (0x0095FEB0)
+KO_OFF_PERTRADE_STATE=0x68 ; [2640 DOĞRULANDI] int m_ePerTradeState — Takas süreç durumu (0=yok, 1=beklemede, 2=istek alındı, 3/4=takas aktif; 0x0095FC70, 0x0095F6C0, 0x00CC2BF0)
+
+; --- CUIPerTradeDlg ([[s_pProcMain+0x248]+0x60] (size 0x214)) İç Yapı Ofsetleri ---
+KO_OFF_TRADEDLG_SUBPROC=0x114 ; [2640 DOĞRULANDI] CSubProcPerTrade* m_pSubProcPerTrade — Pencereyi yöneten üst takas alt-süreç nesnesi işaretçisi (0x0095FEB0 & 0x00CC2810)
+KO_OFF_TRADEDLG_MY_SLOTS=0x118 ; [2640 DOĞRULANDI] __IconItemSkill* m_pPerTradeMy[9] — Kendi koyduğumuz 3x3 = 9 takas eşya slotu (0x118..0x138; 0x0095ED00 & 0x00CC5670)
+KO_OFF_TRADEDLG_OTHER_SLOTS=0x13C ; [2640 DOĞRULANDI] __IconItemSkill* m_pPerTradeOther[9] — Karşı oyuncunun koyduğu 3x3 = 9 takas eşya slotu (0x13C..0x15C; 0x0095ED00 & 0x00CC5670)
+KO_OFF_TRADEDLG_INV_SLOTS=0x160 ; [2640 DOĞRULANDI] __IconItemSkill* m_pMyInvWnd[28] — Takas penceresindeki 28 slotluk envanter aynası (0x160..0x1CC; 0x00CC4220)
+KO_OFF_TRADEDLG_BACKUP_ORDER=0x1D0 ; [2640 DOĞRULANDI] int m_iBackupiOrder[9] — Takasa konulan 9 eşyanın orijinal envanter slot indeksleri (-1 = boş; 0x0095FEB0 & 0x00CC54D0)
+KO_OFF_TRADEDLG_STR_INV_GOLD=0x200 ; [2640 DOĞRULANDI] CN3UIString* string_money_inv — Kendi envanterimizdeki Noah miktarını gösteren metin alanı (0x00CC4470 & 0x00CC5670)
+KO_OFF_TRADEDLG_STR_MY_NAME=0x204 ; [2640 DOĞRULANDI] CN3UIString* — Takas penceresinde kendi karakter adımızı gösteren metin alanı (0x00CC5670)
+KO_OFF_TRADEDLG_STR_OTHER_NAME=0x208 ; [2640 DOĞRULANDI] CN3UIString* text_id_other — Takas penceresinde karşı oyuncunun adını gösteren metin alanı (0x00CC4470 & 0x00CC5670)
+
+; --- CUIItemUpgrade ([s_pProcMain+0x2BC]) İç Yapı Ofsetleri ---
+KO_OFF_ANVIL_STR_GOLD=0x194 ; [2640 DOĞRULANDI] CN3UIString* — Anvil penceresinde oyuncunun mevcut Noah miktarını gösteren metin alanı (0x00BA27F0)
+KO_OFF_ANVIL_INV_SLOTS=0x234 ; [2640 DOĞRULANDI] __IconItemSkill* m_pMyInvWnd[28] — Anvil penceresindeki 28 slotluk envanter aynası (0x234..0x2A3; 0x00BA9030 & 0x00BA5C20)
+KO_OFF_ANVIL_SINGLE_SLOT=0x2A4 ; [2640 DOĞRULANDI] void* — Tekli işlem veya ek yardımcı slot nesnesi işaretçisi (0x00BA9030 & 0x00BA5C20)
+KO_OFF_ANVIL_SCROLL_SLOTS=0x2A8 ; [2640 DOĞRULANDI] CItemSlot* m_pSubItem[9] — 9 adet upgrade kağıdı/malzeme slotu (0x2A8..0x2C8; *slot+0x10 = __IconItemSkill*, *slot+0x08 = invPos; 0x00BA5280)
+KO_OFF_ANVIL_TARGET_SLOT=0x2CC ; [2640 DOĞRULANDI] CItemSlot* m_pTargetItem — Yükseltilecek hedef eşya slotu (*slot+0x10 = __IconItemSkill*, *slot+0x08 = invPos; 0x00BA5280)
+KO_OFF_ANVIL_RESULT_SLOT=0x2D0 ; [2640 DOĞRULANDI] CItemSlot* m_pResultItem — Yükseltme sonrası sonuç/önizleme eşyası slotu (0x00BA5C20)
+KO_OFF_ANVIL_EFFECT_IDX=0x358 ; [2640 DOĞRULANDI] int m_iEffectIdx — Anvil yükseltme animasyonunun aktif kare indeksi (0..30 arası, 0x00BA2D50)
+KO_OFF_ANVIL_EFFECT_ACTIVE=0x35C ; [2640 DOĞRULANDI] bool m_bUpgradeEffect — Yükseltme ışık animasyonu oynatılırken 1 olan durum bayrağı (0x00BA2D50 & 0x00BA5280)
+KO_OFF_ANVIL_RESULT=0x368 ; [2640 DOĞRULANDI] int m_iUpgradeResult — Sunucudan dönen son yükseltme sonucu (1=başarılı, 4=boşta; 0x00BA2D50 & 0x00BA5C20)
+KO_OFF_ANVIL_WAIT_RECV=0x4D4 ; [2640 DOĞRULANDI] bool m_bWaitRecv — Sunucudan yükseltme yanıt paketi beklenirken kilit sağlayan bayrak (0x00BA5280)
+KO_OFF_ANVIL_STATE=0x4D8 ; [2640 DOĞRULANDI] int m_eUpgradeState — Anvil penceresinin mevcut işlem durumu (3=boşta; 0x00BA9030 & 0x00BA5C20)
+KO_OFF_ANVIL_WAIT_PREVIEW=0x4DD ; [2640 DOĞRULANDI] bool m_bWaitPreview — Yükseltme önizleme verisinin sunucudan gelmesini beklerken 1 olan bayrak (0x00BA5280)
+KO_OFF_ANVIL_NPC_ID=0x4E0 ; [2640 DOĞRULANDI] int m_iNpcID — 0x5B 0x02 paketinde sunucuya gönderilen Anvil NPC sunucu ID'si (0x00BA5280)
+
+; --- CUISkillTreeDlg ([s_pProcMain+0x250] (size 0x5FC)) İç Yapı Ofsetleri ---
+KO_OFF_SKILLTREE_CUR_KIND=0x158 ; [2640 DOĞRULANDI] int m_iCurKind — Skill ağacında seçili kategori sekmesi indeksi (0..4 arası, 0x00DC8220)
+KO_OFF_SKILLTREE_CUR_PAGE=0x15C ; [2640 DOĞRULANDI] int m_iCurPage — Seçili skill kategorisi içindeki aktif sayfa indeksi (0..6 arası, 0x00DC8220)
+KO_OFF_SKILLTREE_FREE_POINTS=0x160 ; [2640 DOĞRULANDI] int m_iSkillInfo[0] — Dağıtılmamış serbest skill puanı sayısı (0x0086A3D0)
+KO_OFF_SKILLTREE_TAB_POINTS=0x164 ; [2640 DOĞRULANDI] int m_iSkillInfo[1..8] — 8 farklı skill sekmesine verilmiş toplam puan dizisi (0x164..0x180, 0x0086A3D0)
+KO_OFF_SKILLTREE_ICONS=0x184 ; [2640 DOĞRULANDI] __IconItemSkill* m_pMySkillTree[5][7][8] — 280 skill ikon slotu (0x460 byte: +0x184 + 4*(56*kind + 8*page + idx); 0x00DCA820 & 0x00DC8220)
+
+; --- CUIVarious / CUIState ([s_pProcMain+0x21C] (CUIVarious size 0x160) -> [+0x114] (CUIState)) İç Yapı Ofsetleri ---
+KO_OFF_VARIOUS_STATE_DLG=0x114 ; [2640 DOĞRULANDI] CUIState* m_pPageState — CUIVarious (+0x114) içindeki karakter durum/stat sekmesi penceresi (0x0086A3D0 & 0x00A64210)
+KO_OFF_VARIOUS_FRIENDS_DLG=0x118 ; [2640 DOĞRULANDI] CUIFriends* m_pPageFriends — CUIVarious (+0x118) içindeki arkadaş listesi sekmesi penceresi (0x0086A3D0)
+KO_OFF_VARIOUS_CLAN_DLG=0x11C ; [2640 YENİ KEŞİF] CUIClan* m_pPageClan — CUIVarious (+0x11C) içindeki klan bilgileri sekmesi penceresi (0x00E60A40 & 0x0086A3D0)
+KO_OFF_UISTATE_STR_CLASS=0x1C4 ; [2640 DOĞRULANDI] CN3UIString* — CUIState (+0x1C4) üzerinde karakter sınıf adını gösteren metin alanı (0x00A64210)
+KO_OFF_UISTATE_STR_NATION=0x1C8 ; [2640 DOĞRULANDI] CN3UIString* — CUIState (+0x1C8) üzerinde karakter ırk (Karus/El Morad) adını gösteren metin alanı (0x00A64210)
+KO_OFF_UISTATE_BTN_STR=0x1DC ; [2640 DOĞRULANDI] CN3UIButton* — CUIState (+0x1DC) STR stat puanı +1 artırma butonu (0x00E60D00)
+KO_OFF_UISTATE_BTN_HP=0x1E0 ; [2640 DOĞRULANDI] CN3UIButton* — CUIState (+0x1E0) HP/STA stat puanı +1 artırma butonu (0x00E60D00)
+KO_OFF_UISTATE_BTN_DEX=0x1E4 ; [2640 DOĞRULANDI] CN3UIButton* — CUIState (+0x1E4) DEX stat puanı +1 artırma butonu (0x00E60D00)
+KO_OFF_UISTATE_BTN_MP=0x1E8 ; [2640 DOĞRULANDI] CN3UIButton* — CUIState (+0x1E8) MP stat puanı +1 artırma butonu (0x00E60D00)
+KO_OFF_UISTATE_BTN_INT=0x1EC ; [2640 DOĞRULANDI] CN3UIButton* — CUIState (+0x1EC) INT stat puanı +1 artırma butonu (0x00E60D00)
+KO_OFF_UISTATE_BTN_ACHIEVE=0x250 ; [2640 DOĞRULANDI] CN3UIButton* — CUIState (+0x250) Başarım (Achieve) ve unvan penceresini açan buton (0x00E60D00)
+
+; --- CUIClan ([[s_pProcMain+0x21C]+0x11C], VFT 0x01050598) İç Yapı Ofsetleri ---
+KO_OFF_CLAN_CUR_PAGE=0x110 ; [2640 YENİ KEŞİF] (272) int — Klan üye listesinde görüntülenen aktif sayfa numarası (varsayılan 1; 0x00E60AC0)
+KO_OFF_CLAN_MEMBER_MAP=0x118 ; [2640 YENİ KEŞİF] (280) std::list / std::map _Myhead — Klan üyelerinin tutulduğu dahili düğüm konteyneri (0x005AA570)
+KO_OFF_CLAN_STR_NAME=0x120 ; [2640 YENİ KEŞİF] (288) CN3UIString* Text_ClansName — Klanın adını gösteren metin kontrolü (0x00E5E0A0)
+KO_OFF_CLAN_STR_DUTY=0x124 ; [2640 YENİ KEŞİF] (292) CN3UIString* Text_clan_Duty — Karakterin klan içindeki görev/rütbe metin kontrolü (0x00E5E0A0)
+KO_OFF_CLAN_STR_COUNT=0x128 ; [2640 YENİ KEŞİF] (296) CN3UIString* Text_clan_MemberCount — Çevrimiçi ve toplam klan üye sayısını gösteren metin kontrolü (0x00E5E0A0)
+KO_OFF_CLAN_LIST_GRADE=0x14C ; [2640 YENİ KEŞİF] (332) CN3UIList* List_clan_Grade — Klan üyelerinin rütbe sütunu liste kontrolü (0x00E5E0A0)
+KO_OFF_CLAN_LIST_CHRID=0x150 ; [2640 YENİ KEŞİF] (336) CN3UIList* List_clan_ChrID — Klan üyelerinin karakter adları sütunu liste kontrolü (0x00E5E0A0)
+KO_OFF_CLAN_LIST_LEVEL=0x154 ; [2640 YENİ KEŞİF] (340) CN3UIList* List_clan_Level — Klan üyelerinin seviye sütunu liste kontrolü (0x00E5E0A0)
+KO_OFF_CLAN_LIST_JOB=0x158 ; [2640 YENİ KEŞİF] (344) CN3UIList* List_clan_Job — Klan üyelerinin sınıf/meslek sütunu liste kontrolü (0x00E5E0A0)
+KO_OFF_CLAN_BTN_ADMIT=0x15C ; [2640 YENİ KEŞİF] (348) CN3UIButton* btn_clan_admit — Klana yeni üye davet/kabul butonu (0x00E5C7E0 & 0x00E5E0A0)
+KO_OFF_CLAN_BTN_APPOINT=0x160 ; [2640 YENİ KEŞİF] (352) CN3UIButton* btn_clan_Appoint — Klan asistanı veya rütbe atama butonu (0x00E5C7E0 & 0x00E5E0A0)
+KO_OFF_CLAN_BTN_REMOVE=0x164 ; [2640 YENİ KEŞİF] (356) CN3UIButton* btn_clan_Remove — Seçili üyeyi klandan atma butonu (0x00E5C7E0 & 0x00E5E0A0)
+KO_OFF_CLAN_BTN_REFRESH=0x168 ; [2640 YENİ KEŞİF] (360) CN3UIButton* btn_clan_refresh — Klan üye listesini sunucudan yenileme butonu (0x00E5E0A0)
+KO_OFF_CLAN_STR_GRADE=0x174 ; [2640 YENİ KEŞİF] (372) CN3UIString* Text_ClansGrade — Klanın derece (Grade) bilgisini gösteren metin kontrolü (0x00E5E0A0)
+
+; --- CUIFriends ([[s_pProcMain+0x21C]+0x118]) İç Yapı Ofsetleri ---
+KO_OFF_FRIENDS_MAP=0x118 ; [2640 DOĞRULANDI] std::map<std::string, __FriendInfo> m_Friends — Arkadaş listesi haritası (_Myhead: +0x118, _Mysize: +0x11C; düğüm 0x48 byte: +0x10=key, +0x28=szName, +0x40=iID, +0x44=bIsOnline, +0x45=bIsInParty; 0x00E5C680 & 0x00E59B90)
+KO_OFF_FRIENDS_MAP_COUNT=0x11C ; [2640 DOĞRULANDI] int _Mysize — Arkadaş listesinde kayıtlı toplam kişi sayısı (0x00E5C680)
+KO_OFF_FRIENDS_UI_SLOTS=0x120 ; [2640 DOĞRULANDI] — Arkadaş listesi penceresindeki 11 satırlık UI görsel/metin kontrol dizileri (0x00E5C680)
+KO_OFF_FRIENDS_SELECTED_NAME=0x220 ; [2640 DOĞRULANDI] std::string — Arkadaş listesinde şu an seçili olan oyuncunun karakter adı (0x00E5C680)
+
+; --- CUIClanWindow ([s_pProcMain+0x5B0]) İç Yapı Ofsetleri ---
+KO_OFF_CLANWND_MEMBER_LIST_OBJ=0x110 ; [2640 DOĞRULANDI] CClanMemberList — Gelişmiş klan penceresi içine gömülü üye listesi alt nesnesi (VTable: CClanMemberList__vftable, 0x00A60870)
+KO_OFF_CLANWND_SELECTED_IDX=0x350 ; [2640 DOĞRULANDI] int — Klan penceresinde seçili olan üye satır indeksi (-1 = seçili yok, 0x00A60870)
+KO_OFF_CLANWND_TABS_VEC=0x36C ; [2640 DOĞRULANDI] 3x 0x1C std::vector — Klan penceresi sekmelerine ait 3 vektör konteyneri (+0x36C, +0x388, +0x3A4) ve durum baytları (+0x384, +0x3A0, +0x3BC; 0x00A60870)
+
+; --- CUIMailSystem ([s_pProcMain+0x390]) İç Yapı Ofsetleri ---
+KO_OFF_MAIL_COUNT_OR_PAGE=0x114 ; [2640 DOĞRULANDI] int — Gelen kutusundaki mektup sayısı veya aktif sayfa numarası (0x00BFFF30)
+KO_OFF_MAIL_EDIT_RECIPIENT=0x2F8 ; [2640 DOĞRULANDI] CN3UIEdit* — Mektup alıcı karakter adı metin giriş kutusu (0x00BF1AA0)
+KO_OFF_MAIL_EDIT_SUBJECT=0x2FC ; [2640 DOĞRULANDI] CN3UIEdit* — Mektup konu başlığı metin giriş kutusu (0x00BF1AA0)
+KO_OFF_MAIL_EDIT_BODY=0x300 ; [2640 DOĞRULANDI] CN3UIEdit* — Mektup içerik metni giriş kutusu (0x00BF1AA0)
+KO_OFF_MAIL_EDIT_GOLD=0x314 ; [2640 DOĞRULANDI] CN3UIEdit* — Mektupla gönderilecek Noah veya eşya miktarı giriş kutusu (0x00BF1AA0)
+KO_OFF_MAIL_NEW_ICON=0x31C ; [2640 DOĞRULANDI] CN3UI* — Yeni okunmamış mektup geldiğini gösteren bildirim ikonu (0x00BFFF30)
+KO_OFF_MAIL_LISTS_A=0x324 ; [2640 DOĞRULANDI] 3x std::list — Gelen/giden mektup kayıtlarını tutan ilk 3 bağlı liste (+0x324, +0x330, +0x33C; 0x00BFF900)
+KO_OFF_MAIL_LISTS_B=0x34C ; [2640 DOĞRULANDI] 3x std::list — Ek mektup kategorilerini tutan ikinci 3 bağlı liste (+0x34C, +0x358, +0x364; 0x00BFF900)
+KO_OFF_MAIL_SENDING=0x37E ; [2640 DOĞRULANDI] bool m_bSending — Mektup gönderme/alma işlemi sırasında çift tıklamayı önleyen bekleme kilidi (0x00BFFF30 & 0x00BF1AA0)
+KO_OFF_MAIL_UNREAD_FLAG=0x37F ; [2640 DOĞRULANDI] bool — Gelen kutusunda okunmamış mektup bulunduğunu gösteren bayrak (0x00BFFF30)
+KO_OFF_MAIL_SEND_TYPE=0x384 ; [2640 DOĞRULANDI] uint8_t — Gönderilen mektubun türü (normal/eşyalı/Noah ekli) bayt kodu (0x00BF1AA0)
+
+; --- CUIQuestViewer ([s_pProcMain+0x3B4]) İç Yapı Ofsetleri ---
+KO_OFF_QUESTVIEW_STR_A=0x124 ; [2640 DOĞRULANDI] std::string — Görev görüntüleyici penceresinin dahili başlık veya durum metni (0x00D33A70)
+KO_OFF_QUESTVIEW_LIST=0x154 ; [2640 DOĞRULANDI] std::list — Aktif veya listelenen görev kayıtlarının bağlı listesi (_Myhead: +0x154, _Mysize: +0x158; 0x00D33A70)
+KO_OFF_QUESTVIEW_SELECTED_IDX=0x16C ; [2640 DOĞRULANDI] int — Görev listesinde seçili olan satır indeksi (-1 = seçili yok, 0x00D33A70)
+KO_OFF_QUESTVIEW_VEC=0x170 ; [2640 DOĞRULANDI] std::vector — Görev detay satırlarını veya ödül öğelerini tutan vektör (0x00D33A70)
+KO_OFF_QUESTVIEW_FILTER_STR=0x17C ; [2640 DOĞRULANDI] std::string — 0x55 görev paketinde sunucuya gönderilen görev/NPC filtre metni (0x00D2B950 & 0x00D33A70)
+KO_OFF_QUESTVIEW_TAB_BYTE=0x18C ; [2640 DOĞRULANDI] uint8_t — 0x55 görev paketinde gönderilen seçili sekme/kategori baytı (0x00D2B950)
+
+; --- CUIWarp ([s_pProcMain+0x4B8]) İç Yapı Ofsetleri ---
+KO_OFF_WARP_SELECTED_INFO=0x110 ; [2640 DOĞRULANDI] __WarpInfo — Işınlanma (Gate) penceresinde seçili hedef noktasının bilgi yapısı (0x00E91900)
+KO_OFF_WARP_SELECTED_ID=0x17C ; [2640 DOĞRULANDI] int m_iSelectedWarpID — Seçili ışınlanma hedefinin sunucu Warp ID'si (-1 = seçili yok, 0x00E91900)
+KO_OFF_WARP_BTN_OK=0x180 ; [2640 DOĞRULANDI] CN3UIButton* — Seçili bölgeye ışınlanmayı onaylayan Tamam (Teleport) butonu (0x00E90890)
+KO_OFF_WARP_BTN_CANCEL=0x184 ; [2640 DOĞRULANDI] CN3UIButton* — Işınlanma penceresini kapatan İptal (Cancel) butonu (0x00E90890)
+KO_OFF_WARP_BTN_SLOTS=0x18C ; [2640 DOĞRULANDI] CN3UIButton* m_pBtnSlot[9] — Işınlanma listesindeki 9 hedef seçim butonu dizisi (0x18C..0x1AC, 0x00E90890)
+KO_OFF_WARP_SELECTED_SLOT=0x1BC ; [2640 DOĞRULANDI] int m_iSelectedSlotIdx — Listede tıklanan hedef slot indeksi (-1 = seçili yok, 0x00E90890 & 0x00E91900)
+KO_OFF_WARP_LIST=0x1C0 ; [2640 DOĞRULANDI] std::list<__WarpInfo> m_WarpList — Kapıdan gidilebilecek tüm ışınlanma noktaları listesi (_Myhead: +0x1C0, _Mysize: +0x1C4, düğüm 0x74 byte; 0x00E91900 & 0x00E90890)
+
+; --- __TABLE_ITEM_BASIC (Data\Item_Org_us.tbl | Satır Boyutu: 0x90 | Load: 0x005140E0) ---
+KO_OFF_TBL_ITEM_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Temel eşyanın benzersiz 9 haneli kimlik numarası
+KO_OFF_TBL_ITEM_EXT_INDEX=0x04 ; [2640 DOĞRULANDI] BYTE byExtIndex — Eşyanın uzantı tablosu (Item_Ext_0..44_us.tbl) indeksi
+KO_OFF_TBL_ITEM_NAME=0x08 ; [2640 DOĞRULANDI] std::string szName (24 bytes) — Eşyanın oyun içinde görünen temel adı
+KO_OFF_TBL_ITEM_REMARK=0x20 ; [2640 DOĞRULANDI] std::string szRemark (24 bytes) — Eşya tooltip penceresinde görünen açıklama metni
+KO_OFF_TBL_ITEM_IDK0=0x38 ; [2640 DOĞRULANDI] DWORD dwIDK0 — İstemci/sunucu eşleme veya dahili eşya alt kimlik alanı
+KO_OFF_TBL_ITEM_UNK_3C=0x3C ; [2640 DOĞRULANDI] BYTE byUnk3C — Eşya kısıtlama veya ek özellik bayrağı baytı
+KO_OFF_TBL_ITEM_RESRC_ID=0x40 ; [2640 DOĞRULANDI] DWORD dwIDResrc — Eşyanın 3B model/doku kaynak dosya kimlik numarası
+KO_OFF_TBL_ITEM_ICON_ID=0x44 ; [2640 DOĞRULANDI] DWORD dwIDIcon — Eşyanın envanterde çizilen 2B ikon (DXT) dosya kimliği
+KO_OFF_TBL_ITEM_SND0=0x48 ; [2640 DOĞRULANDI] DWORD dwSoundID0 — Eşyayı kuşanma/vurma sırasında çalan birincil ses efekti ID'si
+KO_OFF_TBL_ITEM_SND1=0x4C ; [2640 DOĞRULANDI] DWORD dwSoundID1 — Eşya taşıma/bırakma sırasında çalan ikincil ses efekti ID'si
+KO_OFF_TBL_ITEM_CLASS=0x50 ; [2640 DOĞRULANDI] BYTE byClass — Eşya türü ve kategorisi (kılıç, hançer, zırh, takı, iksir vb.)
+KO_OFF_TBL_ITEM_IS_ROBE=0x51 ; [2640 DOĞRULANDI] BYTE byIsRobeType — Zırhın cübbe (robe) görünüm tipinde olup olmadığını belirler
+KO_OFF_TBL_ITEM_ATTACH_PT=0x52 ; [2640 DOĞRULANDI] BYTE byAttachPoint — Eşyanın karakterde hangi ekipman slotuna takılacağını belirler
+KO_OFF_TBL_ITEM_NEED_RACE=0x53 ; [2640 DOĞRULANDI] BYTE byNeedRace — Eşyayı kuşanmak için gereken karakter ırkı kodu
+KO_OFF_TBL_ITEM_NEED_CLASS=0x54 ; [2640 DOĞRULANDI] BYTE byNeedClass — Eşyayı kuşanmak için gereken karakter sınıfı/mesleği kodu
+KO_OFF_TBL_ITEM_DAMAGE=0x56 ; [2640 DOĞRULANDI] WORD siDamage — Silahın temel fiziksel saldırı hasarı (AP) değeri
+KO_OFF_TBL_ITEM_ATK_INTERVAL=0x58 ; [2640 DOĞRULANDI] WORD siAttackInterval — Silahın saldırı hızı / vuruş aralığı (düşük = daha hızlı)
+KO_OFF_TBL_ITEM_ATK_RANGE=0x5A ; [2640 DOĞRULANDI] WORD siAttackRange — Silahın etkili vuruş menzili (10x metre ölçeğinde)
+KO_OFF_TBL_ITEM_WEIGHT=0x5C ; [2640 DOĞRULANDI] WORD siWeight — Eşyanın çantada kapladığı ağırlık değeri (10x ölçeğinde)
+KO_OFF_TBL_ITEM_MAX_DURABILITY=0x5E ; [2640 DOĞRULANDI] WORD siMaxDurability — Eşyanın temel maksimum dayanıklılık (RPR) sınırı
+KO_OFF_TBL_ITEM_PRICE=0x60 ; [2640 DOĞRULANDI] DWORD siPrice — Eşyanın NPC mağazasından satın alma (Noah) fiyatı
+KO_OFF_TBL_ITEM_PRICE_SALE=0x64 ; [2640 DOĞRULANDI] DWORD siPriceSale — Eşyanın NPC'ye satış fiyatı veya indirim katsayısı
+KO_OFF_TBL_ITEM_DEFENSE=0x68 ; [2640 DOĞRULANDI] WORD siDefense — Zırh veya kalkanın temel fiziksel savunma (AC) değeri
+KO_OFF_TBL_ITEM_COUNTABLE=0x6A ; [2640 DOĞRULANDI] BYTE byContable — Eşyanın tek slotta üst üste birikme (stackable) türü (0=tekli, 1=yığınlanabilir, 2=süreli)
+KO_OFF_TBL_ITEM_EFFECT1=0x6C ; [2640 DOĞRULANDI] DWORD dwEffectID1 — Eşya kullanıldığında tetiklenen birincil skill/efekt ID'si (örn. HP/MP pot)
+KO_OFF_TBL_ITEM_EFFECT2=0x70 ; [2640 DOĞRULANDI] DWORD dwEffectID2 — Eşya kullanıldığında tetiklenen ikincil görsel/büyü efekt ID'si
+KO_OFF_TBL_ITEM_REQ_MIN_LVL=0x74 ; [2640 DOĞRULANDI] BYTE cNeedLevel — Eşyayı kullanmak için gereken minimum karakter seviyesi
+KO_OFF_TBL_ITEM_REQ_MAX_LVL=0x75 ; [2640 DOĞRULANDI] BYTE cNeedLevelMax — Eşyayı kullanabilmek için izin verilen maksimum karakter seviyesi
+KO_OFF_TBL_ITEM_REQ_RANK=0x76 ; [2640 DOĞRULANDI] BYTE cNeedRank — Eşyayı kuşanmak için gereken şövalye/sıralama derecesi
+KO_OFF_TBL_ITEM_REQ_TITLE=0x77 ; [2640 DOĞRULANDI] BYTE cNeedTitle — Eşyayı kuşanmak için gereken klan/unvan rütbesi
+KO_OFF_TBL_ITEM_REQ_STR=0x78 ; [2640 DOĞRULANDI] BYTE cNeedStrength — Eşyayı kuşanmak için gereken minimum STR (Güç) stat değeri
+KO_OFF_TBL_ITEM_REQ_STA=0x79 ; [2640 DOĞRULANDI] BYTE cNeedStamina — Eşyayı kuşanmak için gereken minimum HP/STA (Dayanıklılık) stat değeri
+KO_OFF_TBL_ITEM_REQ_DEX=0x7A ; [2640 DOĞRULANDI] BYTE cNeedDexterity — Eşyayı kuşanmak için gereken minimum DEX (Çeviklik) stat değeri
+KO_OFF_TBL_ITEM_REQ_INT=0x7B ; [2640 DOĞRULANDI] BYTE cNeedInteli — Eşyayı kuşanmak için gereken minimum INT (Zeka) stat değeri
+KO_OFF_TBL_ITEM_REQ_CHA=0x7C ; [2640 DOĞRULANDI] BYTE cNeedMagicAttack — Eşyayı kuşanmak için gereken minimum MP/CHA (Büyü Gücü) stat değeri
+
+; --- __TABLE_ITEM_EXT (Data\Item_Ext_0..44_us.tbl | Satır Boyutu: 0xA4 | Load: 0x00514500) ---
+KO_OFF_TBL_EXT_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Uzantı satırının benzersiz alt kimliği (+1..+10 veya Reverse seviyesi)
+KO_OFF_TBL_EXT_BASE_ID=0x04 ; [2640 DOĞRULANDI] DWORD dwBaseID — Bu uzantının eşleştiği temel eşya kimlik tabanı
+KO_OFF_TBL_EXT_NAME=0x08 ; [2640 DOĞRULANDI] std::string szHeader (24 bytes) — Eşya adına eklenen ön ek/son ek başlığı (örn. "(+7)", "Rebirth")
+KO_OFF_TBL_EXT_RESRC_ID=0x20 ; [2640 DOĞRULANDI] DWORD dwIDResrc — Yükseltilmiş eşyanın özel 3B parlama/model kaynak ID'si
+KO_OFF_TBL_EXT_REMARK=0x24 ; [2640 DOĞRULANDI] std::string szRemark (24 bytes) — Uzantıya özel ek tooltip açıklama metni
+KO_OFF_TBL_EXT_ICON_ID=0x3C ; [2640 DOĞRULANDI] DWORD dwIDIcon — Uzantıya özel alternatif 2B ikon dosya kimliği
+KO_OFF_TBL_EXT_MAGIC_OR_RARE=0x48 ; [2640 DOĞRULANDI] BYTE byMagicOrRare — Eşya nadirlik/renk sınıfı (Normal, Magic, Rare, Craft, Unique, Upgrade, Reverse)
+KO_OFF_TBL_EXT_DAMAGE=0x4A ; [2640 DOĞRULANDI] WORD siDamage — Upgrade seviyesinin temel silaha eklediği ilave saldırı hasarı
+KO_OFF_TBL_EXT_ATK_INTERVAL_PCT=0x4C ; [2640 DOĞRULANDI] WORD siAttackIntervalPercentage — Saldırı hızı yüzdesel değişim oranı (100 = standart)
+KO_OFF_TBL_EXT_HIT_RATE=0x4E ; [2640 DOĞRULANDI] WORD siHitRate — Saldırı isabet oranı (Hit Rate) bonusu
+KO_OFF_TBL_EXT_EVASION_RATE=0x50 ; [2640 DOĞRULANDI] WORD siEvationRate — Saldırıdan kaçınma oranı (Evasion/Dodge) bonusu
+KO_OFF_TBL_EXT_MAX_DURABILITY=0x52 ; [2640 DOĞRULANDI] WORD siMaxDurability — Eşyanın maksimum dayanıklılığına eklenen ilave değer
+KO_OFF_TBL_EXT_PRICE_MULTIPLY=0x54 ; [2640 DOĞRULANDI] WORD siPriceMultiply — Temel eşya fiyatına uygulanan upgrade fiyat çarpanı
+KO_OFF_TBL_EXT_DEFENSE=0x56 ; [2640 DOĞRULANDI] WORD siDefense — Upgrade seviyesinin zırha eklediği ilave fiziksel savunma (AC)
+KO_OFF_TBL_EXT_DAGGER_AC=0x58 ; [2640 DOĞRULANDI] WORD siDefenseRateDagger — Hançer (Dagger) silahlarına karşı ek savunma direnci
+KO_OFF_TBL_EXT_SWORD_AC=0x5A ; [2640 DOĞRULANDI] WORD siDefenseRateSword — Kılıç (Sword) silahlarına karşı ek savunma direnci
+KO_OFF_TBL_EXT_MACE_AC=0x5C ; [2640 DOĞRULANDI] WORD siDefenseRateMace — Topuz/Kulüp (Club/Mace) silahlarına karşı ek savunma direnci
+KO_OFF_TBL_EXT_AXE_AC=0x5E ; [2640 DOĞRULANDI] WORD siDefenseRateAxe — Balta (Axe) silahlarına karşı ek savunma direnci
+KO_OFF_TBL_EXT_SPEAR_AC=0x60 ; [2640 DOĞRULANDI] WORD siDefenseRateSpear — Mızrak (Spear) silahlarına karşı ek savunma direnci
+KO_OFF_TBL_EXT_BOW_AC=0x62 ; [2640 DOĞRULANDI] WORD siDefenseRateBow — Ok ve Yay (Arrow/Bow) saldırılarına karşı ek savunma direnci
+KO_OFF_TBL_EXT_FIRE_DMG=0x66 ; [2640 DOĞRULANDI] BYTE byDamageFire — Silahın vuruş başına eklediği Ateş (Flame) element hasarı
+KO_OFF_TBL_EXT_ICE_DMG=0x67 ; [2640 DOĞRULANDI] BYTE byDamageIce — Silahın vuruş başına eklediği Buz (Glacier) element hasarı
+KO_OFF_TBL_EXT_LIGHT_DMG=0x68 ; [2640 DOĞRULANDI] BYTE byDamageThuner — Silahın vuruş başına eklediği Yıldırım (Lightning) element hasarı
+KO_OFF_TBL_EXT_POISON_DMG=0x69 ; [2640 DOĞRULANDI] BYTE byDamagePoison — Silahın vuruş başına eklediği Zehir (Poison) element hasarı
+KO_OFF_TBL_EXT_HP_DRAIN=0x6A ; [2640 DOĞRULANDI] BYTE byStillHP — Vuruş başına hedeften çekilen can (HP Recovery / Drain) miktarı
+KO_OFF_TBL_EXT_MP_DMG=0x6B ; [2640 DOĞRULANDI] BYTE byDamageMP — Vuruş başına hedefin manasını azaltan MP yakma hasarı
+KO_OFF_TBL_EXT_MP_DRAIN=0x6C ; [2640 DOĞRULANDI] BYTE byStillMP — Vuruş başına hedeften çekilen mana (MP Recovery / Drain) miktarı
+KO_OFF_TBL_EXT_MIRROR_DMG=0x6D ; [2640 DOĞRULANDI] BYTE byReturnPhysicalDamage — Alınan fiziksel hasarı saldırgana geri yansıtma oranı
+KO_OFF_TBL_EXT_SOUL_BIND=0x6E ; [2640 DOĞRULANDI] BYTE bySoulBind — Eşyanın karaktere kilitlenme (Soul Bind / Seal) durumu kuralı
+KO_OFF_TBL_EXT_BONUS_STR=0x70 ; [2640 DOĞRULANDI] WORD siBonusStr — Eşyanın karaktere verdiği ilave STR (Güç) bonusu
+KO_OFF_TBL_EXT_BONUS_STA=0x72 ; [2640 DOĞRULANDI] WORD siBonusSta — Eşyanın karaktere verdiği ilave HP/STA bonusu
+KO_OFF_TBL_EXT_BONUS_DEX=0x74 ; [2640 DOĞRULANDI] WORD siBonusDex — Eşyanın karaktere verdiği ilave DEX (Çeviklik) bonusu
+KO_OFF_TBL_EXT_BONUS_INT=0x76 ; [2640 DOĞRULANDI] WORD siBonusInt — Eşyanın karaktere verdiği ilave INT (Zeka) bonusu
+KO_OFF_TBL_EXT_BONUS_CHA=0x78 ; [2640 DOĞRULANDI] WORD siBonusMagicAttack — Eşyanın karaktere verdiği ilave MP/CHA (Büyü Gücü) bonusu
+KO_OFF_TBL_EXT_BONUS_HP=0x7A ; [2640 DOĞRULANDI] WORD siBonusHP — Eşyanın doğrudan maksimum cana (Max HP) eklediği puan
+KO_OFF_TBL_EXT_BONUS_MP=0x7C ; [2640 DOĞRULANDI] WORD siBonusMP — Eşyanın doğrudan maksimum manaya (Max MP) eklediği puan
+KO_OFF_TBL_EXT_RES_FIRE=0x7E ; [2640 DOĞRULANDI] WORD siRegistFire — Ateş (Flame) büyülerine karşı ek direnç (Resistance) puanı
+KO_OFF_TBL_EXT_RES_ICE=0x80 ; [2640 DOĞRULANDI] WORD siRegistIce — Buz (Glacier) büyülerine karşı ek direnç (Resistance) puanı
+KO_OFF_TBL_EXT_RES_ELEC=0x82 ; [2640 DOĞRULANDI] WORD siRegistElec — Yıldırım (Lightning) büyülerine karşı ek direnç puanı
+KO_OFF_TBL_EXT_RES_MAGIC=0x84 ; [2640 DOĞRULANDI] WORD siRegistMagic — Genel büyü saldırılarına karşı ek direnç puanı
+KO_OFF_TBL_EXT_RES_POISON=0x86 ; [2640 DOĞRULANDI] WORD siRegistPoison — Zehir (Poison) etkilerine karşı ek direnç puanı
+KO_OFF_TBL_EXT_RES_CURSE=0x88 ; [2640 DOĞRULANDI] WORD siRegistCurse — Lanet/Debuff (Curse) büyülerine karşı ek direnç puanı
+
+; --- __TABLE_UPC_SKILL (Data\skill_magic_main_us.tbl | Satır Boyutu: 0xD0 | Load: 0x00515650) ---
+KO_OFF_TBL_SKILL_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Yeteneğin (Skill/Magic) benzersiz 6 haneli kimlik numarası
+KO_OFF_TBL_SKILL_ENG_NAME=0x04 ; [2640 DOĞRULANDI] std::string szEngName (24 bytes) — Yeteneğin İngilizce dahili/referans adı
+KO_OFF_TBL_SKILL_NAME=0x1C ; [2640 DOĞRULANDI] std::string szName (24 bytes) — Yeteneğin oyun arayüzünde görüntülenen adı
+KO_OFF_TBL_SKILL_DESC=0x34 ; [2640 DOĞRULANDI] std::string szDesc (24 bytes) — Yetenek tooltip penceresindeki işlev açıklama metni
+KO_OFF_TBL_SKILL_SELF_ANIM=0x4C ; [2640 DOĞRULANDI] DWORD iSelfAnimID1 — Yetenek hazırlanırken karakterde oynatılan birincil animasyon ID'si
+KO_OFF_TBL_SKILL_SELF_PART1=0x50 ; [2640 DOĞRULANDI] DWORD iSelfPart1 — Birincil görsel efektin bağlanacağı karakter kemik/bölge indeksi
+KO_OFF_TBL_SKILL_SELF_ANIM2=0x54 ; [2640 DOĞRULANDI] DWORD iSelfAnimID2 — Yetenek fırlatılırken oynatılan ikincil vuruş/büyü animasyonu ID'si
+KO_OFF_TBL_SKILL_SELF_FX1=0x58 ; [2640 DOĞRULANDI] DWORD iSelfFX1 — Hazırlık aşamasında karakter üzerinde çıkan birincil FX efekt ID'si
+KO_OFF_TBL_SKILL_SELF_FX2=0x60 ; [2640 DOĞRULANDI] DWORD iSelfFX2 — Kullanım anında çıkan ikincil FX parçacık efekt ID'si
+KO_OFF_TBL_SKILL_MORAL=0x70 ; [2640 DOĞRULANDI] DWORD dwMoral — Yeteneğin hedef kuralı (kendi, parti, dost, düşman, alan/AoE vb.)
+KO_OFF_TBL_SKILL_LEVEL=0x74 ; [2640 DOĞRULANDI] DWORD iNeedLevel — Yeteneği açmak ve kullanmak için gereken karakter seviyesi
+KO_OFF_TBL_SKILL_POINT=0x78 ; [2640 DOĞRULANDI] DWORD iNeedSkillPoint — İlgili sekmede gereken minimum skill puanı
+KO_OFF_TBL_SKILL_EXHAUST_HP=0x7C ; [2640 DOĞRULANDI] DWORD iExhaustHP — Yetenek kullanıldığında karakterden harcanan HP miktarı
+KO_OFF_TBL_SKILL_EXHAUST_MSP=0x80 ; [2640 DOĞRULANDI] DWORD iExhaustMSP — Yetenek kullanıldığında karakterden harcanan MP (Mana) miktarı
+KO_OFF_TBL_SKILL_USE_ITEM=0x88 ; [2640 DOĞRULANDI] WORD dwNeedItem — Yeteneği kullanmak için çantada bulunması/tüketilmesi gereken taş veya eşya kodu
+KO_OFF_TBL_SKILL_CAST_TIME=0x8C ; [2640 DOĞRULANDI] DWORD iCastTime — Yeteneğin hazırlanma (casting) süresi (1/10 saniye cinsinden)
+KO_OFF_TBL_SKILL_COOLDOWN=0x90 ; [2640 DOĞRULANDI] DWORD iReCastTime — Yeteneğin tekrar kullanılabilmesi için gereken bekleme süresi (cooldown, 1/10 sn)
+KO_OFF_TBL_SKILL_TARGET=0x9C ; [2640 DOĞRULANDI] BYTE byTarget — Yeteneğin hedefleme tipi (tek hedef, yer seçimi, kendi üzeri vb.)
+KO_OFF_TBL_SKILL_TYPE1=0xA0 ; [2640 DOĞRULANDI] DWORD dw1stTableType — Birincil etki alt tablosu numarası (Skill_Magic_1..9.tbl)
+KO_OFF_TBL_SKILL_TYPE2=0xA4 ; [2640 DOĞRULANDI] DWORD dw2ndTableType — İkincil etki alt tablosu numarası (0 = yok)
+KO_OFF_TBL_SKILL_RANGE=0xA8 ; [2640 DOĞRULANDI] DWORD iValidDist — Yeteneğin hedefe ulaşabileceği maksimum geçerli menzil (metre)
+
+; --- __TABLE_UPC_SKILL_TYPE_1 (Data\Skill_Magic_1.tbl | Satır Boyutu: 0x3C | Load: 0x00563920) ---
+KO_OFF_TBL_SKILL1_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Tip-1 (yakın dövüş fiziksel) yeteneğin benzersiz skill ID'si
+KO_OFF_TBL_SKILL1_HIT_TYPE=0x04 ; [2640 DOĞRULANDI] DWORD iHitType — Fiziksel vuruş hesaplama türü (normal, sabit hasar, alan vuruşu vb.)
+KO_OFF_TBL_SKILL1_HIT_RATE=0x08 ; [2640 DOĞRULANDI] DWORD iHitRate — Vuruşun temel isabet oranı yüzdesi (100 = standart)
+KO_OFF_TBL_SKILL1_HIT_NUM=0x0C ; [2640 DOĞRULANDI] DWORD iHit — Silah hasarına uygulanan yüzdesel çarpım katsayısı (örn. 200 = %200 hasar)
+KO_OFF_TBL_SKILL1_ADD_DMG=0x10 ; [2640 DOĞRULANDI] DWORD iAddDamage — Yüzdesel hasara eklenen sabit ilave fiziksel hasar miktarı
+KO_OFF_TBL_SKILL1_DELAY=0x14 ; [2640 DOĞRULANDI] DWORD iComboTime — Kombo vuruşları arasındaki zamanlama/gecikme süresi
+KO_OFF_TBL_SKILL1_COMBO_NUM=0x18 ; [2640 DOĞRULANDI] DWORD iComboNum — Tek yetenek kullanımında yapılan ardışık kombo vuruş sayısı
+
+; --- __TABLE_UPC_SKILL_TYPE_2 (Data\Skill_Magic_2.tbl | Satır Boyutu: 0x1C | Load: 0x00563D40) ---
+KO_OFF_TBL_SKILL2_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Tip-2 (okçu / menzilli) yeteneğin benzersiz skill ID'si
+KO_OFF_TBL_SKILL2_HIT_TYPE=0x04 ; [2640 DOĞRULANDI] DWORD iHitType — Ok atışı hesaplama tipi (tekli, çoklu ok, seken atış vb.)
+KO_OFF_TBL_SKILL2_HIT_RATE=0x08 ; [2640 DOĞRULANDI] DWORD iHitRate — Ok saldırısının isabet oranı yüzdesi
+KO_OFF_TBL_SKILL2_ADD_DMG=0x0C ; [2640 DOĞRULANDI] DWORD iAddDamage — Ok saldırısına eklenen sabit ilave hasar miktarı
+KO_OFF_TBL_SKILL2_ADD_DIST=0x10 ; [2640 DOĞRULANDI] DWORD iAddDist — Silah menziline eklenen ilave atış mesafesi yüzdesi/miktarı
+KO_OFF_TBL_SKILL2_NEED_ARROW=0x14 ; [2640 DOĞRULANDI] DWORD iNeedArrow — Yeteneğin tek kullanımda harcadığı ok (Arrow) sayısı
+
+; --- __TABLE_UPC_SKILL_TYPE_3 (Data\Skill_Magic_3.tbl | Satır Boyutu: 0x20 | Load: 0x00564160) ---
+KO_OFF_TBL_SKILL3_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Tip-3 (büyü hasarı / iyileştirme) yeteneğin benzersiz skill ID'si
+KO_OFF_TBL_SKILL3_RADIUS=0x04 ; [2640 DOĞRULANDI] DWORD iRadius — Alan etkili (AoE) büyü veya toplu iyileştirme etki yarıçapı (metre)
+KO_OFF_TBL_SKILL3_ANGLE=0x08 ; [2640 DOĞRULANDI] DWORD iAngle — Koni/açı tabanlı alan büyülerinin etki açısı (derece)
+KO_OFF_TBL_SKILL3_DIRECT_TYPE=0x0C ; [2640 DOĞRULANDI] DWORD iDirectType — Etki yönü ve hedef kaynağı (HP hasar/heal, MP drain, yüzde tabanlı vb.)
+KO_OFF_TBL_SKILL3_FIRST_DMG=0x10 ; [2640 DOĞRULANDI] DWORD iFirstDamage — Büyü isabet ettiğinde anında uygulanan ilk hasar (negatif) veya iyileştirme (pozitif)
+KO_OFF_TBL_SKILL3_TIME_DMG=0x14 ; [2640 DOĞRULANDI] DWORD iTimeDamage — Süre boyunca periyodik (DoT/HoT) uygulanan toplam hasar veya iyileştirme
+KO_OFF_TBL_SKILL3_DURATION=0x18 ; [2640 DOĞRULANDI] DWORD iDuration — Zamanla etki eden hasar/iyileştirme süresinin saniye değeri
+
+; --- __TABLE_UPC_SKILL_TYPE_4 (Data\Skill_Magic_4.tbl | Satır Boyutu: 0x70 | Load: 0x00564580) ---
+KO_OFF_TBL_SKILL4_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Tip-4 (buff / debuff) yeteneğin benzersiz skill ID'si
+KO_OFF_TBL_SKILL4_BUFF_TYPE=0x04 ; [2640 DOĞRULANDI] DWORD iBuffType — Buff veya debuff kategori kodu (HP, AC, hız, saldırı gücü, direnç vb.)
+KO_OFF_TBL_SKILL4_RADIUS=0x08 ; [2640 DOĞRULANDI] DWORD iRadius — Alan veya parti buff/debuff etki yarıçapı (metre)
+KO_OFF_TBL_SKILL4_DURATION=0x0C ; [2640 DOĞRULANDI] DWORD iDuration — Buff veya debuff etkisinin aktif kalacağı süre (saniye)
+
+; --- __TABLE_MOB_LIST (Data\Mob_us.tbl | Satır Boyutu: 0x2C | Load: 0x0051D440) ---
+KO_OFF_TBL_MOB_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Yaratığın (Mob/Monster) benzersiz tablo kimlik numarası
+KO_OFF_TBL_MOB_NAME=0x08 ; [2640 DOĞRULANDI] std::string szName (24 bytes) — Yaratığın oyun içinde başının üstünde görünen adı
+KO_OFF_TBL_MOB_UNK_20=0x20 ; [2640 DOĞRULANDI] DWORD dwUnk20 — Yaratığın model/sınıf veya grup tanımlayıcı alanı
+KO_OFF_TBL_MOB_UNK_24=0x24 ; [2640 DOĞRULANDI] BYTE byUnk24 — Yaratık davranış/saldırganlık alt bayrağı 1
+KO_OFF_TBL_MOB_UNK_25=0x25 ; [2640 DOĞRULANDI] BYTE byUnk25 — Yaratık görünüm/sınıf alt bayrağı 2
+KO_OFF_TBL_MOB_UNK_28=0x28 ; [2640 DOĞRULANDI] DWORD dwUnk28 — Yaratık ek özellik veya ölçek/grup parametresi
+
+; --- __TABLE_NPC_LIST (Data\NPC_us.tbl | Satır Boyutu: 0x34 | Load: 0x0051D860) ---
+KO_OFF_TBL_NPC_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — NPC'nin (Görev/Satıcı/Kapı) benzersiz tablo kimlik numarası
+KO_OFF_TBL_NPC_NAME=0x08 ; [2640 DOĞRULANDI] std::string szName (24 bytes) — NPC'nin oyun içinde görünen adı
+KO_OFF_TBL_NPC_UNK_20=0x20 ; [2640 DOĞRULANDI] DWORD dwUnk20 — NPC tür veya diyalog/grup kimlik alanı
+KO_OFF_TBL_NPC_UNK_24=0x24 ; [2640 DOĞRULANDI] DWORD dwUnk24 — NPC harita/bölge veya etkileşim parametresi 1
+KO_OFF_TBL_NPC_UNK_28=0x28 ; [2640 DOĞRULANDI] DWORD dwUnk28 — NPC model/ikon veya etkileşim parametresi 2
+KO_OFF_TBL_NPC_UNK_2C=0x2C ; [2640 DOĞRULANDI] DWORD dwUnk2C — NPC ek görev/mağaza bağlantı alanı 3
+KO_OFF_TBL_NPC_UNK_30=0x30 ; [2640 DOĞRULANDI] DWORD dwUnk30 — NPC ek bayrak veya durum parametresi 4
+
+; --- __TABLE_ZONE (Data\Zones.tbl | Satır Boyutu: 0x1C4 | Load: 0x00512F80) ---
+KO_OFF_TBL_ZONE_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Harita bölgesinin (Zone) benzersiz sayısal kimliği (örn. 21=Moradon)
+KO_OFF_TBL_ZONE_GTD=0x04 ; [2640 DOĞRULANDI] std::string szTerrainFN (24 bytes) — Bölgenin arazi yükseklik ve doku (.gtd) dosya yolu
+KO_OFF_TBL_ZONE_NAME=0x1C ; [2640 DOĞRULANDI] std::string szName (24 bytes) — Haritanın dahili veya görünen bölge adı
+KO_OFF_TBL_ZONE_COLORMAP=0x34 ; [2640 DOĞRULANDI] std::string szColorMapFN (24 bytes) — Arazi renk haritası (.tct/.dxt) dosya yolu
+KO_OFF_TBL_ZONE_LIGHTMAP=0x4C ; [2640 DOĞRULANDI] std::string szLightMapFN (24 bytes) — Bölge ışık ve gölge haritası (.tlt) dosya yolu
+KO_OFF_TBL_ZONE_OBJECT=0x64 ; [2640 DOĞRULANDI] std::string szObjectPostDataFN (24 bytes) — Haritadaki 3B binaların ve objelerin yerleşim (.opd) dosya yolu
+KO_OFF_TBL_ZONE_MINIMAP=0x7C ; [2640 DOĞRULANDI] std::string szMiniMapFN (24 bytes) — Bölgenin mini harita (.dxt) görsel dosya yolu
+KO_OFF_TBL_ZONE_SKY=0x94 ; [2640 DOĞRULANDI] std::string szSkySettingFN (24 bytes) — Gökyüzü, sis ve hava durumu ayar (.n3sky) dosya yolu
+KO_OFF_TBL_ZONE_BGM_EVENT=0xAC ; [2640 DOĞRULANDI] std::string szBgmEventFN (24 bytes) — Bölge içi olay bazlı müzik tetikleyici (.evn) dosya yolu
+KO_OFF_TBL_ZONE_SUB_NAME=0xC4 ; [2640 DOĞRULANDI] std::string szSubName (24 bytes) — Haritanın alt bölge adı veya ek tanımlama metni
+KO_OFF_TBL_ZONE_BGM=0xE4 ; [2640 DOĞRULANDI] std::string szBgmFN (24 bytes) — Bölgenin varsayılan arka plan müziği (.wav/.ogg) dosya yolu
+KO_OFF_TBL_ZONE_SOUND_ENV=0xFC ; [2640 DOĞRULANDI] std::string szSoundEnvFN (24 bytes) — Bölgenin çevresel ortam sesleri (.env) dosya yolu
+KO_OFF_TBL_ZONE_DUNGEON_FLAG=0x15C ; [2640 DOĞRULANDI] std::string szExtraFN (24 bytes) — Zindan/etkinlik haritalarına özel ek kaynak veya yapılandırma dosya yolu
+KO_OFF_TBL_ZONE_LAST_STR=0x1A8 ; [2640 DOĞRULANDI] std::string — __TABLE_ZONE yapısının son metin (24 byte) ek dosya yolu alanı
+
+; --- __TABLE_QUEST_HELPER (Data\quest_helper.tbl | Satır Boyutu: 0x60 | Load: 0x00518E20) ---
+KO_OFF_TBL_QUEST_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Görev yardımcı satırının benzersiz kimlik numarası (nIndex)
+KO_OFF_TBL_QUEST_MSG_TYPE=0x04 ; [2640 DOĞRULANDI] DWORD byMessageType / dwUnk04 — Görev diyalog veya mesaj görüntüleme türü
+KO_OFF_TBL_QUEST_MIN_LVL=0x08 ; [2640 DOĞRULANDI] BYTE byLevel — Görevi alabilmek için gereken minimum karakter seviyesi
+KO_OFF_TBL_QUEST_EXP=0x09 ; [2640 DOĞRULANDI] BYTE byUnk09 — Görev tecrübe/ek koşul baytı
+KO_OFF_TBL_QUEST_CLASS=0x0C ; [2640 DOĞRULANDI] DWORD dwClass — Görevin geçerli olduğu karakter sınıfı kodu
+KO_OFF_TBL_QUEST_NATION=0x10 ; [2640 DOĞRULANDI] DWORD dwNation — Görevin geçerli olduğu ırk kodu (1=Karus, 2=El Morad, 3=Her ikisi)
+KO_OFF_TBL_QUEST_TYPE=0x14 ; [2640 DOĞRULANDI] DWORD dwQuestType — Görev kategorisi (ana görev, günlük, tekrarlanabilir vb.)
+KO_OFF_TBL_QUEST_ZONE=0x18 ; [2640 DOĞRULANDI] DWORD dwZone — Görevin yapıldığı veya alındığı harita (Zone) ID'si
+KO_OFF_TBL_QUEST_NPC_ID=0x20 ; [2640 DOĞRULANDI] DWORD dwNpcID — Görevi veren veya teslim alan NPC'nin kimlik numarası
+KO_OFF_TBL_QUEST_EVENT_DATA_IDX=0x24 ; [2640 DOĞRULANDI] DWORD dwEventDataIndex — Görevin bağlı olduğu görev/olay veri indeksi (nEventDataIndex)
+KO_OFF_TBL_QUEST_EVENT_STATUS=0x28 ; [2640 DOĞRULANDI] BYTE byEventStatus — Bu satırın tetikleneceği görev durum kodu (1=aktif, 2=tamamlandı, 3=hazır)
+KO_OFF_TBL_QUEST_EVENT_TRIGGER=0x2C ; [2640 DOĞRULANDI] DWORD dwEventTriggerIndex — Görev adımını başlatan tetikleyici olay indeksi
+KO_OFF_TBL_QUEST_EXCHANGE_IDX=0x30 ; [2640 DOĞRULANDI] DWORD dwExchangeIndex — Görev ödülü veya eşya takası için item_exchange.tbl indeksi
+KO_OFF_TBL_QUEST_TALK_IDX=0x34 ; [2640 DOĞRULANDI] DWORD dwTalkIndex — NPC konuşma metni için quest_talk.tbl diyalog indeksi
+KO_OFF_TBL_QUEST_LUA_FILE=0x3C ; [2640 DOĞRULANDI] std::string szLuaName (24 bytes) — Sunucu tarafında çalışan görev LUA betik dosya adı
+KO_OFF_TBL_QUEST_GUIDE_IDX=0x54 ; [2640 DOĞRULANDI] DWORD dwGuideIndex — Görev rehberi açıklaması için quest_guide.tbl satır indeksi
+KO_OFF_TBL_QUEST_NPC_DIST=0x58 ; [2640 DOĞRULANDI] DWORD dwNpcDist — NPC ile görev etkileşim mesafesi veya yol tarifi parametresi
+KO_OFF_TBL_QUEST_UNK_5C=0x5C ; [2640 DOĞRULANDI] BYTE byUnk5C — Görev yardımcı satırı ek durum bayrağı baytı
+
+; --- __TABLE_WARP_INFO (Data\WarpInfo.tbl | Satır Boyutu: 0x54 | Load: 0x005133A0) ---
+KO_OFF_TBL_WARP_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID — Işınlanma (Gate/Warp) noktasının benzersiz kimlik numarası
+KO_OFF_TBL_WARP_ZONE_ID=0x04 ; [2640 DOĞRULANDI] DWORD dwZoneID — Işınlanılacak hedef haritanın Zone ID'si
+KO_OFF_TBL_WARP_NAME=0x08 ; [2640 DOĞRULANDI] std::string szName (24 bytes) — Gate penceresinde listelenen hedef bölge adı
+KO_OFF_TBL_WARP_POS_X=0x20 ; [2640 DOĞRULANDI] WORD sPosX — Işınlanma sonrası karakterin doğacağı hedef X koordinatı
+KO_OFF_TBL_WARP_POS_Z=0x22 ; [2640 DOĞRULANDI] WORD sPosZ — Işınlanma sonrası karakterin doğacağı hedef Z (Y) koordinatı
+KO_OFF_TBL_WARP_AGREE_STR=0x24 ; [2640 DOĞRULANDI] std::string szAgree (24 bytes) — Işınlanma onay/uyarı penceresinde gösterilen metin
+KO_OFF_TBL_WARP_DESC=0x3C ; [2640 DOĞRULANDI] std::string szDesc (24 bytes) — Hedef bölge hakkında açıklama ve ücret bilgisi metni
+
+; --- __TABLE_EXCHANGE_QUEST (TBL | Satır Boyutu: 0x3C | Load: 0x00516420 | ReadData: 0x00532740) ---
+KO_OFF_TBL_EXCHANGE_QUEST_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID (map key) — Takas görevi satırının benzersiz tablo anahtarı
+KO_OFF_TBL_EXCHANGE_QUEST_UNK_04=0x04 ; [2640 DOĞRULANDI] DWORD dwUnk04 (Find()+0x00) — Takas görevi kategori veya hedef kimlik değeri
+KO_OFF_TBL_EXCHANGE_QUEST_STR_08=0x08 ; [2640 DOĞRULANDI] std::string szUnk08 (24 bytes, Find()+0x04) — Takas görevi birincil başlık/etiket metni
+KO_OFF_TBL_EXCHANGE_QUEST_STR_20=0x20 ; [2640 DOĞRULANDI] std::string szUnk20 (24 bytes, Find()+0x1C) — Takas görevi ikincil açıklama metni
+KO_OFF_TBL_EXCHANGE_QUEST_UNK_38=0x38 ; [2640 DOĞRULANDI] DWORD dwUnk38 (Find()+0x34) — Takas görevi ek ödül veya koşul parametresi
+
+; --- __TABLE_ITEM_EXCHANGE (Data\item_exchange.tbl | Satır Boyutu: 0x6C | Load: 0x00519240 | ReadData: 0x00535120) ---
+KO_OFF_TBL_ITEM_EXCH_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID (map key / Find()+0x00) — Eşya takas/kırdırma tarifinin benzersiz kimliği
+KO_OFF_TBL_ITEM_EXCH_RANDOM_FLAG=0x04 ; [2640 DOĞRULANDI] BYTE byRandomFlag (Find()+0x04) — Ödülün rastgele (1) mi yoksa sabit/seçmeli (0) mi verileceğini belirler
+KO_OFF_TBL_ITEM_EXCH_NPC_NUM=0x08 ; [2640 DOĞRULANDI] DWORD dwNpcNum (Find()+0x08) — Bu takas işlemini yapan NPC'nin kimlik numarası
+KO_OFF_TBL_ITEM_EXCH_ORIGIN_ITEM0=0x0C ; [2640 DOĞRULANDI] DWORD dwOriginItemNum0 (Find()+0x0C) — Takas için istenen ilk kaynak eşyanın ID'si
+KO_OFF_TBL_ITEM_EXCH_ADD_EXCH_ID=0x10 ; [2640 DOĞRULANDI] DWORD dwAddExchangeID (Find()+0x10) — Ek takas tablosu (Item_Exchange_exp.tbl) bağlantı kimliği
+KO_OFF_TBL_ITEM_EXCH_ORIGIN_ITEMS=0x38 ; [2640 DOĞRULANDI] DWORD[] dwOriginItems (Find()+0x38) — Takasta tüketilecek kaynak eşya ID'leri dizisi
+KO_OFF_TBL_ITEM_EXCH_REWARD_ITEMS=0x50 ; [2640 DOĞRULANDI] DWORD[] dwExchangeItems (Find()+0x50) — Takas sonucunda verilecek ödül eşya ID'leri dizisi
+KO_OFF_TBL_ITEM_EXCH_REWARD_NUMS=0x5C ; [2640 DOĞRULANDI] DWORD[4] dwExchangeItemNum[4] (Find()+0x5C..0x68) — Verilecek ödül eşyalarının adet dizisi
+
+; --- __TABLE_SET_ITEM (Data\Set_Item_us.tbl | Satır Boyutu: 0x5C | Load: 0x0051DC80 | ReadData: 0x00538830) ---
+KO_OFF_TBL_SET_ITEM_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID (map key) — Set bonus satırının benzersiz tablo anahtarı
+KO_OFF_TBL_SET_ITEM_INDEX=0x04 ; [2640 DOĞRULANDI] DWORD dwSetIndex (Find()+0x00) — Eşyaların bağlı olduğu set grubu indeksi
+KO_OFF_TBL_SET_ITEM_NAME=0x08 ; [2640 DOĞRULANDI] std::string szSetName (24 bytes, Find()+0x04) — Zırh/takı setinin oyun içinde görünen adı
+KO_OFF_TBL_SET_ITEM_OPTIONS=0x20 ; [2640 DOĞRULANDI] WORD[25] wOption[25] (Find()+0x1C..0x4C) — Set tamamlandığında verilen 25 adet stat/HP/AC/direnç bonus dizisi (+0x3E/+0x42/+0x44/+0x46/+0x48)
+KO_OFF_TBL_SET_ITEM_UNK_52=0x52 ; [2640 DOĞRULANDI] QWORD qwUnk52 (Find()+0x4E) — Set bonusuna ait 64-bit ek özellik veya parça maskesi alanı
+KO_OFF_TBL_SET_ITEM_UNK_5A=0x5A ; [2640 DOĞRULANDI] DWORD dwUnk5A (Find()+0x56) — Set bonus satırının son ek özellik/bayrak alanı
+
+; --- __TABLE_ITEM_ADD_OPTION (Data\item_op.tbl | Satır Boyutu: 0x14 | Load: 0x00514920 | ReadData: 0x00531220) ---
+KO_OFF_TBL_ITEM_OP_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID (map key) — Özel eşya pasif efekt satırının benzersiz eşya ID anahtarı
+KO_OFF_TBL_ITEM_OP_UNK_04=0x04 ; [2640 DOĞRULANDI] DWORD dwUnk04 (Find()+0x00) — Özel efekt satırının dahili eşya/grup kimliği
+KO_OFF_TBL_ITEM_OP_TYPE=0x08 ; [2640 DOĞRULANDI] BYTE byType (Find()+0x04) — Tetiklenen özel efekt türü kodu (3, 0xD, 0x15, 0x16 vb.)
+KO_OFF_TBL_ITEM_OP_SKILL_ID=0x0C ; [2640 DOĞRULANDI] DWORD dwSkillID (Find()+0x08) — Vuruş/savunma anında tetiklenen özel yetenek (Skill) ID'si
+KO_OFF_TBL_ITEM_OP_VALUE=0x10 ; [2640 DOĞRULANDI] BYTE byValue (Find()+0x0C) — Özel efektin tetiklenme olasılığı (%) veya etki katsayısı
+
+; --- __TABLE_DISGUISE (Data\DisguiseRing_us.tbl | Satır Boyutu: 0x4C | Load: 0x00517DA0 | ReadData: 0x00533AB0) ---
+KO_OFF_TBL_DISGUISE_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID (map key) — Kılık değiştirme yüzüğü/scroll satırının benzersiz kimliği
+KO_OFF_TBL_DISGUISE_UNK_04=0x04 ; [2640 DOĞRULANDI] DWORD dwUnk04 (GetIndexedData()+0x00) — Kılık değiştirme kaydının dahili indeks veya model kimliği
+KO_OFF_TBL_DISGUISE_NAME=0x08 ; [2640 DOĞRULANDI] std::string szName (24 bytes, GetIndexedData()+0x04) — Dönüşülen yaratık/karakterin görünen adı
+KO_OFF_TBL_DISGUISE_UNK_20=0x20 ; [2640 DOĞRULANDI] DWORD dwUnk20 (GetIndexedData()+0x1C) — Dönüşüm süresi veya model ölçek parametresi 1
+KO_OFF_TBL_DISGUISE_UNK_24=0x24 ; [2640 DOĞRULANDI] DWORD dwUnk24 (GetIndexedData()+0x20) — Dönüşüm efekt veya kategori parametresi 2
+KO_OFF_TBL_DISGUISE_ITEM_ID=0x28 ; [2640 DOĞRULANDI] DWORD dwItemID (GetIndexedData()+0x24) — Bu dönüşümü sağlayan yüzük/scroll eşyasının ID'si
+KO_OFF_TBL_DISGUISE_DESC=0x30 ; [2640 DOĞRULANDI] std::string szDesc (24 bytes, GetIndexedData()+0x2C) — Dönüşüm özelliğinin arayüz açıklama metni
+KO_OFF_TBL_DISGUISE_NATION=0x48 ; [2640 DOĞRULANDI] BYTE byNation (GetIndexedData()+0x44) — Dönüşümün kullanılabileceği ırk kısıtlama kodu
+
+; --- __TABLE_ACHIEVE_BASIC (Data\Achieve_Main.tbl | Satır Boyutu: 0x54 | Load: 0x00523740 | ReadData: 0x0053E410) ---
+KO_OFF_TBL_ACHIEVE_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID (map key) — Başarım (Achievement) kaydının benzersiz kimlik numarası
+KO_OFF_TBL_ACHIEVE_UNK_04=0x04 ; [2640 DOĞRULANDI] DWORD dwUnk04 (Find()+0x00) — Başarım kaydının dahili indeks veya sıra numarası
+KO_OFF_TBL_ACHIEVE_TYPE=0x08 ; [2640 DOĞRULANDI] BYTE byType (Find()+0x04) — Başarım ana kategorisi (1=Savaş/War, 2=Yaratık/Mon, 3=Görev/Quest, 4=Normal)
+KO_OFF_TBL_ACHIEVE_POINT=0x0A ; [2640 DOĞRULANDI] WORD wPoint (Find()+0x06) — Başarım tamamlandığında kazanılan Achieve puanı
+KO_OFF_TBL_ACHIEVE_UNK_0C=0x0C ; [2640 DOĞRULANDI] WORD wUnk0C (Find()+0x08) — Başarım alt koşul veya ödül unvan indeksi
+KO_OFF_TBL_ACHIEVE_ICON_ID=0x10 ; [2640 DOĞRULANDI] DWORD dwIconID (Find()+0x0C) — Başarım penceresinde gösterilen ikon görsel kimliği
+KO_OFF_TBL_ACHIEVE_UNK_14=0x14 ; [2640 DOĞRULANDI] DWORD dwUnk14 (Find()+0x10) — Başarım hedef alt tablo veya ödül eşya bağlantısı
+KO_OFF_TBL_ACHIEVE_TAB=0x1A ; [2640 DOĞRULANDI] BYTE byTab (Find()+0x16) — Başarımın arayüzde hangi alt sekmede listeleneceğini belirler
+KO_OFF_TBL_ACHIEVE_UNK_1C=0x1C ; [2640 DOĞRULANDI] WORD wUnk1C (Find()+0x18) — Başarım ek filtre veya görünürlük bayrağı
+KO_OFF_TBL_ACHIEVE_NAME=0x20 ; [2640 DOĞRULANDI] std::string szName (24 bytes, Find()+0x1C) — Başarımın oyun içinde görünen başlık adı
+KO_OFF_TBL_ACHIEVE_DESC=0x38 ; [2640 DOĞRULANDI] std::string szDesc (24 bytes, Find()+0x34) — Başarımın nasıl tamamlanacağını anlatan açıklama metni
+
+; --- _TABLE_TIKET_EXCHANGE (Data\TICKET_EXCHANGE.tbl | Satır Boyutu: 0xF8 | Load: 0x005268C0 | ReadData: 0x0053FED0) ---
+KO_OFF_TBL_TICKET_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID (map key) — Bilet takas (Ticket Exchange) satırının benzersiz bilet eşya ID'si
+KO_OFF_TBL_TICKET_COUNT=0x08 ; [2640 DOĞRULANDI] DWORD dwTicketCount (node+24 = Find()+0x04 in 0x00726CD0) — Takas için gereken bilet adedi
+KO_OFF_TBL_TICKET_DATA=0x0C ; [2640 DOĞRULANDI] DWORD[59] — Takas ödül ve eşya parametrelerini tutan düz (POD) veri dizisi (toplam satır 0xF8 byte, çift 0xFC byte)
+
+; --- __TABLE_SURVIVAL_SKILL (Data\MANES_MAGIC.tbl | Satır Boyutu: 0x3C | Load: 0x00506C00 | ReadData: 0x005076F0) ---
+KO_OFF_TBL_SURVIVAL_ID=0x00 ; [2640 DOĞRULANDI] DWORD dwID (map key) — Manes Arena / Hayatta Kalma (Survival) yeteneğinin benzersiz ID'si
+KO_OFF_TBL_SURVIVAL_UNK_04=0x04 ; [2640 DOĞRULANDI] DWORD dwUnk04 — Survival yeteneğinin bağlı olduğu temel skill veya ikon kimliği
+KO_OFF_TBL_SURVIVAL_UNK_08=0x08 ; [2640 DOĞRULANDI] BYTE byUnk08 — Survival yeteneği kategori veya sınıf kısıtlama baytı
+KO_OFF_TBL_SURVIVAL_UNK_0A=0x0A ; [2640 DOĞRULANDI] WORD wUnk0A — Survival yeteneği seviye veya sıra parametresi
+KO_OFF_TBL_SURVIVAL_UNK_0C=0x0C ; [2640 DOĞRULANDI] DWORD dwUnk0C — Survival yeteneği bekleme süresi veya etki katsayısı
+KO_OFF_TBL_SURVIVAL_NAME=0x10 ; [2640 DOĞRULANDI] std::string szName (24 bytes) — Survival yeteneğinin arayüzde görünen adı
+KO_OFF_TBL_SURVIVAL_UNK_28=0x28 ; [2640 DOĞRULANDI] DWORD dwUnk28 — Survival yeteneği hedefleme veya menzil parametresi
+KO_OFF_TBL_SURVIVAL_UNK_2C=0x2C ; [2640 DOĞRULANDI] WORD wUnk2C — Survival yeteneği ek güç/hasar parametresi 1
+KO_OFF_TBL_SURVIVAL_UNK_30=0x30 ; [2640 DOĞRULANDI] DWORD dwUnk30 — Survival yeteneği ek efekt veya maliyet parametresi
+KO_OFF_TBL_SURVIVAL_UNK_34=0x34 ; [2640 DOĞRULANDI] WORD wUnk34 — Survival yeteneği ek süre veya bonus parametresi 2
+KO_OFF_TBL_SURVIVAL_UNK_36=0x36 ; [2640 DOĞRULANDI] WORD wUnk36 — Survival yeteneği ek oran veya menzil parametresi 3
+KO_OFF_TBL_SURVIVAL_UNK_38=0x38 ; [2640 DOĞRULANDI] WORD wUnk38 — Survival yeteneği ek bayrak veya son parametre 4
